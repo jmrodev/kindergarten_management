@@ -36,7 +36,8 @@
     max-width: 640px;
 }
 
-.modal__dialog--lg {
+.modal__dialog--lg,
+.modal__dialog--large {
     max-width: 900px;
 }
 

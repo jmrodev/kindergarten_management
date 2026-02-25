@@ -6,28 +6,70 @@
     gap: 0.75rem;
 }
 
-/* Desktop Students (Moved from DesktopStudents.css) */
-.students-header {
+.mobile-students__search,
+.mobile-students__filter {
+    width: 100%;
+}
+
+/* Mobile Staff */
+.mobile-staff__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.mobile-staff__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    flex: 1;
+}
+
+.mobile-staff__search {
+    width: 100%;
+}
+
+/* Desktop Students */
+.desktop-students__header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 2rem;
     flex-wrap: wrap;
-    gap: 1rem;
+    gap: 1.25rem;
 }
 
-.students-filters {
-    display: flex;
-    gap: 1rem;
-    align-items: center;
-    flex-wrap: wrap;
+.desktop-students__search {
+    flex: 1;
+    max-width: 360px;
 }
 
-.students-header__search {
-    width: 300px;
-}
-
-.students-header__filter {
+.desktop-students__filter {
     width: auto;
     min-width: 180px;
+}
+
+.desktop-students__actions {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+@media (max-width: 768px) {
+    .desktop-students__header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .desktop-students__search {
+        max-width: none;
+    }
+
+    .mobile-staff__header {
+        flex-direction: column;
+        align-items: stretch;
+    }
 }

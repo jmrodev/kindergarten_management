@@ -108,7 +108,7 @@
 }
 
 .student-wizard__status--saving {
-    color: var(--nuetral-400);
+    color: var(--neutral-400);
 }
 
 .student-wizard__status--saved {

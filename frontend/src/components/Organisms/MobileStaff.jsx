@@ -14,18 +14,19 @@ const MobileStaff = ({ staff, onEdit, onDelete, onAdd, searchTerm, setSearchTerm
   ];
 
   return (
-    <Card>
-      <Text variant="h1">Personal</Text>
-
-      <div className="teachers-header">
-        <Button variant="primary" onClick={onAdd}>Agregar Personal</Button>
-        <Input
-          type="text"
-          placeholder="Buscar personal..."
-          value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
-          className="search-input"
-        />
+    <Card className="mobile-staff">
+      <div className="mobile-staff__header">
+        <Text variant="h1">Personal</Text>
+        <div className="mobile-staff__actions">
+          <Button variant="primary" onClick={onAdd}>+ Agregar Personal</Button>
+          <Input
+            type="text"
+            placeholder="Buscar personal..."
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            className="mobile-staff__search"
+          />
+        </div>
       </div>
 
       <DataCardList

@@ -10,8 +10,8 @@ import './GuardianDetailModal.css';
 
 const FieldRow = ({ label, value }) => (
     <TableRow>
-        <TableCell as="th" style={{ width: '35%', textAlign: 'left', fontWeight: 'bold' }}>{label}</TableCell>
-        <TableCell style={{ textAlign: 'left' }}>{value ?? '—'}</TableCell>
+        <TableCell as="th" className="guardian-detail-modal__field-label">{label}</TableCell>
+        <TableCell className="guardian-detail-modal__field-value">{value ?? '—'}</TableCell>
     </TableRow>
 );
 
