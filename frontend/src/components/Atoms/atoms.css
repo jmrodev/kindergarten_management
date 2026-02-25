@@ -1,8 +1,8 @@
 /*
  * Estilos base para componentes atómicos * Updated for Modern Design System */
 
-/* Header With Menu Styles */
-.header-content {
+/* Header Wrapper */
+.header-wrapper {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -10,31 +10,34 @@
   height: 100%;
 }
 
-.header-title-container {
+.header-wrapper__left {
   display: flex;
   align-items: center;
   flex: 1;
   min-width: 0;
-  /* Enable ellipsis */
-  padding: 0 1rem;
 }
 
-.header-title {
+.header-wrapper__title-wrap {
+  padding: 0 1rem;
+  overflow: hidden;
+}
+
+.header-wrapper__title {
   margin: 0;
-  font-size: 1.25rem;
+  font-size: 1rem;
   font-weight: 600;
-  color: var(--neutral-800);
+  color: var(--neutral-700);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
 }
 
-.header-actions {
+.header-wrapper__actions {
   display: flex;
   align-items: center;
   gap: 1rem;
-  margin-left: auto;
-  /* Push to right */
 }
 
 /* Loading Component */
@@ -264,6 +267,24 @@
   outline: 0;
   box-shadow: 0 0 0 3px var(--primary-100);
   /* Modern focus ring */
+}
+
+/* Mejora para selectores de fecha: vuelve clickeable todo el input */
+input[type="date"].input-field::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: auto;
+  height: auto;
+  color: transparent;
+  background: transparent;
+}
+
+input[type="date"].input-field {
+  position: relative;
 }
 
 .input-field:disabled,
@@ -556,7 +577,8 @@
   overflow-y: auto;
   flex: 1;
   overscroll-behavior: contain;
-  -webkit-overflow-scrolling: touch; /* Better mobile scroll */
+  -webkit-overflow-scrolling: touch;
+  /* Better mobile scroll */
 }
 
 .modal-footer {

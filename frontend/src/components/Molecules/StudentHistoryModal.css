@@ -1,0 +1,50 @@
+.student-history-modal__body {
+    flex: 1;
+    overflow-y: auto;
+    margin-bottom: 2rem;
+}
+
+.student-history-modal__empty {
+    text-align: center;
+    padding: 3rem;
+    color: var(--text-tertiary);
+}
+
+.student-history-modal__status {
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.student-history-modal__status--present {
+    background: var(--success-50);
+    color: var(--success-700);
+}
+
+.student-history-modal__status--absent {
+    background: var(--danger-50);
+    color: var(--danger-700);
+}
+
+.student-history-modal__status--late {
+    background: var(--warning-50);
+    color: var(--warning-700);
+}
+
+.student-history-modal__status--early {
+    background: var(--info-50);
+    color: var(--info-700);
+}
+
+.student-history-modal__status--default {
+    background: var(--neutral-100);
+    color: var(--neutral-700);
+}
+
+.student-history-modal__footer {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 1rem;
+    border-top: 1px solid var(--neutral-100);
+}

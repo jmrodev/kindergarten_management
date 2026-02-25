@@ -1,0 +1,218 @@
+.mobile-attendance {
+    padding: 1rem;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.mobile-attendance__summary {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.mobile-attendance__stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.mobile-attendance__stat {
+    text-align: center;
+}
+
+.mobile-attendance__stat--present .text-h1 {
+    color: var(--success-600);
+}
+
+.mobile-attendance__stat--absent .text-h1 {
+    color: var(--danger-600);
+}
+
+.mobile-attendance__pending-warning {
+    text-align: center;
+    color: var(--warning-600);
+    margin-top: 1rem;
+}
+
+.mobile-attendance__list {
+    flex: 1;
+    overflow-y: auto;
+    margin-bottom: 1rem;
+    border: 1px solid var(--neutral-200);
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+.mobile-attendance__list-section {
+    margin-bottom: 1.5rem;
+}
+
+.mobile-attendance__list-title {
+    font-weight: bold;
+    border-bottom: 1px solid var(--neutral-200);
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.mobile-attendance__list-title--pending {
+    color: var(--warning-700);
+    border-color: var(--warning-200);
+}
+
+.mobile-attendance__list-title--absent {
+    color: var(--danger-700);
+    border-color: var(--danger-200);
+}
+
+.mobile-attendance__items {
+    padding-left: 1.2rem;
+    margin: 0;
+}
+
+.mobile-attendance__item {
+    margin-bottom: 0.25rem;
+}
+
+.mobile-attendance__footer {
+    display: flex;
+    gap: 1rem;
+}
+
+.mobile-attendance__wizard {
+    padding: 1rem;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.mobile-attendance__wizard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.mobile-attendance__wizard-card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    justify-content: center;
+    margin-bottom: 1rem;
+}
+
+.mobile-attendance__student-name {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.mobile-attendance__student-meta {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: var(--text-secondary);
+}
+
+.mobile-attendance__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: auto;
+}
+
+.mobile-attendance__btn-present {
+    padding: 1.5rem;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.mobile-attendance__exception-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.mobile-attendance__exception-actions .btn {
+    flex: 1;
+}
+
+.mobile-attendance__nav {
+    display: flex;
+    justify-content: space-between;
+}
+
+.mobile-attendance__main {
+    padding: 1rem;
+}
+
+.mobile-attendance__header-row {
+    margin-bottom: 1rem;
+}
+
+.mobile-attendance__controls {
+    margin-bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.mobile-attendance__list-view {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.mobile-attendance__list-card {
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.mobile-attendance__status-badge {
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-align: center;
+}
+
+.mobile-attendance__status--present {
+    background-color: var(--success-50);
+    color: var(--success-700);
+}
+
+.mobile-attendance__status--absent {
+    background-color: var(--danger-50);
+    color: var(--danger-700);
+}
+
+.mobile-attendance__status--late {
+    background-color: var(--warning-50);
+    color: var(--warning-700);
+}
+
+.mobile-attendance__status--early {
+    background-color: var(--info-50);
+    color: var(--info-700);
+}
+
+.mobile-attendance__status--none {
+    background-color: var(--neutral-100);
+    color: var(--neutral-600);
+}
+
+.mobile-attendance__toggle-view {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 0.5rem;
+}
+
+.mobile-attendance__toggle-btn {
+    background: none;
+    border: none;
+    color: var(--neutral-600);
+    text-decoration: underline;
+    cursor: pointer;
+    font-size: 0.9rem;
+}

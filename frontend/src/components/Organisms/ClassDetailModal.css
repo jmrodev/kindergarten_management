@@ -1,0 +1,114 @@
+.class-detail-modal__header {
+    text-align: center;
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    background: linear-gradient(to bottom, var(--primary-50), white);
+    border-radius: 16px;
+    border: 1px solid var(--primary-100);
+}
+
+.class-detail-modal__icon-container {
+    width: 64px;
+    height: 64px;
+    background-color: var(--primary-600);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    font-size: 2rem;
+    color: white;
+    box-shadow: 0 8px 16px rgba(var(--primary-600-rgb), 0.2);
+}
+
+.class-detail-modal__name {
+    margin-bottom: 0.5rem;
+}
+
+.class-detail-modal__badges {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.class-detail-modal__badge {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.class-detail-modal__badge--shift {
+    background-color: var(--primary-100);
+    color: var(--primary-700);
+    border: 1px solid var(--primary-200);
+}
+
+.class-detail-modal__badge--active {
+    background-color: var(--success-100);
+    color: var(--success-700);
+    border: 1px solid var(--success-200);
+}
+
+.class-detail-modal__badge--inactive {
+    background-color: var(--danger-100);
+    color: var(--danger-700);
+    border: 1px solid var(--danger-200);
+}
+
+.class-detail-modal__section {
+    padding: 1.25rem;
+    border: 1px solid var(--neutral-200);
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+}
+
+.class-detail-modal__section-title {
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+    color: var(--text-tertiary);
+    border-bottom: 1px solid var(--neutral-100);
+    padding-bottom: 0.5rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.class-detail-modal__info-grid {
+    display: grid;
+    gap: 1rem;
+}
+
+.class-detail-modal__info-grid--2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+
+.class-detail-modal__row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.class-detail-modal__icon {
+    width: 32px;
+    height: 32px;
+    background-color: var(--neutral-100);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+}
+
+.class-detail-modal__label {
+    font-size: 0.75rem;
+    color: var(--text-tertiary);
+}
+
+.class-detail-modal__value {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}

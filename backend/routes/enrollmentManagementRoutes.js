@@ -28,11 +28,11 @@ router.get('/pending', protect, requireRoles(['Administrator', 'Directivo', 'Sec
                 a.city,
                 a.provincia,
                 a.postal_code_optional,
-                ec.full_name as emergency_contact_name,
-                ec.relationship as emergency_contact_relationship,
+                CONCAT(ec.first_name, ' ', ec.paternal_surname) as emergency_contact_name,
+                sg_ec.relationship_type as emergency_contact_relationship,
                 ec.phone as emergency_contact_phone,
-                ec.alternative_phone as emergency_contact_alt_phone,
-                ec.is_authorized_pickup as emergency_contact_authorized_pickup,
+                NULL as emergency_contact_alt_phone,
+                sg_ec.can_pickup as emergency_contact_authorized_pickup,
                 s.health_insurance,
                 s.affiliate_number,
                 s.allergies,
@@ -63,7 +63,8 @@ router.get('/pending', protect, requireRoles(['Administrator', 'Directivo', 'Sec
             FROM parent_portal_submissions ps
             LEFT JOIN student s ON ps.student_id = s.id
             LEFT JOIN address a ON s.address_id = a.id
-            LEFT JOIN emergency_contact ec ON s.emergency_contact_id = ec.id
+            LEFT JOIN student_guardian sg_ec ON s.id = sg_ec.student_id AND sg_ec.is_emergency = true
+            LEFT JOIN guardian ec ON sg_ec.guardian_id = ec.id
             LEFT JOIN student_guardian sg ON s.id = sg.student_id AND sg.is_primary = true
             LEFT JOIN guardian g ON sg.guardian_id = g.id
             WHERE ps.status = 'pending_review'
@@ -249,7 +250,7 @@ router.get('/:submissionId', protect, requireRoles(['Administrator', 'Directivo'
                 s.dni as student_dni,
                 s.birth_date,
                 s.address_id,
-                s.emergency_contact_id,
+                NULL as emergency_contact_id,
                 s.shift,
                 s.status as student_status,
                 s.enrollment_date,
@@ -274,11 +275,11 @@ router.get('/:submissionId', protect, requireRoles(['Administrator', 'Directivo'
                 a.city,
                 a.provincia,
                 a.postal_code_optional,
-                ec.full_name as emergency_contact_name,
-                ec.relationship as emergency_contact_relationship,
+                CONCAT(ec.first_name, ' ', ec.paternal_surname) as emergency_contact_name,
+                sg_ec.relationship_type as emergency_contact_relationship,
                 ec.phone as emergency_contact_phone,
-                ec.alternative_phone as emergency_contact_alt_phone,
-                ec.is_authorized_pickup as emergency_contact_authorized_pickup,
+                NULL as emergency_contact_alt_phone,
+                sg_ec.can_pickup as emergency_contact_authorized_pickup,
                 g.first_name as guardian_first_name,
                 g.middle_name_optional as guardian_middle_name,
                 g.paternal_surname as guardian_paternal_surname,
@@ -300,7 +301,8 @@ router.get('/:submissionId', protect, requireRoles(['Administrator', 'Directivo'
             FROM parent_portal_submissions ps
             LEFT JOIN student s ON ps.student_id = s.id
             LEFT JOIN address a ON s.address_id = a.id
-            LEFT JOIN emergency_contact ec ON s.emergency_contact_id = ec.id
+            LEFT JOIN student_guardian sg_ec ON s.id = sg_ec.student_id AND sg_ec.is_emergency = true
+            LEFT JOIN guardian ec ON sg_ec.guardian_id = ec.id
             LEFT JOIN student_guardian sg ON s.id = sg.student_id AND sg.is_primary = true
             LEFT JOIN guardian g ON sg.guardian_id = g.id
             WHERE ps.id = ?

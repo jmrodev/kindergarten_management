@@ -1,0 +1,46 @@
+.guardian-detail-modal__title {
+    margin-bottom: 1.5rem;
+}
+
+.guardian-detail-modal__section-title {
+    margin-top: 1.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.guardian-detail-modal__badge-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.guardian-detail-modal__badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.guardian-detail-modal__badge--primary {
+    background-color: var(--primary-100);
+    color: var(--primary-700);
+}
+
+.guardian-detail-modal__badge--emergency {
+    background-color: var(--danger-100);
+    color: var(--danger-700);
+}
+
+.guardian-detail-modal__badge--success {
+    background-color: var(--success-100);
+    color: var(--success-700);
+}
+
+.guardian-detail-modal__badge--info {
+    background-color: var(--info-100);
+    color: var(--info-700);
+}
+
+.guardian-detail-modal__badge--error {
+    background-color: var(--danger-500);
+    color: white;
+}

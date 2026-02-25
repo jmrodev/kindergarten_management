@@ -84,6 +84,8 @@ class StudentRepository {
         params.push(filters.dni);
       }
 
+      query += ' GROUP BY s.id'; // Prevent duplicates if multiple primary guardians exist
+
       query += ' ORDER BY s.paternal_surname, s.first_name';
 
       if (pagination.limit && pagination.offset !== undefined) {

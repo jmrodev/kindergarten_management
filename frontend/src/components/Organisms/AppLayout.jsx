@@ -1,6 +1,6 @@
 import Layout from './Layout';
 import Header from '../Atoms/Header';
-import './organisms.css';
+import './Layout.css';
 
 const AppLayout = ({ children, sidebar, headerContent, className = '', isMobileMenuOpen = false, onBackdropClick, ...props }) => {
   const header = headerContent || <Header className="app-header" />;

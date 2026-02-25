@@ -9,7 +9,7 @@ import TableHeader from '../Atoms/TableHeader';
 import TableRow from '../Atoms/TableRow';
 import TableCell from '../Atoms/TableCell';
 import TableBody from '../Atoms/TableBody';
-import './organisms.css';
+import './Students.css';
 import { usePermissions } from '../../context/PermissionsContext';
 
 const DesktopStudents = ({ students, onEdit, onDelete, onAdd, searchTerm, setSearchTerm, onView, statusFilter, onStatusFilterChange }) => {
@@ -23,22 +23,22 @@ const DesktopStudents = ({ students, onEdit, onDelete, onAdd, searchTerm, setSea
         <Card>
             <Text variant="h1">Estudiantes</Text>
 
-            <div className="students-header">
+            <div className="desktop-students__header">
                 {canCreate && (
                     <Button variant="primary" onClick={onAdd}>
                         Agregar Estudiante
                     </Button>
                 )}
-                <Input
-                    type="text"
-                    placeholder="Buscar por nombre o DNI..."
-                    value={searchTerm}
-                    onChange={(e) => setSearchTerm(e.target.value)}
-                    className="search-input"
-                />
+                <div className="desktop-students__search">
+                    <Input
+                        type="text"
+                        placeholder="Buscar por nombre o DNI..."
+                        value={searchTerm}
+                        onChange={(e) => setSearchTerm(e.target.value)}
+                    />
+                </div>
                 <select
-                    className="select-field"
-                    style={{ width: 'auto', marginLeft: '10px' }}
+                    className="select-field desktop-students__filter"
                     value={statusFilter}
                     onChange={(e) => onStatusFilterChange(e.target.value)}
                 >
@@ -75,31 +75,37 @@ const DesktopStudents = ({ students, onEdit, onDelete, onAdd, searchTerm, setSea
                                 </TableCell>
                             ))}
                             <TableCell>
-                                <div className="actions-cell">
+                                <div className="desktop-students__actions">
                                     {canView && (
-                                        <button
-                                            className="icon-action-btn view-btn"
+                                        <Button
+                                            variant="secondary"
+                                            size="small"
                                             onClick={() => onView(student)}
                                             title="Ver Detalle"
                                         >
-                                            👁️
-                                        </button>)}
+                                            Ver
+                                        </Button>
+                                    )}
                                     {canEdit && (
-                                        <button
-                                            className="icon-action-btn edit-btn"
+                                        <Button
+                                            variant="secondary"
+                                            size="small"
                                             onClick={() => onEdit(student)}
                                             title="Editar"
                                         >
-                                            ✏️
-                                        </button>)}
+                                            Editar
+                                        </Button>
+                                    )}
                                     {canDelete && (
-                                        <button
-                                            className="icon-action-btn delete-btn"
+                                        <Button
+                                            variant="danger"
+                                            size="small"
                                             onClick={() => onDelete(student.id)}
                                             title="Eliminar"
                                         >
-                                            🗑️
-                                        </button>)}
+                                            Borrar
+                                        </Button>
+                                    )}
                                 </div>
                             </TableCell>
                         </TableRow>

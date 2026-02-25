@@ -1,20 +1,10 @@
-import './atoms.css';
+import './Label.css';
 
 const Label = ({ children, htmlFor, required = false, className = '', ...props }) => {
-  const baseClasses = 'label';
-  const requiredClass = required ? 'label-required' : '';
-  const customClasses = className;
-
-  const labelClasses = [
-    baseClasses,
-    requiredClass,
-    customClasses
-  ].filter(Boolean).join(' ');
-
   return (
-    <label htmlFor={htmlFor} className={labelClasses} {...props}>
+    <label htmlFor={htmlFor} className={`label ${className}`} {...props}>
       {children}
-      {required && <span className="required-indicator">*</span>}
+      {required && <span className="label__required" title="Obligatorio">*</span>}
     </label>
   );
 };

@@ -7,6 +7,7 @@ import TableRow from '../Atoms/TableRow';
 import TableCell from '../Atoms/TableCell';
 import TableHeader from '../Atoms/TableHeader';
 import TableBody from '../Atoms/TableBody';
+import './DesktopAttendance.css';
 
 const DesktopAttendance = ({
     classrooms,
@@ -25,9 +26,8 @@ const DesktopAttendance = ({
     saving,
     viewMode,
     onToggleViewMode,
-
     onOpenDetails,
-    onShowHistory // New prop
+    onShowHistory
 }) => {
 
     const renderDatePicker = () => {
@@ -38,8 +38,7 @@ const DesktopAttendance = ({
                 <select
                     value={selectedDate.substring(0, 4)}
                     onChange={(e) => setSelectedDate(`${e.target.value}-01-01`)}
-                    className="select-field"
-                    style={{ maxWidth: '120px', marginLeft: '1rem' }}
+                    className="select-field desktop-attendance__year-picker"
                 >
                     {years.map(y => <option key={y} value={y}>{y}</option>)}
                 </select>
@@ -51,8 +50,7 @@ const DesktopAttendance = ({
                     type="month"
                     value={selectedDate.substring(0, 7)}
                     onChange={(e) => setSelectedDate(`${e.target.value}-01`)}
-                    className="input-field"
-                    style={{ maxWidth: '200px', marginLeft: '1rem' }}
+                    className="input-field desktop-attendance__date-picker"
                 />
             );
         }
@@ -61,47 +59,46 @@ const DesktopAttendance = ({
                 type="date"
                 value={selectedDate}
                 onChange={(e) => setSelectedDate(e.target.value)}
-                className="input-field"
-                style={{ maxWidth: '200px', marginLeft: '1rem' }}
+                className="input-field desktop-attendance__date-picker"
             />
         );
     };
 
     const renderDailyView = () => {
-        // Calculate stats
-        const presentCount = students.filter(s => attendanceRecords[s.id] === 'presente').length;
+        const isPresent = (st) => st === 'presente' || st === 'llegada_tarde' || st === 'retiro_anticipado';
+        const presentCount = students.filter(s => isPresent(attendanceRecords[s.id])).length;
         const absentCount = students.filter(s => attendanceRecords[s.id] === 'ausente').length;
-        const unregisteredCount = students.length - presentCount - absentCount;
+        const unregisteredCount = students.filter(s => !attendanceRecords[s.id]).length;
 
-        const boysPresent = students.filter(s => s.gender === 'M' && attendanceRecords[s.id] === 'presente').length;
-        const girlsPresent = students.filter(s => s.gender === 'F' && attendanceRecords[s.id] === 'presente').length;
+        const boysPresent = students.filter(s => s.gender === 'M' && isPresent(attendanceRecords[s.id])).length;
+        const girlsPresent = students.filter(s => s.gender === 'F' && isPresent(attendanceRecords[s.id])).length;
 
         const isViewMode = viewMode === 'view';
 
         return (
             <>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '1rem', marginBottom: '1.5rem' }}>
-                    <div style={{ padding: '1rem', backgroundColor: '#d1fae5', borderRadius: '8px', textAlign: 'center', border: '1px solid #10b981' }}>
-                        <div style={{ fontSize: '1.8rem', fontWeight: 'bold', color: '#047857' }}>{presentCount}</div>
-                        <div style={{ color: '#065f46', fontWeight: '500' }}>Presentes</div>
+                <div className="desktop-attendance__stats">
+                    <div className="desktop-attendance__stat-card desktop-attendance__stat-card--present">
+                        <div className="desktop-attendance__stat-value desktop-attendance__stat-value--present">{presentCount}</div>
+                        <div className="desktop-attendance__stat-label desktop-attendance__stat-label--present">Presentes</div>
                     </div>
-                    <div style={{ padding: '1rem', backgroundColor: '#fee2e2', borderRadius: '8px', textAlign: 'center', border: '1px solid #ef4444' }}>
-                        <div style={{ fontSize: '1.8rem', fontWeight: 'bold', color: '#b91c1c' }}>{absentCount}</div>
-                        <div style={{ color: '#991b1b', fontWeight: '500' }}>Ausentes</div>
+                    <div className="desktop-attendance__stat-card desktop-attendance__stat-card--absent">
+                        <div className="desktop-attendance__stat-value desktop-attendance__stat-value--absent">{absentCount}</div>
+                        <div className="desktop-attendance__stat-label desktop-attendance__stat-label--absent">Ausentes</div>
                     </div>
                     {!isViewMode && (
-                        <div style={{ padding: '1rem', backgroundColor: '#f3f4f6', borderRadius: '8px', textAlign: 'center', border: '1px solid #9ca3af' }}>
-                            <div style={{ fontSize: '1.8rem', fontWeight: 'bold', color: '#4b5563' }}>{unregisteredCount}</div>
-                            <div style={{ color: '#374151', fontWeight: '500' }}>Sin Registro</div>
+                        <div className="desktop-attendance__stat-card desktop-attendance__stat-card--unregistered">
+                            <div className="desktop-attendance__stat-value desktop-attendance__stat-value--unregistered">{unregisteredCount}</div>
+                            <div className="desktop-attendance__stat-label desktop-attendance__stat-label--unregistered">Sin Registro</div>
                         </div>
                     )}
-                    <div style={{ padding: '1rem', backgroundColor: '#dbeafe', borderRadius: '8px', textAlign: 'center', border: '1px solid #3b82f6' }}>
-                        <div style={{ fontSize: '1.8rem', fontWeight: 'bold', color: '#1e40af' }}>{boysPresent}</div>
-                        <div style={{ color: '#1e3a8a', fontWeight: '500' }}>Nenes Presentes</div>
+                    <div className="desktop-attendance__stat-card desktop-attendance__stat-card--boys">
+                        <div className="desktop-attendance__stat-value desktop-attendance__stat-value--boys">{boysPresent}</div>
+                        <div className="desktop-attendance__stat-label desktop-attendance__stat-label--boys">Nenes Presentes</div>
                     </div>
-                    <div style={{ padding: '1rem', backgroundColor: '#fce7f3', borderRadius: '8px', textAlign: 'center', border: '1px solid #ec4899' }}>
-                        <div style={{ fontSize: '1.8rem', fontWeight: 'bold', color: '#be185d' }}>{girlsPresent}</div>
-                        <div style={{ color: '#831843', fontWeight: '500' }}>Nenas Presentes</div>
+                    <div className="desktop-attendance__stat-card desktop-attendance__stat-card--girls">
+                        <div className="desktop-attendance__stat-value desktop-attendance__stat-value--girls">{girlsPresent}</div>
+                        <div className="desktop-attendance__stat-label desktop-attendance__stat-label--girls">Nenas Presentes</div>
                     </div>
                 </div>
 
@@ -120,63 +117,44 @@ const DesktopAttendance = ({
                             const status = attendanceRecords[student.id];
                             const fullName = `${student.first_name} ${student.paternal_surname || ''} ${student.maternal_surname || ''}`.trim();
 
-                            // Map generic status to display
                             let statusLabel = 'Sin Registro';
-                            let statusClass = 'status-none';
+                            let statusModifier = 'none';
 
-                            if (status === 'presente') { statusLabel = 'Presente'; statusClass = 'status-active'; }
-                            else if (status === 'ausente') { statusLabel = 'Ausente'; statusClass = 'status-inactive'; }
-                            else if (status === 'llegada_tarde') { statusLabel = 'Llegada Tarde'; statusClass = 'status-warning'; }
-                            else if (status === 'retiro_anticipado') { statusLabel = 'Retiro Anticipado'; statusClass = 'status-info'; }
-
-                            // Styles for view mode
-                            const statusStyle = isViewMode ? {
-                                padding: '5px 10px',
-                                borderRadius: '4px',
-                                fontWeight: 'bold',
-                                backgroundColor: status === 'presente' ? '#d1fae5' : status === 'ausente' ? '#fee2e2' : '#f3f4f6',
-                                color: status === 'presente' ? '#065f46' : status === 'ausente' ? '#991b1b' : '#374151'
-                            } : {};
+                            if (status === 'presente') { statusLabel = 'Presente'; statusModifier = 'present'; }
+                            else if (status === 'ausente') { statusLabel = 'Ausente'; statusModifier = 'absent'; }
+                            else if (status === 'llegada_tarde') { statusLabel = 'Llegada Tarde'; statusModifier = 'late'; }
+                            else if (status === 'retiro_anticipado') { statusLabel = 'Retiro Anticipado'; statusModifier = 'early'; }
 
                             return (
                                 <TableRow key={student.id}>
                                     <TableCell>{fullName}</TableCell>
-                                    <TableCell>{student.dni || 'N/A'}</TableCell>
-                                    <TableCell>{student.gender === 'M' ? 'Varón' : student.gender === 'F' ? 'Mujer' : '-'}</TableCell>
+                                    <TableCell>{student.dni || '—'}</TableCell>
+                                    <TableCell>{student.gender === 'M' ? 'Varón' : student.gender === 'F' ? 'Mujer' : '—'}</TableCell>
                                     <TableCell>
-                                        {isViewMode ? (
-                                            <span style={statusStyle}>
-                                                {statusLabel}
-                                            </span>
-                                        ) : (
-                                            <span className={`status-badge ${statusClass}`}
-                                                style={!status ? { backgroundColor: '#e5e7eb', color: '#374151', border: '1px solid #d1d5db' } : {}}>
-                                                {statusLabel}
-                                            </span>
-                                        )}
+                                        <span className={`desktop-attendance__status-badge desktop-attendance__status-badge--${statusModifier} ${isViewMode ? 'desktop-attendance__status-badge--view-mode' : ''}`}>
+                                            {statusLabel}
+                                        </span>
                                     </TableCell>
                                     {!isViewMode && (
                                         <TableCell>
-                                            <div style={{ display: 'flex', gap: '5px' }}>
-                                                {/* Button Group 1: Normal Attendance */}
+                                            <div className="desktop-attendance__item-actions">
                                                 <Button
                                                     variant={status === 'presente' ? 'danger' : 'success'}
                                                     size="small"
                                                     onClick={() => onToggleStatus(student.id, status === 'presente' ? 'ausente' : 'presente')}
                                                     title={status === 'presente' ? 'Marcar Ausente' : 'Marcar Presente'}
-                                                    style={{ minWidth: '100px' }}
+                                                    className="desktop-attendance__action-btn"
                                                 >
-                                                    {status === 'presente' ? '❌ Ausente' : '✅ Presente'}
+                                                    {status === 'presente' ? 'Ausente' : 'Presente'}
                                                 </Button>
 
-                                                {/* Button Group 2: Out of Hours / Exception */}
                                                 <Button
-                                                    variant="warning"
+                                                    variant="secondary"
                                                     size="small"
                                                     onClick={() => onOpenDetails(student, null)}
                                                     title="Fuera de Horario (Tarde/Retiro)"
                                                 >
-                                                    ⏱️/🏃 Borrar/Editar
+                                                    Editar
                                                 </Button>
                                             </div>
                                         </TableCell>
@@ -191,7 +169,6 @@ const DesktopAttendance = ({
     };
 
     const renderWeeklyView = () => {
-        // Calculate week days
         const [year, month, day] = selectedDate.split('-').map(Number);
         const d = new Date(year, month - 1, day);
         const dayOfWeek = d.getDay();
@@ -200,7 +177,7 @@ const DesktopAttendance = ({
         monday.setDate(d.getDate() - diffToMon);
 
         const weekDates = [];
-        for (let i = 0; i < 5; i++) { // Monday to Friday
+        for (let i = 0; i < 5; i++) {
             const current = new Date(monday);
             current.setDate(monday.getDate() + i);
             weekDates.push(current);
@@ -212,7 +189,7 @@ const DesktopAttendance = ({
                     <TableRow>
                         <TableCell as="th">Alumno</TableCell>
                         {weekDates.map(date => (
-                            <TableCell as="th" key={date.toISOString()}>
+                            <TableCell as="th" key={date.toISOString()} className="desktop-attendance__week-header">
                                 {date.toLocaleDateString('es-ES', { weekday: 'short', day: 'numeric' })}
                             </TableCell>
                         ))}
@@ -225,16 +202,24 @@ const DesktopAttendance = ({
                             <TableRow key={student.id}>
                                 <TableCell>{fullName}</TableCell>
                                 {weekDates.map(date => {
-                                    const dateStr = date.toISOString().split('T')[0];
-                                    // Find record
+                                    const y = date.getFullYear();
+                                    const m = String(date.getMonth() + 1).padStart(2, '0');
+                                    const d = String(date.getDate()).padStart(2, '0');
+                                    const dateStr = `${y}-${m}-${d}`;
                                     const record = attendanceHistory.find(r =>
                                         r.student_id === student.id &&
                                         (r.date.startsWith(dateStr) || new Date(r.date).toISOString().startsWith(dateStr))
                                     );
                                     const status = record ? record.status : null;
+                                    let icon = <span className="desktop-attendance__week-icon desktop-attendance__week-icon--none" title="Sin Registro">○</span>;
+                                    if (status === 'presente') icon = <span className="desktop-attendance__week-icon desktop-attendance__week-icon--present" title="Presente">✓</span>;
+                                    if (status === 'ausente') icon = <span className="desktop-attendance__week-icon desktop-attendance__week-icon--absent" title="Ausente">✕</span>;
+                                    if (status === 'llegada_tarde') icon = <span className="desktop-attendance__week-icon desktop-attendance__week-icon--late" title="Llegada Tarde">⏱</span>;
+                                    if (status === 'retiro_anticipado') icon = <span className="desktop-attendance__week-icon desktop-attendance__week-icon--early" title="Retiro Anticipado">🏃</span>;
+
                                     return (
-                                        <TableCell key={dateStr} style={{ textAlign: 'center' }}>
-                                            {status === 'presente' ? '✅' : status === 'ausente' ? '❌' : <span title="Sin Registro">⚪</span>}
+                                        <TableCell key={dateStr} className="desktop-attendance__week-cell">
+                                            {icon}
                                         </TableCell>
                                     );
                                 })}
@@ -247,7 +232,6 @@ const DesktopAttendance = ({
     };
 
     const renderSummaryView = () => {
-        // Calculate stats per student
         const studentStats = students.map(student => {
             const studentRecords = attendanceHistory.filter(r => r.student_id === student.id);
             const present = studentRecords.filter(r => r.status === 'presente' || r.status === 'llegada_tarde' || r.status === 'retiro_anticipado').length;
@@ -266,60 +250,56 @@ const DesktopAttendance = ({
 
         return (
             <>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '20px', marginBottom: '30px' }}>
-                    {/* Visual Warnings */}
-                    <div style={{ border: '1px solid #fee2e2', borderRadius: '8px', padding: '15px', background: '#fff1f2' }}>
-                        <h4 style={{ color: '#991b1b', marginTop: 0 }}>🚨 Más Faltas</h4>
+                <div className="desktop-attendance__warnings">
+                    <div className="desktop-attendance__warning-card desktop-attendance__warning-card--absent">
+                        <h4 className="desktop-attendance__warning-title desktop-attendance__warning-title--absent">Mayores Inasistencias</h4>
                         {topAbsent.length > 0 ? (
-                            <ul style={{ paddingLeft: '20px', margin: 0 }}>
+                            <ul className="desktop-attendance__warning-list">
                                 {topAbsent.map(s => (
                                     <li
                                         key={s.id}
-                                        style={{ color: '#7f1d1d', cursor: 'pointer', textDecoration: 'underline' }}
+                                        className="desktop-attendance__warning-item desktop-attendance__warning-item--absent"
                                         onClick={() => onShowHistory(s, 'ausente')}
-                                        title="Ver detalle de faltas"
                                     >
-                                        <strong>{s.first_name} {s.paternal_surname}</strong>: {s.absent}
+                                        <strong>{s.first_name} {s.paternal_surname}</strong>: {s.absent} faltas
                                     </li>
                                 ))}
                             </ul>
-                        ) : <span style={{ color: '#991b1b', fontStyle: 'italic' }}>Sin faltas registradas</span>}
+                        ) : <span className="desktop-attendance__no-warnings">Sin faltas registradas</span>}
                     </div>
 
-                    <div style={{ border: '1px solid #fef3c7', borderRadius: '8px', padding: '15px', background: '#fffbeb' }}>
-                        <h4 style={{ color: '#92400e', marginTop: 0 }}>⏱️ Llegadas Tarde</h4>
+                    <div className="desktop-attendance__warning-card desktop-attendance__warning-card--lates">
+                        <h4 className="desktop-attendance__warning-title desktop-attendance__warning-title--lates">Llegadas Tarde</h4>
                         {topLates.length > 0 ? (
-                            <ul style={{ paddingLeft: '20px', margin: 0 }}>
+                            <ul className="desktop-attendance__warning-list">
                                 {topLates.map(s => (
                                     <li
                                         key={s.id}
-                                        style={{ color: '#78350f', cursor: 'pointer', textDecoration: 'underline' }}
+                                        className="desktop-attendance__warning-item desktop-attendance__warning-item--lates"
                                         onClick={() => onShowHistory(s, 'llegada_tarde')}
-                                        title="Ver detalle de llegadas tarde"
                                     >
-                                        <strong>{s.first_name} {s.paternal_surname}</strong>: {s.lates}
+                                        <strong>{s.first_name} {s.paternal_surname}</strong>: {s.lates} registros
                                     </li>
                                 ))}
                             </ul>
-                        ) : <span style={{ color: '#92400e', fontStyle: 'italic' }}>Todos puntuales</span>}
+                        ) : <span className="desktop-attendance__no-warnings">Sin llegadas tarde</span>}
                     </div>
 
-                    <div style={{ border: '1px solid #e0e7ff', borderRadius: '8px', padding: '15px', background: '#eef2ff' }}>
-                        <h4 style={{ color: '#3730a3', marginTop: 0 }}>🏃 Retiro Anticipado</h4>
+                    <div className="desktop-attendance__warning-card desktop-attendance__warning-card--early">
+                        <h4 className="desktop-attendance__warning-title desktop-attendance__warning-title--early">Retiros Anticipados</h4>
                         {topEarly.length > 0 ? (
-                            <ul style={{ paddingLeft: '20px', margin: 0 }}>
+                            <ul className="desktop-attendance__warning-list">
                                 {topEarly.map(s => (
                                     <li
                                         key={s.id}
-                                        style={{ color: '#312e81', cursor: 'pointer', textDecoration: 'underline' }}
+                                        className="desktop-attendance__warning-item desktop-attendance__warning-item--early"
                                         onClick={() => onShowHistory(s, 'retiro_anticipado')}
-                                        title="Ver detalle de retiros anticipados"
                                     >
-                                        <strong>{s.first_name} {s.paternal_surname}</strong>: {s.early}
+                                        <strong>{s.first_name} {s.paternal_surname}</strong>: {s.early} registros
                                     </li>
                                 ))}
                             </ul>
-                        ) : <span style={{ color: '#3730a3', fontStyle: 'italic' }}>Sin retiros anticipados</span>}
+                        ) : <span className="desktop-attendance__no-warnings">Sin retiros anticipados</span>}
                     </div>
                 </div>
 
@@ -338,9 +318,8 @@ const DesktopAttendance = ({
                         {studentStats.map(student => (
                             <TableRow
                                 key={student.id}
-                                style={{ cursor: 'pointer' }}
+                                className="desktop-attendance__summary-row"
                                 onClick={() => onShowHistory(student, 'all')}
-                                title="Ver historial completo"
                             >
                                 <TableCell>{`${student.first_name} ${student.paternal_surname}`}</TableCell>
                                 <TableCell>{student.present}</TableCell>
@@ -348,10 +327,7 @@ const DesktopAttendance = ({
                                 <TableCell>{student.lates}</TableCell>
                                 <TableCell>{student.early}</TableCell>
                                 <TableCell>
-                                    <span style={{
-                                        fontWeight: 'bold',
-                                        color: student.percentage < 75 ? 'red' : 'green'
-                                    }}>
+                                    <span className={`desktop-attendance__percentage ${student.percentage < 75 ? 'desktop-attendance__percentage--low' : 'desktop-attendance__percentage--high'}`}>
                                         {student.percentage}%
                                     </span>
                                 </TableCell>
@@ -365,10 +341,10 @@ const DesktopAttendance = ({
 
     return (
         <Card>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', flexWrap: 'wrap', gap: '10px' }}>
+            <div className="desktop-attendance__header">
                 <Text variant="h1">Asistencia</Text>
 
-                <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+                <div className="desktop-attendance__actions">
                     <Button
                         variant={viewMode === 'register' && reportType === 'daily' ? 'secondary' : 'primary'}
                         onClick={() => {
@@ -394,15 +370,15 @@ const DesktopAttendance = ({
                 </div>
             </div>
 
-            <div className="attendance-header">
-                <div className="attendance-filters" style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+            <div className="desktop-attendance__controls">
+                <div className="desktop-attendance__filters">
                     <select
                         value={selectedClassroom || ''}
                         onChange={(e) => setSelectedClassroom(Number(e.target.value))}
                         className="select-field"
                     >
                         {classrooms.map(room => (
-                            <option key={room.id} value={room.id}>{room.name}</option>
+                            <option key={room.id} value={room.id}>{room.name || `Sala ${room.id}`}</option>
                         ))}
                     </select>
 
@@ -421,7 +397,7 @@ const DesktopAttendance = ({
                 </div>
             </div>
 
-            <div style={{ marginTop: '20px' }}>
+            <div className="desktop-attendance__content">
                 {reportType === 'daily' && renderDailyView()}
                 {reportType === 'weekly' && renderWeeklyView()}
                 {(reportType === 'monthly' || reportType === 'yearly') && renderSummaryView()}

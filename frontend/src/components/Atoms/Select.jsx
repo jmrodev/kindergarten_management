@@ -1,25 +1,12 @@
-import './atoms.css';
+import './Select.css';
 
 const Select = ({ label, id, options = [], value, onChange, error, required = false, disabled = false, placeholder, className = '', ...props }) => {
-  const baseClasses = 'select-field';
-  const errorClass = error ? 'select-error' : '';
-  const disabledClass = disabled ? 'select-disabled' : '';
-  const requiredClass = required ? 'select-required' : '';
-  const customClasses = className;
-
-  const selectClasses = [
-    baseClasses,
-    errorClass,
-    disabledClass,
-    requiredClass,
-    customClasses
-  ].filter(Boolean).join(' ');
-
   return (
-    <div className="select-container">
+    <div className={`select-group ${className}`}>
       {label && (
-        <label htmlFor={id} className="select-label">
-          {label} {required && <span className="required-indicator">*</span>}
+        <label htmlFor={id} className="select-group__label">
+          {label}
+          {required && <span className="select-group__required" title="Obligatorio">*</span>}
         </label>
       )}
       <select
@@ -28,7 +15,7 @@ const Select = ({ label, id, options = [], value, onChange, error, required = fa
         onChange={onChange}
         required={required}
         disabled={disabled}
-        className={selectClasses}
+        className={`select-group__field ${error ? 'select-group__field--error' : ''}`}
         {...props}
       >
         {placeholder && <option value="" disabled>{placeholder}</option>}
@@ -38,7 +25,7 @@ const Select = ({ label, id, options = [], value, onChange, error, required = fa
           </option>
         ))}
       </select>
-      {error && <span className="error-message">{error}</span>}
+      {error && <span className="select-group__error-message">{error}</span>}
     </div>
   );
 };

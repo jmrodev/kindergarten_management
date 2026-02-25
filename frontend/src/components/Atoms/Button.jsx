@@ -1,18 +1,11 @@
-import './atoms.css';
+import './Button.css';
 
 const Button = ({ children, variant = 'primary', size = 'medium', onClick, disabled = false, className = '', ...props }) => {
-  const baseClasses = 'btn';
-  const variantClass = `btn-${variant}`;
-  const sizeClass = `btn-${size}`;
-  const disabledClass = disabled ? 'btn-disabled' : '';
-  const customClasses = className;
-
   const buttonClasses = [
-    baseClasses,
-    variantClass,
-    sizeClass,
-    disabledClass,
-    customClasses
+    'button',
+    `button--${variant}`,
+    `button--${size}`,
+    className
   ].filter(Boolean).join(' ');
 
   return (

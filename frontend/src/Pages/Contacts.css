@@ -1,0 +1,133 @@
+.contacts-page {
+    padding: 0.5rem 0;
+}
+
+.contacts__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.contacts__search {
+    max-width: 360px;
+    width: 100%;
+}
+
+.contacts__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1rem;
+}
+
+.contact-card {
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 1rem;
+    border: 1px solid var(--neutral-100);
+}
+
+.contact-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--primary-200);
+    background-color: var(--primary-50);
+}
+
+.contact-card__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.5rem;
+}
+
+.contact-card__name {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--neutral-800);
+    line-height: 1.25;
+    margin: 0;
+}
+
+.contact-card__role {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.125rem 0.5rem;
+    border-radius: 6px;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    background-color: var(--primary-50);
+    color: var(--primary-700);
+    border: 1px solid var(--primary-100);
+    margin-bottom: 0.75rem;
+}
+
+.contact-card__details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin-top: 0.5rem;
+}
+
+.contact-card__row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+}
+
+.contact-card__icon {
+    font-size: 0.875rem;
+    opacity: 0.5;
+    flex-shrink: 0;
+}
+
+.contact-card__email {
+    color: var(--primary-600);
+    word-break: break-all;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.contact-card__phone {
+    color: var(--neutral-600);
+}
+
+.contact-card__classroom {
+    color: var(--neutral-500);
+    font-size: 0.75rem;
+}
+
+.contacts__empty {
+    text-align: center;
+    padding: 3rem 2rem;
+    background: white;
+    border-radius: var(--border-radius-lg);
+    border: 1px dashed var(--neutral-200);
+    margin-top: 1rem;
+}
+
+.contacts__pagination {
+    display: flex;
+    justify-content: center;
+    margin-top: 1.5rem;
+}
+
+@media (max-width: 768px) {
+    .contacts__header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .contacts__search {
+        max-width: none;
+    }
+
+    .contacts__grid {
+        grid-template-columns: 1fr;
+    }
+}

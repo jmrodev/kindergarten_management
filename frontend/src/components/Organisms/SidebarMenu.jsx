@@ -3,15 +3,15 @@ import Sidebar from './Sidebar';
 import Menu from '../Molecules/Menu';
 import MenuItem from '../Molecules/MenuItem';
 import Text from '../Atoms/Text';
-import SvgIcon from '../Atoms/SvgIcon';
+import Icon from '../Atoms/Icon';
 import Button from '../Atoms/Button';
-import './organisms.css';
+import './Sidebar.css';
 
 const SidebarMenu = ({
   items,
   collapsed = false,
   onToggleCollapse,
-  title = 'Menu Principal',
+  title = 'Menú',
   currentPath,
   ...props
 }) => {
@@ -20,28 +20,29 @@ const SidebarMenu = ({
 
   return (
     <Sidebar collapsed={collapsed} {...props}>
-      <div className="sidebar-header">
-        {!collapsed && <Text variant="h3" className="menu-title">{title}</Text>}
+      <div className="sidebar__header">
+        {!collapsed && <Text variant="h3" className="sidebar__title">{title}</Text>}
         <Button
           variant="secondary"
           size="small"
-          className="sidebar-toggle-btn"
+          className="sidebar__toggle"
           onClick={onToggleCollapse}
-          title={collapsed ? 'Expandir menú' : 'Contraer menú'}
+          title={collapsed ? 'Expandir' : 'Contraer'}
         >
           {collapsed ? '→' : '←'}
         </Button>
       </div>
-      <Menu>
+      <Menu className="sidebar__menu">
         {items.map((item, index) => (
           <MenuItem
             key={index}
             href={item.path}
             active={actualCurrentPath === item.path}
             onClick={item.onClick}
+            className="sidebar__menu-item"
           >
-            {item.icon && <SvgIcon src={item.icon} size={18} className="menu-item-icon" />}
-            {!collapsed && <span className="menu-item-text">{item.label}</span>}
+            {item.icon && <Icon src={item.icon} size={20} className="sidebar__icon" />}
+            {!collapsed && <span className="sidebar__label">{item.label}</span>}
           </MenuItem>
         ))}
       </Menu>

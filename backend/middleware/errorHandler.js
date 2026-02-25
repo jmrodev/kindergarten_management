@@ -21,6 +21,7 @@ class AppError extends Error {
 const errorHandler = (err, req, res, next) => {
     // Handle specific database errors
     if (err.errno) {
+        console.error('Original DB Error:', err); // Log the real error to debug!
         switch (err.errno) {
             case 1062: // Duplicate entry
                 const field = err.message.match(/'([^']+)'/g) || ['field'];
@@ -42,7 +43,7 @@ const errorHandler = (err, req, res, next) => {
                 err = new AppError('Requested table does not exist.', 500);
                 break;
             default:
-                err = new AppError('Database error occurred.', 500);
+                err = new AppError('Database error occurred: ' + err.message, 500);
         }
     }
 

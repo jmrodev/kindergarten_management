@@ -1,0 +1,103 @@
+.enrollments {
+    padding: 2rem;
+}
+
+.enrollments__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.enrollments__filters {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    padding: 1.25rem;
+    background-color: var(--neutral-50);
+    border-radius: 12px;
+}
+
+.enrollments__status-select {
+    min-width: 200px;
+}
+
+.enrollments__search-input {
+    flex: 1;
+    max-width: 400px;
+}
+
+.enrollments__id {
+    color: var(--text-tertiary);
+    font-family: monospace;
+    font-weight: 600;
+}
+
+.enrollments__status-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.enrollments__status-badge--pending {
+    background-color: var(--warning-100);
+    color: var(--warning-700);
+}
+
+.enrollments__status-badge--approved {
+    background-color: var(--success-100);
+    color: var(--success-700);
+}
+
+.enrollments__status-badge--rejected {
+    background-color: var(--danger-100);
+    color: var(--danger-700);
+}
+
+.enrollments__item-actions {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: flex-end;
+}
+
+.enrollments__actions-header {
+    text-align: right !important;
+}
+
+.enrollments__result {
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.enrollments__result--approved {
+    color: var(--success-600);
+}
+
+.enrollments__result--rejected {
+    color: var(--danger-600);
+}
+
+@media (max-width: 768px) {
+    .enrollments {
+        padding: 1rem;
+    }
+
+    .enrollments__header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .enrollments__filters {
+        flex-direction: column;
+    }
+
+    .enrollments__status-select,
+    .enrollments__search-input {
+        max-width: none;
+        width: 100%;
+    }
+}

@@ -1,19 +1,15 @@
-import './atoms.css';
+import './Card.css';
 import Text from './Text';
 
 const Card = ({ children, title, className = '', ...props }) => {
-  const baseClasses = 'card';
-  const customClasses = className;
-
-  const cardClasses = [
-    baseClasses,
-    customClasses
-  ].filter(Boolean).join(' ');
-
   return (
-    <div className={cardClasses} {...props}>
-      {title && <Text variant="h3" className="card-title">{title}</Text>}
-      <div className="card-content">
+    <div className={`card ${className}`} {...props}>
+      {title && (
+        <div className="card__header">
+          <Text variant="h3" className="card__title">{title}</Text>
+        </div>
+      )}
+      <div className="card__content">
         {children}
       </div>
     </div>

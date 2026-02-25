@@ -1,0 +1,47 @@
+.card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background-color: white;
+    border: 1px solid var(--neutral-100);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: var(--spacing-md);
+    overflow: hidden;
+    transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+/* Use this modifier for clickable/hoverable cards (data cards, contact cards) */
+.card--interactive:hover {
+    box-shadow: var(--shadow-md);
+    border-color: var(--primary-200);
+    transform: translateY(-2px);
+}
+
+
+.card__header {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--neutral-50);
+}
+
+.card__title {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--neutral-800);
+}
+
+.card__content {
+    padding: 1.5rem;
+    flex: 1;
+}
+
+@media (max-width: 768px) {
+    .card__content {
+        padding: 1rem;
+    }
+
+    .card__header {
+        padding: 1rem;
+    }
+}

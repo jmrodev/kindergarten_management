@@ -1,14 +1,6 @@
-import './atoms.css';
+import './Search.css';
 
 const Search = ({ placeholder = 'Buscar...', value, onChange, onSearch, className = '', ...props }) => {
-  const baseClasses = 'search-input';
-  const customClasses = className;
-
-  const searchClasses = [
-    baseClasses,
-    customClasses
-  ].filter(Boolean).join(' ');
-
   const handleKeyPress = (e) => {
     if (e.key === 'Enter' && onSearch) {
       onSearch(value);
@@ -16,20 +8,20 @@ const Search = ({ placeholder = 'Buscar...', value, onChange, onSearch, classNam
   };
 
   return (
-    <div className="search-container">
+    <div className={`search ${className}`}>
       <input
         type="text"
         placeholder={placeholder}
         value={value}
         onChange={onChange}
         onKeyPress={handleKeyPress}
-        className={searchClasses}
+        className="search__input"
         {...props}
       />
-      <button 
-        className="search-button"
+      <button
+        className="search__button"
         onClick={() => onSearch && onSearch(value)}
-        aria-label="Buscar"
+        aria-label="Ejecutar búsqueda"
       >
         🔍
       </button>

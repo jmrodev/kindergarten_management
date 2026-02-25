@@ -61,14 +61,18 @@ class Guardian {
 
   isValid() {
     // Validar campos requeridos
-    if (!this.firstName || !this.paternalSurname) {
+    const hasFirstName = this.firstName && String(this.firstName).trim() !== '';
+    const hasLastName = this.paternalSurname && String(this.paternalSurname).trim() !== '';
+
+    if (!hasFirstName || !hasLastName) {
       return false;
     }
 
     // Si tiene DNI, validar formato
     if (this.dni) {
-      const dniRegex = /^\d{7,8}$/;
-      if (!dniRegex.test(this.dni)) {
+      const dniStr = String(this.dni).trim();
+      const dniRegex = /^\d{7,15}$/; // Expanded DNI regex to match validator
+      if (!dniRegex.test(dniStr)) {
         return false;
       }
     }

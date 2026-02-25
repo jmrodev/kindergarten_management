@@ -1,0 +1,11 @@
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: var(--spacing-lg);
+    width: 100%;
+}
+
+.form-group--full-width {
+    grid-column: 1 / -1;
+}

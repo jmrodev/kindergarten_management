@@ -97,22 +97,41 @@ class AttendanceRepository {
     static async create(attendanceData) {
         const conn = await getConnection();
         try {
+            if (attendanceData.student_id && attendanceData.date) {
+                const existing = await conn.query('SELECT id, check_in_time, check_in_adult, check_out_time, check_out_adult, notes FROM attendance WHERE student_id = ? AND date = ?', [attendanceData.student_id, attendanceData.date]);
+                if (existing && existing.length > 0) {
+                    const id = existing[0].id;
+
+                    // Preservar datos previos si no vienen en el nuevo guardado
+                    attendanceData.check_in_time = attendanceData.check_in_time || existing[0].check_in_time;
+                    attendanceData.check_in_adult = attendanceData.check_in_adult || existing[0].check_in_adult;
+                    attendanceData.check_out_time = attendanceData.check_out_time || existing[0].check_out_time;
+                    attendanceData.check_out_adult = attendanceData.check_out_adult || existing[0].check_out_adult;
+                    if (!attendanceData.notes && existing[0].notes) {
+                        attendanceData.notes = existing[0].notes;
+                    }
+
+                    await AttendanceRepository.update(id, attendanceData);
+                    return id;
+                }
+            }
+
             const result = await conn.query(
                 `INSERT INTO attendance (student_id, date, status, leave_type_optional, 
          classroom_id, staff_id, check_in_time, check_out_time, check_in_adult, check_out_adult, notes) 
          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
                 [
-                    attendanceData.student_id,
-                    attendanceData.date,
-                    attendanceData.status,
-                    attendanceData.leave_type_optional,
-                    attendanceData.classroom_id,
-                    attendanceData.staff_id,
-                    attendanceData.check_in_time,
-                    attendanceData.check_out_time,
-                    attendanceData.check_in_adult,
-                    attendanceData.check_out_adult,
-                    attendanceData.notes
+                    attendanceData.student_id || null,
+                    attendanceData.date || null,
+                    attendanceData.status || null,
+                    attendanceData.leave_type_optional || null,
+                    attendanceData.classroom_id || null,
+                    attendanceData.staff_id || null,
+                    attendanceData.check_in_time || null,
+                    attendanceData.check_out_time || null,
+                    attendanceData.check_in_adult || null,
+                    attendanceData.check_out_adult || null,
+                    attendanceData.notes || null
                 ]
             );
             return result.insertId;
@@ -130,17 +149,17 @@ class AttendanceRepository {
          check_in_time = ?, check_out_time = ?, check_in_adult = ?, check_out_adult = ?, notes = ? 
          WHERE id = ?`,
                 [
-                    attendanceData.student_id,
-                    attendanceData.date,
-                    attendanceData.status,
-                    attendanceData.leave_type_optional,
-                    attendanceData.classroom_id,
-                    attendanceData.staff_id,
-                    attendanceData.check_in_time,
-                    attendanceData.check_out_time,
-                    attendanceData.check_in_adult,
-                    attendanceData.check_out_adult,
-                    attendanceData.notes,
+                    attendanceData.student_id || null,
+                    attendanceData.date || null,
+                    attendanceData.status || null,
+                    attendanceData.leave_type_optional || null,
+                    attendanceData.classroom_id || null,
+                    attendanceData.staff_id || null,
+                    attendanceData.check_in_time || null,
+                    attendanceData.check_out_time || null,
+                    attendanceData.check_in_adult || null,
+                    attendanceData.check_out_adult || null,
+                    attendanceData.notes || null,
                     id
                 ]
             );

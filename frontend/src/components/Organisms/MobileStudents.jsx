@@ -1,9 +1,9 @@
 import Card from '../Atoms/Card';
-// header removed for mobile (read-only view)
+import './Students.css';
 import Input from '../Atoms/Input';
+import Select from '../Atoms/Select';
 import DataCardList from '../Organisms/DataCardList';
 import { usePermissions } from '../../context/PermissionsContext';
-
 import { studentFields } from '../../config/fields/studentFields.jsx';
 
 const MobileStudents = ({ students, onEdit, onDelete, searchTerm, setSearchTerm, onView, statusFilter, onStatusFilterChange }) => {
@@ -12,43 +12,39 @@ const MobileStudents = ({ students, onEdit, onDelete, searchTerm, setSearchTerm,
   const canEdit = perms['students:edit'] !== undefined ? perms['students:edit'] : true;
   const canDelete = perms['students:delete'] !== undefined ? perms['students:delete'] : true;
 
-  // Filter fields for mobile view
   const cardFields = studentFields.filter(field => field.showInMobile);
 
-  // Función para combinar nombre completo
   const studentsWithFullName = students.map(s => ({
     ...s,
     full_name: `${s.first_name} ${s.paternal_surname || ''} ${s.maternal_surname || ''}`.trim()
   }));
 
   return (
-    <Card>
-      <div className="students-header">
-        {/* No mostrar botón de CRUD en móvil: vista únicamente lectura */}
+    <Card className="mobile-students">
+      <div className="mobile-students__header">
         <Input
           type="text"
           placeholder="Buscar estudiantes..."
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          className="search-input"
+          className="mobile-students__search"
         />
-        <select
-          className="select-field"
-          style={{ width: '100%', marginTop: '10px' }}
+        <Select
           value={statusFilter}
           onChange={(e) => onStatusFilterChange(e.target.value)}
-        >
-          <option value="">Todos los Estados</option>
-          <option value="activo">Activo</option>
-          <option value="preinscripto">Preinscripto</option>
-          <option value="pendiente">Pendiente</option>
-          <option value="inscripto">Inscripto</option>
-          <option value="egresado">Egresado</option>
-          <option value="sorteo">Sorteo</option>
-          <option value="inactivo">Inactivo</option>
-          <option value="rechazado">Rechazado</option>
-        </select>
-
+          className="mobile-students__filter"
+          options={[
+            { value: '', label: 'Todos los Estados' },
+            { value: 'activo', label: 'Activo' },
+            { value: 'preinscripto', label: 'Preinscripto' },
+            { value: 'pendiente', label: 'Pendiente' },
+            { value: 'inscripto', label: 'Inscripto' },
+            { value: 'egresado', label: 'Egresado' },
+            { value: 'sorteo', label: 'Sorteo' },
+            { value: 'inactivo', label: 'Inactivo' },
+            { value: 'rechazado', label: 'Rechazado' }
+          ]}
+        />
       </div>
 
       <DataCardList

@@ -1,118 +1,62 @@
-/* Estilos para la página de estudiantes */
-.students-header {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: var(--spacing-md);
-}
-
-.search-input {
-  max-width: 300px;
-}
-
+/* 
+ * Global Status Badge Styles (Available for all components)
+ */
 .status-badge {
-  padding: 4px 8px;
-  border-radius: 4px;
-  color: white;
-  font-size: var(--font-size-sm);
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 80px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
 }
 
-.status-active {
-  background-color: var(--success-color);
+/* Green - Success */
+.status-activo,
+.status-active,
+.status-presente,
+.status-aprobado,
+.status-approved,
+.status-completo {
+  background-color: var(--success-50);
+  color: var(--success-700);
 }
 
-.status-inactive {
-  background-color: var(--danger-color);
+/* Red - Danger */
+.status-inactivo,
+.status-inactive,
+.status-ausente,
+.status-rechazado,
+.status-rejected,
+.status-incompleto {
+  background-color: var(--danger-50);
+  color: var(--danger-700);
 }
 
-.status-presente {
-  background-color: var(--success-color);
-}
-
-.status-ausente {
-  background-color: var(--danger-color);
-}
-
+/* Orange/Yellow - Warning */
+.status-pendiente,
+.status-pending,
 .status-tarde {
-  background-color: var(--warning-color);
+  background-color: var(--warning-50);
+  color: var(--warning-700);
 }
 
-.actions-cell {
-  display: flex;
-  gap: var(--spacing-xs);
+/* Blue - Info */
+.status-preinscripto,
+.status-inscrito,
+.status-inscripto,
+.status-sorteo,
+.status-no_informado {
+  background-color: var(--primary-50);
+  color: var(--primary-700);
 }
 
-.action-btn {
-  margin-right: 0 !important;
-  /* Override any existing margins */
-}
-
-/* Estilos para la página de maestros */
-.teachers-header {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: var(--spacing-md);
-}
-
-/* Estilos para la página de clases */
-.classes-header {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: var(--spacing-md);
-}
-
-/* Estilos para la página de asistencia */
-.attendance-header {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: var(--spacing-md);
-  gap: var(--spacing-md);
-}
-
-.attendance-filters {
-  display: flex;
-  gap: var(--spacing-md);
-}
-
-.class-select,
-.date-input {
-  width: auto;
-}
-
-/* Estilos para la página de inscripciones */
-.enrollments-header {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: var(--spacing-md);
-  gap: var(--spacing-md);
-}
-
-.enrollments-filters {
-  display: flex;
-  gap: var(--spacing-md);
-}
-
-.status-pendiente {
-  background-color: var(--warning-color);
-}
-
-.status-aprobado {
-  background-color: var(--success-color);
-}
-
-.status-inscrito {
-  background-color: var(--info-color);
-}
-
-.status-rechazado {
-  background-color: var(--danger-color);
-}
-
+/* Purple - Specialty */
 .status-egresado {
-  background-color: #9333ea;
-  /* Purple 600 */
-}
-
-.status-sorteo {
-  background-color: #0ea5e9;
-  /* Sky 500 - Info */
+  background-color: #f3e8ff;
+  color: #7e22ce;
 }

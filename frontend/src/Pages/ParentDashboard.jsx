@@ -3,8 +3,10 @@ import { useNavigate } from 'react-router-dom';
 import Card from '../components/Atoms/Card';
 import Button from '../components/Atoms/Button';
 import Text from '../components/Atoms/Text';
+import Loading from '../components/Atoms/Loading';
 import DataCardList from '../components/Organisms/DataCardList';
 import api from '../utils/api';
+import './ParentDashboard.css';
 
 const ParentDashboard = () => {
     const navigate = useNavigate();
@@ -22,8 +24,6 @@ const ParentDashboard = () => {
 
     const fetchChildren = async () => {
         try {
-            // Assuming endpoint exists or needs to be created/verified
-            // Using existing authService logic, parents access children via specific endpoint
             const response = await api.get('/api/parent-portal/my-children');
             setChildren(response.children || []);
         } catch (error) {
@@ -38,33 +38,31 @@ const ParentDashboard = () => {
     };
 
     const handleChildClick = (child) => {
-        // Future implementation: Navigate to detailed child view
         console.log('Clicked child:', child);
     };
 
     return (
-        <div className="dashboard-container" style={{ padding: '20px' }}>
-            <div style={{ marginBottom: '20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <div>
+        <div className="parent-dashboard">
+            <div className="parent-dashboard__header">
+                <div className="parent-dashboard__welcome-section">
                     <Text variant="h2">Bienvenido, {user?.name || 'Familia'}</Text>
-                    <Text variant="subtitle">Panel de gestión familiar</Text>
+                    <Text variant="p" className="text-secondary">Panel de gestión familiar</Text>
                 </div>
                 <Button variant="primary" onClick={handleRegisterClick}>
-                    + Inscribir Alumno
+                    Inscribir Alumno
                 </Button>
             </div>
 
             <Card title="Mis Hijos">
                 {loading ? (
-                    <div>Cargando información...</div>
+                    <Loading message="Cargando información..." />
                 ) : children.length > 0 ? (
                     <DataCardList
                         items={children}
                         title="Mis Hijos"
                         itemTitleKey="nombre"
                         itemSubtitleKey="apellidoPaterno"
-                        onCardClick={handleChildClick}
-                        emptyMessage="No hay alumnos registrados"
+                        onItemSelect={handleChildClick}
                         fields={[
                             { label: 'DNI', key: 'dni' },
                             { label: 'Fecha Nacimiento', key: 'fechaNacimiento', type: 'date' },
@@ -75,8 +73,8 @@ const ParentDashboard = () => {
                         ]}
                     />
                 ) : (
-                    <div style={{ textAlign: 'center', padding: '40px' }}>
-                        <Text variant="body" style={{ marginBottom: '20px', display: 'block' }}>
+                    <div className="parent-dashboard__empty">
+                        <Text variant="p" className="parent-dashboard__empty-text">
                             No tienes ningún alumno registrado o en proceso de inscripción.
                         </Text>
                         <Button variant="secondary" onClick={handleRegisterClick}>

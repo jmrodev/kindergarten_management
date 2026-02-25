@@ -1,24 +1,16 @@
-import './atoms.css';
+import './HamburgerMenu.css';
 
-const HamburgerMenu = ({ isOpen, onClick, className = '', ariaLabel = 'Toggle menu' }) => {
-  const baseClasses = 'hamburger-menu';
-  const customClasses = className;
-
-  const hamburgerClasses = [
-    baseClasses,
-    customClasses
-  ].filter(Boolean).join(' ');
-
+const HamburgerMenu = ({ isOpen, onClick, className = '', ariaLabel = 'Abrir menú' }) => {
   return (
     <button
-      className={`hamburger-btn ${isOpen ? 'hamburger-btn-open' : ''}`}
+      className={`hamburger ${isOpen ? 'hamburger--open' : ''} ${className}`}
       onClick={onClick}
       aria-label={ariaLabel}
       type="button"
     >
-      <span className="hamburger-line"></span>
-      <span className="hamburger-line"></span>
-      <span className="hamburger-line"></span>
+      <span className="hamburger__line"></span>
+      <span className="hamburger__line"></span>
+      <span className="hamburger__line"></span>
     </button>
   );
 };

@@ -1,0 +1,199 @@
+.dashboard {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.dashboard__header {
+    margin-bottom: 2rem;
+}
+
+.dashboard__title {
+    margin-bottom: 0.25rem;
+}
+
+.dashboard__subtitle {
+    color: var(--text-tertiary);
+}
+
+/* Stats Section */
+.dashboard__stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+.stat-card {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.5rem;
+    border-radius: var(--border-radius-lg);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+}
+
+.stat-card--blue {
+    background-color: var(--primary-50);
+    border: 1px solid var(--primary-100);
+}
+
+.stat-card--green {
+    background-color: var(--success-50);
+    border: 1px solid var(--success-100);
+}
+
+.stat-card--orange {
+    background-color: var(--warning-50);
+    border: 1px solid var(--warning-100);
+}
+
+.stat-card--purple {
+    background-color: #f3e8ff;
+    border: 1px solid #e9d5ff;
+}
+
+.stat-card__icon {
+    width: 56px;
+    height: 56px;
+    background-color: white;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.75rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.stat-card__content {
+    flex: 1;
+}
+
+.stat-card__label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--neutral-600);
+    margin-bottom: 0.25rem;
+}
+
+.stat-card__value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--neutral-900);
+    line-height: 1;
+}
+
+/* Classroom Stats */
+.classroom-stats {
+    width: 100%;
+}
+
+.classroom-stats__row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.classroom-stats__name {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.classroom-stats__values {
+    display: flex;
+    gap: 0.75rem;
+    font-size: 0.8rem;
+}
+
+/* Birthdays Section */
+.dashboard__sections {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.birthday-section {
+    margin-bottom: 2rem;
+}
+
+.birthday-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.birthday-card {
+    padding: 1.25rem;
+}
+
+.birthday-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.birthday-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--neutral-100);
+}
+
+.birthday-item:last-child {
+    border-bottom: none;
+}
+
+.birthday-item__name {
+    font-weight: 600;
+}
+
+.birthday-item__date {
+    font-size: 0.85rem;
+    color: var(--text-tertiary);
+    background: var(--neutral-50);
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+/* Quick Actions */
+.quick-actions__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.quick-action-btn {
+    width: 100%;
+}
+
+/* System Info */
+.system-info__item {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--neutral-100);
+    font-size: 0.9rem;
+}
+
+.status-online {
+    color: var(--success-600);
+    font-weight: 600;
+}
+
+@media (max-width: 1024px) {
+    .dashboard__sections {
+        grid-template-columns: 1fr;
+    }
+}

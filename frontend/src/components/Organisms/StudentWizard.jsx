@@ -2,8 +2,10 @@ import { useState, useEffect } from 'react';
 import Card from '../Atoms/Card';
 import Button from '../Atoms/Button';
 import Text from '../Atoms/Text';
-import { StepChildInfo, StepAddress, StepMedical, StepAuth, StepFamily, StepReview } from '../Molecules/WizardSteps';
-import './organisms.css';
+import { StepChildInfo, StepAddress, StepMedical, StepAuth, StepFamily, StepReview } from '../Molecules/WizardSteps/index';
+import api from '../../utils/api';
+import Loading from '../Atoms/Loading';
+import './StudentWizard.css';
 
 const STEPS = [
     { id: 1, title: 'Datos Básicos', component: StepChildInfo },
@@ -14,21 +16,13 @@ const STEPS = [
     { id: 6, title: 'Revisión', component: StepReview }
 ];
 
-/**
- * Generic Student Wizard
- * @param {Object} initialData - Pre-filled data
- * @param {Function} onSaveDraft - Callback to save draft (auto or manual)
- * @param {Function} onSubmit - Callback for final submission
- * @param {boolean} isLoading - External loading state
- * @param {string} title - Wizard title
- */
 const StudentWizard = ({
     initialData = {},
     onSaveDraft,
     onSubmit,
     isLoading = false,
     title = "Inscripción de Estudiante",
-    savingStatus = "saved" // saved, saving, error
+    savingStatus = "saved"
 }) => {
     const [currentStep, setCurrentStep] = useState(initialData.currentStep || 1);
     const [formData, setFormData] = useState({
@@ -36,11 +30,8 @@ const StudentWizard = ({
         guardians: initialData.guardians || []
     });
 
-    // Update form data if initialData changes drastically (e.g. loaded async)
     useEffect(() => {
         if (initialData && Object.keys(initialData).length > 0) {
-            // Merge to avoid overwriting user progress if they started typing before load? 
-            // For now, simpler to just set it if formData is empty, or trust parent to manage loading state.
             setFormData(prev => ({
                 ...prev,
                 ...initialData,
@@ -52,19 +43,13 @@ const StudentWizard = ({
         }
     }, [initialData]);
 
-    // Handle changes
     const handleChange = (e) => {
         const { name, value, type, checked } = e.target;
-        console.log('[WIZARD] handleChange:', { name, value, type, checked });
         setFormData(prev => {
             const newData = {
                 ...prev,
                 [name]: type === 'checkbox' ? checked : value
             };
-            console.log('[WIZARD] Updated formData:', newData);
-
-            // Auto-save trigger
-            // Wrap in setTimeout to avoid "Cannot update a component while rendering a different component"
             if (onSaveDraft) {
                 setTimeout(() => {
                     onSaveDraft(newData, currentStep);
@@ -75,7 +60,6 @@ const StudentWizard = ({
     };
 
     const handleAddGuardian = (guardian) => {
-        console.log('[WIZARD] Adding guardian:', guardian);
         setFormData(prev => ({
             ...prev,
             guardians: [...(prev.guardians || []), guardian]
@@ -92,28 +76,27 @@ const StudentWizard = ({
     const handleNext = () => {
         if (currentStep < STEPS.length) {
             const nextStep = currentStep + 1;
-            console.log('[WIZARD] Moving to next step:', nextStep, 'Current formData:', formData);
-
-            // Auto-save guardian if on Step 5 (Responsables) by getting latest state
             if (currentStep === 5) {
-                // Dispatch event to trigger auto-save
                 const autoSaveEvent = new CustomEvent('autoSaveGuardian');
                 window.dispatchEvent(autoSaveEvent);
-
-                // Wait for event to be processed, then advance
                 setTimeout(() => {
-                    // Read the latest state without causing renders
                     setFormData(currentFormData => {
-                        console.log('[WIZARD] Checking guardians after auto-save:', currentFormData.guardians);
+                        const invalidGuardians = (currentFormData.guardians || []).filter(g => {
+                            return !g.first_name || !g.paternal_surname || !g.dni;
+                        });
 
-                        // Schedule the navigation and save as separate updates
+                        if (invalidGuardians.length > 0) {
+                            alert('Datos incompletos en uno o más responsables.');
+                            return currentFormData;
+                        }
+
                         Promise.resolve().then(() => {
                             setCurrentStep(nextStep);
                             window.scrollTo(0, 0);
                             if (onSaveDraft) onSaveDraft(currentFormData, nextStep);
                         });
 
-                        return currentFormData; // Don't modify state
+                        return currentFormData;
                     });
                 }, 350);
             } else {
@@ -133,163 +116,84 @@ const StudentWizard = ({
     };
 
     const handleSubmit = () => {
-        console.log('[WIZARD] Submitting formData:', JSON.stringify(formData, null, 2));
-        if (onSubmit) onSubmit(formData);
+        const cleanedGuardians = (formData.guardians || []).filter(g => {
+            return (g.first_name?.trim() && g.paternal_surname?.trim() && g.dni?.trim());
+        });
+
+        const finalData = { ...formData, guardians: cleanedGuardians };
+        if (onSubmit) onSubmit(finalData);
     };
 
     const [healthInsurances, setHealthInsurances] = useState([]);
     const [pediatricians, setPediatricians] = useState([]);
-
-    useEffect(() => {
-        const fetchHealthInsurances = async () => {
-            try {
-                const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:3000/api';
-                const token = localStorage.getItem('token');
-                const response = await fetch(`${apiUrl}/health-insurances`, {
-                    headers: { 'Authorization': `Bearer ${token}` }
-                });
-                if (response.ok) {
-                    const data = await response.json();
-                    setHealthInsurances(data.data || []);
-                }
-            } catch (error) {
-                console.error("Error fetching health insurances", error);
-            }
-        };
-        const fetchPediatricians = async () => {
-            try {
-                const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:3000/api';
-                const token = localStorage.getItem('token');
-                const response = await fetch(`${apiUrl}/pediatricians`, {
-                    headers: { 'Authorization': `Bearer ${token}` }
-                });
-                if (response.ok) {
-                    const data = await response.json();
-                    setPediatricians(data.data || []);
-                }
-            } catch (error) {
-                console.error("Error fetching pediatricians", error);
-            }
-        };
-        fetchHealthInsurances();
-        fetchPediatricians();
-    }, []);
-
     const [classrooms, setClassrooms] = useState([]);
+
     useEffect(() => {
-        const fetchClassrooms = async () => {
+        const fetchData = async () => {
             try {
-                const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:3000/api';
-                const token = localStorage.getItem('token');
-                const response = await fetch(`${apiUrl}/classrooms`, {
-                    headers: { 'Authorization': `Bearer ${token}` }
-                });
-                if (response.ok) {
-                    const data = await response.json();
-                    setClassrooms(data.data || data || []);
-                }
+                const [hiRes, pedRes, classRes] = await Promise.all([
+                    api.get('/api/health-insurances'),
+                    api.get('/api/pediatricians'),
+                    api.get('/api/classrooms')
+                ]);
+                setHealthInsurances(hiRes.data || hiRes || []);
+                setPediatricians(pedRes.data || pedRes || []);
+                setClassrooms(classRes.data || classRes || []);
             } catch (error) {
-                console.error("Error fetching classrooms", error);
+                console.error("Error fetching wizard metadata", error);
             }
         };
-        fetchClassrooms();
+        fetchData();
     }, []);
 
     const verifyStudentDni = async (dni) => {
         if (!dni) return null;
         try {
-            const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:3000/api';
-            const token = localStorage.getItem('token');
-
-            const response = await fetch(`${apiUrl}/students?dni=${dni}`, {
-                method: 'GET',
-                headers: {
-                    'Authorization': `Bearer ${token}`,
-                    'Content-Type': 'application/json'
-                }
-            });
-
-            if (!response.ok) throw new Error('Error verifying student');
-
-            const data = await response.json();
-            // API returns { status: 'success', data: [...] } or just [...] depending on implementation.
-            // Controller getAllStudents returns { status: 'success', data: students, ... }
+            const data = await api.get(`/api/students?dni=${dni}`);
             const students = data.data || data;
-
-            if (students && students.length > 0) {
-                return students[0];
-            }
-            return null;
-        } catch (error) {
-            console.error("Error verifying student", error);
-            return null;
-        }
+            return (students && students.length > 0) ? students[0] : null;
+        } catch (error) { return null; }
     };
 
     const verifyGuardianDni = async (dni) => {
         if (!dni) return null;
         try {
-            const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:3000/api';
-            const token = localStorage.getItem('token');
-
-            const response = await fetch(`${apiUrl}/guardians?dni=${dni}`, {
-                method: 'GET',
-                headers: {
-                    'Authorization': `Bearer ${token}`,
-                    'Content-Type': 'application/json'
-                }
-            });
-
-            if (!response.ok) throw new Error('Error verifying guardian');
-
-            const data = await response.json();
-            if (data && data.length > 0) {
-                return data[0];
-            }
-            return null;
-        } catch (error) {
-            console.error("Error verifying guardian", error);
-            // Optionally notify user of technical error
-            return null;
-        }
+            const response = await api.get(`/api/guardians?dni=${dni}`);
+            const data = response.data || response;
+            return (data && data.length > 0) ? data[0] : null;
+        } catch (error) { return null; }
     };
 
-    if (isLoading) return <div className="loading-container">Cargando...</div>;
+    if (isLoading) return <Loading message="Preparando formulario..." />;
 
     const CurrentStepComponent = STEPS[currentStep - 1].component;
 
     return (
-        <div className="wizard-container">
-            <Card className="wizard-card">
-                {/* Header / Stepper */}
-                <div className="wizard-header">
+        <div className="student-wizard">
+            <Card className="student-wizard__card">
+                <header className="student-wizard__header">
                     <Text variant="h2">{title}</Text>
-
-                    <div className="stepper">
+                    <nav className="student-wizard__stepper">
                         {STEPS.map(step => (
                             <div
                                 key={step.id}
-                                onClick={() => {
-                                    // Optional: Allow clicking to navigate back to completed steps
-                                    if (step.id < currentStep) setCurrentStep(step.id);
-                                }}
-                                className={`step-indicator ${step.id === currentStep ? 'active' : ''} ${step.id < currentStep ? 'completed' : ''} ${step.id < currentStep ? 'cursor-pointer' : 'cursor-default'}`}
+                                onClick={() => { if (step.id < currentStep) setCurrentStep(step.id); }}
+                                className={`student-wizard__step ${step.id === currentStep ? 'student-wizard__step--active' : ''} ${step.id < currentStep ? 'student-wizard__step--completed student-wizard__step--clickable' : ''}`}
                             >
-                                <div className="step-circle">{step.id}</div>
-                                <span className="step-label">{step.title}</span>
+                                <div className="student-wizard__circle">{step.id}</div>
+                                <span className="student-wizard__label">{step.title}</span>
                             </div>
                         ))}
-                    </div>
+                    </nav>
 
-                    <div className="save-indicator">
-                        {savingStatus === 'saving' && <span className="text-muted">Guardando...</span>}
-                        {savingStatus === 'saved' && <span className="text-success">Borrador guardado</span>}
-                        {savingStatus === 'error' && <span className="text-danger">Error al guardar</span>}
+                    <div className="student-wizard__save-status">
+                        {savingStatus === 'saving' && <span className="student-wizard__status--saving">Sincronizando...</span>}
+                        {savingStatus === 'saved' && <span className="student-wizard__status--saved">✓ Cambios guardados</span>}
+                        {savingStatus === 'error' && <span className="student-wizard__status--error">⚠️ Error de red</span>}
                     </div>
-                </div>
+                </header>
 
-                {/* Body */}
-                <div className="wizard-body">
+                <div className="student-wizard__body">
                     <CurrentStepComponent
                         data={formData}
                         onChange={handleChange}
@@ -303,26 +207,25 @@ const StudentWizard = ({
                     />
                 </div>
 
-                {/* Footer */}
-                <div className="wizard-footer">
+                <footer className="student-wizard__footer">
                     <Button
                         variant="secondary"
                         onClick={handleBack}
                         disabled={currentStep === 1}
                     >
-                        Atrás
+                        Anterior
                     </Button>
 
                     {currentStep < STEPS.length ? (
                         <Button variant="primary" onClick={handleNext}>
-                            Siguiente
+                            Siguiente Paso
                         </Button>
                     ) : (
                         <Button variant="success" onClick={handleSubmit}>
-                            {initialData && initialData.id ? 'Guardar Cambios' : 'Finalizar & Guardar'}
+                            {initialData?.id ? 'Guardar Cambios' : 'Confirmar e Inscribir'}
                         </Button>
                     )}
-                </div>
+                </footer>
             </Card>
         </div>
     );

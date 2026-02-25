@@ -1,18 +1,11 @@
-import './atoms.css';
+import './Table.css';
 
 const TableRow = ({ children, active = false, className = '', ...props }) => {
-  const baseClasses = 'table-row';
-  const activeClass = active ? 'table-row-active' : '';
-  const customClasses = className;
-
-  const rowClasses = [
-    baseClasses,
-    activeClass,
-    customClasses
-  ].filter(Boolean).join(' ');
-
   return (
-    <tr className={rowClasses} {...props}>
+    <tr
+      className={`table__row ${active ? 'table__row--active' : ''} ${className}`}
+      {...props}
+    >
       {children}
     </tr>
   );

@@ -1,16 +1,8 @@
-import './atoms.css';
+import './Table.css';
 
 const TableBody = ({ children, className = '', ...props }) => {
-  const baseClasses = 'table-body';
-  const customClasses = className;
-
-  const bodyClasses = [
-    baseClasses,
-    customClasses
-  ].filter(Boolean).join(' ');
-
   return (
-    <tbody className={bodyClasses} {...props}>
+    <tbody className={`table__body ${className}`} {...props}>
       {children}
     </tbody>
   );

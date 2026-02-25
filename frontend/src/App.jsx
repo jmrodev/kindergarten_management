@@ -7,17 +7,18 @@ import api from './utils/api';
 import AppLayout from './components/Organisms/AppLayout';
 import SidebarMenu from './components/Organisms/SidebarMenu';
 import HeaderWithMenu from './components/Atoms/HeaderWithMenu';
-import Dashboard from './Pages/dashboard';
+import Dashboard from './Pages/Dashboard';
 import ParentDashboard from './Pages/ParentDashboard';
 import Login from './Pages/Login';
-import Students from './Pages/students';
-import Staff from './Pages/staff';
-import Classes from './Pages/classes';
-import Attendance from './Pages/attendance';
-import Enrollments from './Pages/enrollments';
+import Students from './Pages/Students';
+import Staff from './Pages/Staff';
+import Classes from './Pages/Classes';
+import Attendance from './Pages/Attendance';
+import Enrollments from './Pages/Enrollments';
 import MobileMenu from './components/Organisms/MobileMenu';
 import ParentRegistrationWrapper from './components/Organisms/ParentRegistrationWrapper';
 import Contacts from './Pages/Contacts';
+import PermissionsView from './Pages/Permissions';
 
 function App() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -100,6 +101,11 @@ function App() {
     // Enrollments - ONLY if has inscripciones:ver permission in BD
     if (can('inscripciones', 'ver')) {
       baseItems.push({ path: '/enrollments', label: 'Inscripciones', icon: '/src/assets/svg/menu.svg' });
+    }
+
+    // Configuración general o de permisos
+    if (can('configuracion', 'ver')) {
+      baseItems.push({ path: '/permissions', label: 'Configuración (Permisos)', icon: '/src/assets/svg/menu.svg' });
     }
 
     // Permissions management removed per user request
@@ -306,6 +312,7 @@ function App() {
           <Route path="/attendance" element={<Attendance />} />
           <Route path="/enrollments" element={<Enrollments />} />
           <Route path="/contacts" element={<Contacts />} />
+          <Route path="/permissions" element={<PermissionsView />} />
           <Route path="/parent/register" element={<ParentRegistrationWrapper />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

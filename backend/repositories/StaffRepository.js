@@ -40,6 +40,17 @@ class StaffRepository {
         params.push(filters.classroomId);
       }
 
+      if (filters.search) {
+        query += ` AND (
+          s.first_name LIKE ? OR 
+          s.paternal_surname LIKE ? OR 
+          s.email LIKE ? OR 
+          r.role_name LIKE ?
+        )`;
+        const searchVal = `%${filters.search}%`;
+        params.push(searchVal, searchVal, searchVal, searchVal);
+      }
+
       // Apply sorting
       query += ' GROUP BY s.id ORDER BY s.paternal_surname, s.first_name';
 
@@ -263,6 +274,17 @@ class StaffRepository {
       if (filters.classroomId) {
         query += ' AND c.id = ?';
         params.push(filters.classroomId);
+      }
+
+      if (filters.search) {
+        query += ` AND (
+          s.first_name LIKE ? OR 
+          s.paternal_surname LIKE ? OR 
+          s.email LIKE ? OR 
+          r.role_name LIKE ?
+        )`;
+        const searchVal = `%${filters.search}%`;
+        params.push(searchVal, searchVal, searchVal, searchVal);
       }
 
       const result = await conn.query(query, params);

@@ -1,0 +1,229 @@
+.desktop-attendance__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.desktop-attendance__actions {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.desktop-attendance__controls {
+    margin-bottom: 2rem;
+    padding: 1rem;
+    background: var(--neutral-50);
+    border-radius: var(--border-radius);
+}
+
+.desktop-attendance__filters {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.desktop-attendance__date-picker,
+.desktop-attendance__year-picker {
+    min-width: 150px;
+}
+
+/* Stats */
+.desktop-attendance__stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.desktop-attendance__stat-card {
+    padding: 1rem;
+    border-radius: 12px;
+    background: white;
+    border: 1px solid var(--neutral-200);
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+}
+
+.desktop-attendance__stat-card--present {
+    border-left: 4px solid var(--success-500);
+}
+
+.desktop-attendance__stat-card--absent {
+    border-left: 4px solid var(--danger-500);
+}
+
+.desktop-attendance__stat-card--unregistered {
+    border-left: 4px solid var(--neutral-400);
+}
+
+.desktop-attendance__stat-card--boys {
+    border-left: 4px solid var(--primary-500);
+}
+
+.desktop-attendance__stat-card--girls {
+    border-left: 4px solid #f472b6;
+}
+
+.desktop-attendance__stat-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+}
+
+.desktop-attendance__stat-label {
+    font-size: 0.8rem;
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+/* Table Cells and Badges */
+.desktop-attendance__status-badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.desktop-attendance__status-badge--none {
+    background: var(--neutral-100);
+    color: var(--neutral-600);
+}
+
+.desktop-attendance__status-badge--present {
+    background: var(--success-100);
+    color: var(--success-700);
+}
+
+.desktop-attendance__status-badge--absent {
+    background: var(--danger-100);
+    color: var(--danger-700);
+}
+
+.desktop-attendance__status-badge--late {
+    background: var(--warning-100);
+    color: var(--warning-700);
+}
+
+.desktop-attendance__status-badge--early {
+    background: var(--info-100);
+    color: var(--info-700);
+}
+
+.desktop-attendance__status-badge--view-mode {
+    font-size: 0.85rem;
+    padding: 6px 12px;
+}
+
+.desktop-attendance__item-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+/* Weekly View */
+.desktop-attendance__week-header {
+    text-align: center;
+    min-width: 80px;
+}
+
+.desktop-attendance__week-cell {
+    text-align: center;
+}
+
+.desktop-attendance__week-icon {
+    font-size: 1.25rem;
+    line-height: 1;
+}
+
+.desktop-attendance__week-icon--present {
+    color: var(--success-500);
+}
+
+.desktop-attendance__week-icon--absent {
+    color: var(--danger-500);
+}
+
+.desktop-attendance__week-icon--late {
+    color: var(--warning-500);
+}
+
+.desktop-attendance__week-icon--early {
+    color: var(--info-500);
+}
+
+.desktop-attendance__week-icon--none {
+    color: var(--neutral-300);
+}
+
+/* Summary View Warnings */
+.desktop-attendance__warnings {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.desktop-attendance__warning-card {
+    padding: 1.25rem;
+    border-radius: 12px;
+    border: 1px solid var(--neutral-200);
+}
+
+.desktop-attendance__warning-card--absent {
+    background: var(--danger-50);
+    border-color: var(--danger-100);
+}
+
+.desktop-attendance__warning-card--lates {
+    background: var(--warning-50);
+    border-color: var(--warning-100);
+}
+
+.desktop-attendance__warning-card--early {
+    background: var(--info-50);
+    border-color: var(--info-100);
+}
+
+.desktop-attendance__warning-title {
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.desktop-attendance__warning-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.desktop-attendance__warning-item {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.desktop-attendance__warning-item:hover {
+    text-decoration: underline;
+}
+
+.desktop-attendance__summary-row {
+    cursor: pointer;
+}
+
+.desktop-attendance__percentage {
+    font-weight: 700;
+}
+
+.desktop-attendance__percentage--high {
+    color: var(--success-600);
+}
+
+.desktop-attendance__percentage--low {
+    color: var(--danger-600);
+}

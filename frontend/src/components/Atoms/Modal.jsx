@@ -1,22 +1,17 @@
 import { useEffect } from 'react';
-import '../Atoms/atoms.css';
+import './Modal.css';
 
-// Global counter to handle nested modals
 let openModalsCount = 0;
 
-const Modal = ({ isOpen, onClose, title, children, size = 'md' }) => {
+const Modal = ({ isOpen, onClose, title, children, size = 'md', className = '' }) => {
   useEffect(() => {
     if (isOpen) {
       openModalsCount++;
       document.body.style.overflow = 'hidden';
-      // Optional: prevents layout shift
-      document.body.style.paddingRight = 'var(--scrollbar-width, 0px)';
-
       return () => {
         openModalsCount--;
         if (openModalsCount === 0) {
           document.body.style.overflow = 'unset';
-          document.body.style.paddingRight = '0px';
         }
       };
     }
@@ -30,23 +25,21 @@ const Modal = ({ isOpen, onClose, title, children, size = 'md' }) => {
     }
   };
 
-  const sizeClasses = {
-    sm: 'modal-sm',
-    md: 'modal-md',
-    lg: 'modal-lg',
-    xl: 'modal-xl'
-  };
-
   return (
-    <div className="modal-backdrop" onClick={handleBackdropClick}>
-      <div className={`modal ${sizeClasses[size]}`} onClick={(e) => e.stopPropagation()}>
-        <div className="modal-header">
-          <h4 className="modal-title">{title}</h4>
-          <button className="modal-close" onClick={onClose} aria-label="Cerrar">
-            &times;
+    <div className="modal" onClick={handleBackdropClick}>
+      <div
+        className={`modal__dialog modal__dialog--${size} ${className}`}
+        onClick={(e) => e.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+      >
+        <header className="modal__header">
+          <h2 className="modal__title">{title}</h2>
+          <button className="modal__close" onClick={onClose} aria-label="Cerrar modal">
+            ✕
           </button>
-        </div>
-        <div className="modal-body">
+        </header>
+        <div className="modal__body">
           {children}
         </div>
       </div>

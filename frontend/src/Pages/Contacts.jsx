@@ -1,140 +1,140 @@
-import { useState, useEffect } from 'react';
-import Card from '../components/Atoms/Card';
+import { useState, useEffect, useCallback } from 'react';
 import Text from '../components/Atoms/Text';
 import Input from '../components/Atoms/Input';
+import Loading from '../components/Atoms/Loading';
+import Card from '../components/Atoms/Card';
 import usersService from '../services/usersService';
 import Pagination from '../components/Atoms/Pagination';
-import '../components/Organisms/organisms.css'; // Re-use styles
+import ContactDetailModal from '../components/Organisms/ContactDetailModal';
+import './Contacts.css';
 
 const Contacts = () => {
     const [contacts, setContacts] = useState([]);
     const [loading, setLoading] = useState(true);
     const [page, setPage] = useState(1);
     const [totalPages, setTotalPages] = useState(1);
-    const [limit] = useState(12); // Grid layout, 12 fits nicely
+    const [limit] = useState(12);
     const [searchTerm, setSearchTerm] = useState('');
+    const [debouncedSearch, setDebouncedSearch] = useState('');
+    const [selectedContact, setSelectedContact] = useState(null);
+    const [isModalOpen, setIsModalOpen] = useState(false);
 
     useEffect(() => {
-        loadContacts();
-    }, [page]);
+        const timer = setTimeout(() => {
+            setDebouncedSearch(searchTerm);
+            setPage(1);
+        }, 500);
+        return () => clearTimeout(timer);
+    }, [searchTerm]);
 
-    const loadContacts = async () => {
+    const loadContacts = useCallback(async () => {
         try {
             setLoading(true);
-            // Use the directory endpoint which is accessible to all
-            const response = await usersService.getDirectory({ page, limit });
+            const response = await usersService.getDirectory({ page, limit, search: debouncedSearch });
 
-            let allContacts = [];
             if (response.data) {
-                allContacts = response.data;
+                setContacts(response.data);
                 if (response.meta) setTotalPages(response.meta.totalPages);
             } else if (Array.isArray(response)) {
-                allContacts = response;
+                setContacts(response);
             }
-
-            setContacts(allContacts);
         } catch (err) {
             console.error("Error loading contacts", err);
         } finally {
             setLoading(false);
         }
-    };
+    }, [page, limit, debouncedSearch]);
 
-    const normalizeText = (text) => {
-        return text ? text.toString().toLowerCase().normalize('NFD').replace(/[\u0300-\u0386]/g, '') : '';
-    };
+    useEffect(() => {
+        loadContacts();
+    }, [loadContacts]);
 
-    const filteredContacts = contacts.filter(person => {
-        const fullName = `${person.first_name} ${person.paternal_surname}`;
-        return normalizeText(fullName).includes(normalizeText(searchTerm)) ||
-            (person.email && normalizeText(person.email).includes(normalizeText(searchTerm))) ||
-            (person.role_name && normalizeText(person.role_name).includes(normalizeText(searchTerm)));
-    });
+    const handleCardClick = (person) => {
+        setSelectedContact(person);
+        setIsModalOpen(true);
+    };
 
     return (
         <div className="contacts-page">
-            <div className="page-header" style={{ marginBottom: '1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
-                <Text variant="h1">Directorio de Contactos</Text>
-                <div style={{ maxWidth: '400px', width: '100%' }}>
+            <div className="contacts__container">
+                <header className="contacts__header">
+                    <Text variant="h1">Directorio de Contactos</Text>
                     <Input
                         type="text"
                         placeholder="Buscar por nombre, email o rol..."
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
+                        className="contacts__search"
                     />
-                </div>
+                </header>
+
+                {loading ? (
+                    <Loading message="Cargando directorio..." />
+                ) : (
+                    <>
+                        <div className="contacts__grid">
+                            {contacts.map(person => (
+                                <Card
+                                    key={person.id}
+                                    className="contact-card"
+                                    onClick={() => handleCardClick(person)}
+                                >
+                                    <div className="contact-card__header">
+                                        <p className="contact-card__name">
+                                            {person.first_name} {person.paternal_surname}
+                                        </p>
+                                    </div>
+
+                                    <span className="contact-card__role">{person.role_name}</span>
+
+                                    <div className="contact-card__details">
+                                        {person.email && (
+                                            <div className="contact-card__row">
+                                                <span className="contact-card__icon" role="img" aria-label="email">📧</span>
+                                                <span className="contact-card__email">{person.email}</span>
+                                            </div>
+                                        )}
+                                        {person.phone && (
+                                            <div className="contact-card__row">
+                                                <span className="contact-card__icon" role="img" aria-label="teléfono">📞</span>
+                                                <span className="contact-card__phone">{person.phone}</span>
+                                            </div>
+                                        )}
+                                        {person.classroom_name && (
+                                            <div className="contact-card__row">
+                                                <span className="contact-card__icon" role="img" aria-label="sala">🏫</span>
+                                                <span className="contact-card__classroom">{person.classroom_name}</span>
+                                            </div>
+                                        )}
+                                    </div>
+                                </Card>
+                            ))}
+                        </div>
+
+                        {contacts.length === 0 && (
+                            <div className="contacts__empty">
+                                <Text color="tertiary">No se encontraron contactos con ese criterio de búsqueda.</Text>
+                            </div>
+                        )}
+
+                        {totalPages > 1 && (
+                            <div className="contacts__pagination">
+                                <Pagination
+                                    currentPage={page}
+                                    totalPages={totalPages}
+                                    onPageChange={setPage}
+                                />
+                            </div>
+                        )}
+                    </>
+                )}
             </div>
 
-            {loading ? (
-                <div className="loading-state">Cargando contactos...</div>
-            ) : (
-                <>
-                    <div className="data-card-list">
-                        {filteredContacts.map(person => (
-                            <div key={person.id} className="data-card-item">
-                                <div className="data-card-content">
-                                    <div className="card-header" style={{ marginBottom: '0.5rem' }}>
-                                        <Text variant="h3" style={{ margin: 0 }}>{person.first_name} {person.paternal_surname}</Text>
-                                        <span className="badge" style={{
-                                            backgroundColor: '#e3f2fd',
-                                            color: '#1565c0',
-                                            padding: '2px 8px',
-                                            borderRadius: '12px',
-                                            fontSize: '0.8rem',
-                                            display: 'inline-block',
-                                            marginTop: '4px'
-                                        }}>
-                                            {person.role_name}
-                                        </span>
-                                    </div>
-
-                                    <div className="contact-details" style={{ marginTop: '1rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                                        {person.email && (
-                                            <div className="contact-row" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                                                <span role="img" aria-label="email">📧</span>
-                                                <a href={`mailto:${person.email}`} style={{ color: 'var(--primary-color)', textDecoration: 'none' }}>
-                                                    {person.email}
-                                                </a>
-                                            </div>
-                                        )}
-
-                                        {person.phone && (
-                                            <div className="contact-row" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                                                <span role="img" aria-label="phone">📞</span>
-                                                <a href={`tel:${person.phone}`} style={{ color: 'inherit', textDecoration: 'none' }}>
-                                                    {person.phone}
-                                                </a>
-                                            </div>
-                                        )}
-
-                                        {person.classroom_name && (
-                                            <div className="contact-row" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginTop: '0.5rem', color: '#666' }}>
-                                                <span role="img" aria-label="classroom">🏫</span>
-                                                <small>{person.classroom_name}</small>
-                                            </div>
-                                        )}
-                                    </div>
-                                </div>
-                                {/* No actions section - Read Only */}
-                            </div>
-                        ))}
-                    </div>
-
-                    {filteredContacts.length === 0 && !loading && (
-                        <div style={{ textAlign: 'center', padding: '2rem', color: '#666' }}>
-                            No se encontraron contactos.
-                        </div>
-                    )}
-
-                    {!loading && (
-                        <Pagination
-                            currentPage={page}
-                            totalPages={totalPages}
-                            onPageChange={setPage}
-                        />
-                    )}
-                </>
-            )}
+            <ContactDetailModal
+                isOpen={isModalOpen}
+                onClose={() => setIsModalOpen(false)}
+                contact={selectedContact}
+            />
         </div>
     );
 };

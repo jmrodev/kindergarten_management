@@ -9,23 +9,28 @@ class GuardianController {
         try {
             const sanitizedBody = sanitizeObject(req.body, sanitizeWhitespace);
             const guardianData = Guardian.fromDbRow({
-                first_name: sanitizedBody.nombre || sanitizedBody.firstName,
-                middle_name_optional: sanitizedBody.segundoNombre || sanitizedBody.middleName,
-                paternal_surname: sanitizedBody.apellidoPaterno || sanitizedBody.paternalSurname,
-                maternal_surname: sanitizedBody.apellidoMaterno || sanitizedBody.maternalSurname,
-                preferred_surname: sanitizedBody.apellidoPreferido || sanitizedBody.preferredSurname,
-                address_id: sanitizedBody.direccionId || sanitizedBody.addressId,
+                first_name: sanitizedBody.nombre || sanitizedBody.firstName || sanitizedBody.first_name,
+                middle_name_optional: sanitizedBody.segundoNombre || sanitizedBody.middleName || sanitizedBody.middle_name_optional,
+                paternal_surname: sanitizedBody.apellidoPaterno || sanitizedBody.paternalSurname || sanitizedBody.paternal_surname,
+                maternal_surname: sanitizedBody.apellidoMaterno || sanitizedBody.maternalSurname || sanitizedBody.maternal_surname,
+                preferred_surname: sanitizedBody.apellidoPreferido || sanitizedBody.preferredSurname || sanitizedBody.preferred_surname,
+                dni: sanitizedBody.dni || sanitizedBody.identification,
+                address_id: sanitizedBody.direccionId || sanitizedBody.addressId || sanitizedBody.address_id,
                 phone: sanitizedBody.telefono || sanitizedBody.phone,
-                email_optional: sanitizedBody.email,
-                authorized_pickup: sanitizedBody.autorizadoRetiro || sanitizedBody.authorizedPickup,
-                authorized_change: sanitizedBody.autorizadoCambio || sanitizedBody.authorizedChange
+                email_optional: sanitizedBody.email || sanitizedBody.email_optional,
+                workplace: sanitizedBody.workplace || sanitizedBody.lugarTrabajo,
+                work_phone: sanitizedBody.workPhone || sanitizedBody.telefonoTrabajo || sanitizedBody.work_phone,
+                authorized_pickup: sanitizedBody.autorizadoRetiro || sanitizedBody.authorizedPickup || sanitizedBody.authorized_pickup || false,
+                authorized_change: sanitizedBody.autorizadoCambio || sanitizedBody.authorizedChange || sanitizedBody.authorized_change || false,
+                role_id: sanitizedBody.role_id || sanitizedBody.roleId,
+                parent_portal_user_id: sanitizedBody.parent_portal_user_id || sanitizedBody.parentPortalUserId
             });
 
             if (!guardianData.isValid()) {
                 throw new AppError('Invalid guardian data', 400);
             }
 
-            const created = await GuardianRepository.create(guardianData);
+            const created = await GuardianRepository.create(guardianData.toDbRow());
             res.status(201).json(created);
         } catch (error) {
             console.error('Error in createGuardian:', error);
@@ -79,23 +84,29 @@ class GuardianController {
             const { id } = req.params;
             const sanitizedBody = sanitizeObject(req.body, sanitizeWhitespace);
             const guardianData = Guardian.fromDbRow({
-                first_name: sanitizedBody.nombre || sanitizedBody.firstName,
-                middle_name_optional: sanitizedBody.segundoNombre || sanitizedBody.middleName,
-                paternal_surname: sanitizedBody.apellidoPaterno || sanitizedBody.paternalSurname,
-                maternal_surname: sanitizedBody.apellidoMaterno || sanitizedBody.maternalSurname,
-                preferred_surname: sanitizedBody.apellidoPreferido || sanitizedBody.preferredSurname,
-                address_id: sanitizedBody.direccionId || sanitizedBody.addressId,
+                id: id,
+                first_name: sanitizedBody.nombre || sanitizedBody.firstName || sanitizedBody.first_name,
+                middle_name_optional: sanitizedBody.segundoNombre || sanitizedBody.middleName || sanitizedBody.middle_name_optional,
+                paternal_surname: sanitizedBody.apellidoPaterno || sanitizedBody.paternalSurname || sanitizedBody.paternal_surname,
+                maternal_surname: sanitizedBody.apellidoMaterno || sanitizedBody.maternalSurname || sanitizedBody.maternal_surname,
+                preferred_surname: sanitizedBody.apellidoPreferido || sanitizedBody.preferredSurname || sanitizedBody.preferred_surname,
+                dni: sanitizedBody.dni || sanitizedBody.identification,
+                address_id: sanitizedBody.direccionId || sanitizedBody.addressId || sanitizedBody.address_id,
                 phone: sanitizedBody.telefono || sanitizedBody.phone,
-                email_optional: sanitizedBody.email,
-                authorized_pickup: sanitizedBody.autorizadoRetiro || sanitizedBody.authorizedPickup,
-                authorized_change: sanitizedBody.autorizadoCambio || sanitizedBody.authorizedChange
+                email_optional: sanitizedBody.email || sanitizedBody.email_optional,
+                workplace: sanitizedBody.workplace || sanitizedBody.lugarTrabajo,
+                work_phone: sanitizedBody.workPhone || sanitizedBody.telefonoTrabajo || sanitizedBody.work_phone,
+                authorized_pickup: sanitizedBody.autorizadoRetiro || sanitizedBody.authorizedPickup || sanitizedBody.authorized_pickup || false,
+                authorized_change: sanitizedBody.autorizadoCambio || sanitizedBody.authorizedChange || sanitizedBody.authorized_change || false,
+                role_id: sanitizedBody.role_id || sanitizedBody.roleId,
+                parent_portal_user_id: sanitizedBody.parent_portal_user_id || sanitizedBody.parentPortalUserId
             });
 
             if (!guardianData.isValid()) {
                 throw new AppError('Invalid guardian data', 400);
             }
 
-            const updated = await GuardianRepository.update(id, guardianData);
+            const updated = await GuardianRepository.update(id, guardianData.toDbRow());
             res.status(200).json(updated);
         } catch (error) {
             console.error(`Error in updateGuardian for id ${req.params.id}:`, error);
@@ -140,8 +151,12 @@ class GuardianController {
             const relationData = {
                 relationship: sanitizedBody.relacion || sanitizedBody.relationship,
                 isPrimary: sanitizedBody.esPrincipal || sanitizedBody.isPrimary || false,
+                isEmergency: sanitizedBody.emergencia || sanitizedBody.isEmergency || false,
                 authorizedPickup: sanitizedBody.autorizadoRetiro || sanitizedBody.authorizedPickup || false,
                 authorizedDiaperChange: sanitizedBody.autorizadoPañales || sanitizedBody.authorizedDiaperChange || false,
+                canPickup: sanitizedBody.canPickup !== undefined ? sanitizedBody.canPickup : (sanitizedBody.autorizadoRetiro || sanitizedBody.authorizedPickup),
+                canChangeDiaper: sanitizedBody.canChangeDiaper !== undefined ? sanitizedBody.canChangeDiaper : (sanitizedBody.autorizadoPañales || sanitizedBody.authorizedDiaperChange),
+                hasRestrainingOrder: sanitizedBody.restriccion || sanitizedBody.hasRestrainingOrder || false,
                 notes: sanitizedBody.notas || sanitizedBody.notes
             };
 
@@ -160,8 +175,12 @@ class GuardianController {
             const relationData = {
                 relationship: sanitizedBody.relacion || sanitizedBody.relationship,
                 isPrimary: sanitizedBody.esPrincipal || sanitizedBody.isPrimary || false,
+                isEmergency: sanitizedBody.emergencia || sanitizedBody.isEmergency || false,
                 authorizedPickup: sanitizedBody.autorizadoRetiro || sanitizedBody.authorizedPickup || false,
                 authorizedDiaperChange: sanitizedBody.autorizadoPañales || sanitizedBody.authorizedDiaperChange || false,
+                canPickup: sanitizedBody.canPickup !== undefined ? sanitizedBody.canPickup : (sanitizedBody.autorizadoRetiro || sanitizedBody.authorizedPickup),
+                canChangeDiaper: sanitizedBody.canChangeDiaper !== undefined ? sanitizedBody.canChangeDiaper : (sanitizedBody.autorizadoPañales || sanitizedBody.authorizedDiaperChange),
+                hasRestrainingOrder: sanitizedBody.restriccion || sanitizedBody.hasRestrainingOrder || false,
                 notes: sanitizedBody.notas || sanitizedBody.notes
             };
 

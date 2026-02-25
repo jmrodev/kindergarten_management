@@ -1,9 +1,8 @@
+import { useState } from 'react';
 import Card from '../Atoms/Card';
 import Text from '../Atoms/Text';
 import Modal from '../Atoms/Modal';
-import './organisms.css';
-
-import { useState } from 'react';
+import './DataCardList.css';
 
 const DataCardList = ({
   items,
@@ -12,10 +11,10 @@ const DataCardList = ({
   onEdit,
   onDelete,
   onAdd,
-  onItemSelect, // Nueva prop para manejar la selección de ítems
+  onItemSelect,
   renderActions = true,
   itemTitleKey = 'name',
-  itemSubtitleKey = null, // Nueva prop para subtítulo opcional
+  itemSubtitleKey = null,
   showHeader = true,
 }) => {
   const [selectedItem, setSelectedItem] = useState(null);
@@ -24,7 +23,6 @@ const DataCardList = ({
     if (onItemSelect) {
       onItemSelect(item);
     } else {
-      // Si no hay onItemSelect, mostrar detalle en modal
       setSelectedItem(item);
     }
   };
@@ -35,7 +33,7 @@ const DataCardList = ({
 
   return (
     <>
-      <Card className="data-card-container">
+      <div className={`data-card-container ${showHeader ? 'data-card-container--with-header' : ''}`}>
         {showHeader && (
           <div className="data-card-header">
             <Text variant="h1">{title}</Text>
@@ -61,22 +59,17 @@ const DataCardList = ({
                       </div>
                     )}
                   </div>
-                  {/* Summary fields */}
-                  <div className="data-card-fields summary-only">
+
+                  <div className="data-card-fields data-card-fields--summary">
                     {fields && fields.slice(0, 3).map((field, idx) => {
                       const value = field.valueFn ? field.valueFn(item) : item[field.key];
-                      if (field.key === 'status') {
-                        return (
-                          <div key={idx} className="data-card-field">
-                            <span className="field-label">{field.label}:</span>
-                            <span className={`status-badge status-${(value || 'pendiente').toLowerCase()}`}>{value || 'N/A'}</span>
-                          </div>
-                        );
-                      }
+
                       return (
                         <div key={idx} className="data-card-field">
-                          <span className="field-label">{field.label}:</span>
-                          <span className="field-value">{value || 'N/A'}</span>
+                          <span className="data-card-field__label">{field.label}:</span>
+                          <span className={`data-card-field__value ${field.key === 'status' ? `status-badge status-${(value || 'pendiente').toLowerCase()}` : ''}`}>
+                            {value || 'N/A'}
+                          </span>
                         </div>
                       );
                     })}
@@ -86,9 +79,8 @@ const DataCardList = ({
             </Card>
           ))}
         </div>
-      </Card>
+      </div>
 
-      {/* Modal para mostrar el detalle */}
       {selectedItem && (
         <Modal
           isOpen={!!selectedItem}
@@ -103,15 +95,15 @@ const DataCardList = ({
 
                 let renderedValue = value;
                 if (field.type === 'phone' && value) {
-                  renderedValue = (<a href={`tel:${value}`} className="link-field">{value}</a>);
+                  renderedValue = (<a href={`tel:${value}`} className="data-card-link">{value}</a>);
                 } else if (field.type === 'email' && value) {
-                  renderedValue = (<a href={`mailto:${value}`} className="link-field">{value}</a>);
+                  renderedValue = (<a href={`mailto:${value}`} className="data-card-link">{value}</a>);
                 }
 
                 return (
                   <div key={idx} className="data-card-field">
-                    <span className="field-label">{field.label}:</span>
-                    <span className="field-value">{renderedValue || 'N/A'}</span>
+                    <span className="data-card-field__label">{field.label}:</span>
+                    <span className="data-card-field__value">{renderedValue || 'N/A'}</span>
                   </div>
                 );
               })}

@@ -1,36 +1,29 @@
-import './atoms.css';
 import HamburgerMenu from './HamburgerMenu';
+import Button from './Button';
 
 const HeaderWithMenu = ({ children, onMenuToggle, isMenuOpen, className = '', title = 'Sistema de Gestión', onLogout, ...props }) => {
-  const baseClasses = 'header';
-  const customClasses = className;
-
-  const headerClasses = [
-    baseClasses,
-    customClasses
-  ].filter(Boolean).join(' ');
-
   return (
-    <header className={headerClasses} {...props}>
-      <div className="header-content">
+    <div className={`header-wrapper ${className}`} {...props}>
+      <div className="header-wrapper__left">
         <HamburgerMenu
           isOpen={isMenuOpen}
           onClick={onMenuToggle}
           ariaLabel="Toggle navigation menu"
         />
-        <div className="header-title-container">
-          <h1 className="header-title">{title}</h1>
-        </div>
-        <div className="header-actions">
-          {onLogout && (
-            <button className="btn btn-secondary" onClick={onLogout} aria-label="Salir de sesión">
-              Salir
-            </button>
-          )}
+        <div className="header-wrapper__title-wrap">
+          <h1 className="header-wrapper__title">{title}</h1>
         </div>
       </div>
+
+      <div className="header-wrapper__actions">
+        {onLogout && (
+          <Button variant="secondary" size="small" onClick={onLogout}>
+            Cerrar Sesión
+          </Button>
+        )}
+      </div>
       {children}
-    </header>
+    </div>
   );
 };
 

@@ -1,35 +1,33 @@
-import '../Atoms/atoms.css';
+import React from 'react';
+import './Layout.css';
 
-const Layout = ({ children, sidebar, header, className = '', isMobileMenuOpen = false, ...props }) => {
-  const baseClasses = 'layout';
-  const customClasses = className;
-
-  const layoutClasses = [
-    baseClasses,
-    customClasses
-  ].filter(Boolean).join(' ');
-
-  // Determinar clases para el main content basado en estado del sidebar
-  let mainContentClasses = sidebar ? "layout-main" : "layout-main-full";
-
+const Layout = ({ children, sidebar, header, className = '', isMobileMenuOpen = false, onBackdropClick, ...props }) => {
   return (
-    <>
+    <div className={`layout ${className}`}>
       {isMobileMenuOpen && (
-        <div className="mobile-menu-backdrop" onClick={props.onBackdropClick}></div>
+        <div className="layout__backdrop" onClick={onBackdropClick}></div>
       )}
-      <div className={layoutClasses}>
-        {/* Sidebar on the left */}
-        {sidebar && <div className="layout-sidebar">{sidebar}</div>}
 
-        {/* content on the right (header + main) */}
-        <div className="app-content">
-          {header && <header className="layout-header">{header}</header>}
-          <div className="layout-body">
-            <main className={mainContentClasses}>{children}</main>
-          </div>
+      {sidebar && (
+        <div className={`layout__sidebar-container ${isMobileMenuOpen ? 'layout__sidebar-container--open' : ''}`}>
+          {sidebar}
         </div>
+      )}
+
+      <div className="layout__main-container">
+        {header && (
+          <header className="layout__header">
+            {header}
+          </header>
+        )}
+
+        <main className="layout__body">
+          <div className="layout__content">
+            {children}
+          </div>
+        </main>
       </div>
-    </>
+    </div>
   );
 };
 

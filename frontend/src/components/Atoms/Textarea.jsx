@@ -1,25 +1,12 @@
-import './atoms.css';
+import './Textarea.css';
 
 const Textarea = ({ label, id, placeholder, value, onChange, error, required = false, disabled = false, rows = 3, className = '', ...props }) => {
-  const baseClasses = 'textarea-field';
-  const errorClass = error ? 'textarea-error' : '';
-  const disabledClass = disabled ? 'textarea-disabled' : '';
-  const requiredClass = required ? 'textarea-required' : '';
-  const customClasses = className;
-
-  const textareaClasses = [
-    baseClasses,
-    errorClass,
-    disabledClass,
-    requiredClass,
-    customClasses
-  ].filter(Boolean).join(' ');
-
   return (
-    <div className="textarea-container">
+    <div className={`textarea-group ${className}`}>
       {label && (
-        <label htmlFor={id} className="textarea-label">
-          {label} {required && <span className="required-indicator">*</span>}
+        <label htmlFor={id} className="textarea-group__label">
+          {label}
+          {required && <span className="textarea-group__required" title="Obligatorio">*</span>}
         </label>
       )}
       <textarea
@@ -30,10 +17,10 @@ const Textarea = ({ label, id, placeholder, value, onChange, error, required = f
         required={required}
         disabled={disabled}
         rows={rows}
-        className={textareaClasses}
+        className={`textarea-group__field ${error ? 'textarea-group__field--error' : ''}`}
         {...props}
       />
-      {error && <span className="error-message">{error}</span>}
+      {error && <span className="textarea-group__error-message">{error}</span>}
     </div>
   );
 };

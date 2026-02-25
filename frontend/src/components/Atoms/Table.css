@@ -1,0 +1,122 @@
+/* Table Base */
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: var(--border-radius);
+    background: white;
+    border: 1px solid var(--neutral-200);
+    box-shadow: var(--shadow-sm);
+}
+
+.table-container--stack {
+    border: none;
+    box-shadow: none;
+    background: transparent;
+}
+
+.table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    color: var(--text-primary);
+}
+
+/* Table Header */
+.table__header {
+    background-color: var(--neutral-50);
+}
+
+.table__cell--th {
+    padding: 0.75rem 1rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+    font-size: var(--font-size-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 2px solid var(--neutral-200);
+    text-align: left;
+}
+
+/* Table Body */
+.table__cell--td {
+    padding: 1rem;
+    border-bottom: 1px solid var(--neutral-100);
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+    vertical-align: middle;
+}
+
+.table__row:last-child .table__cell--td {
+    border-bottom: none;
+}
+
+/* Modifiers */
+.table--striped .table__row:nth-child(even) {
+    background-color: var(--neutral-50);
+}
+
+.table--hover .table__row:hover .table__cell--td {
+    background-color: var(--neutral-50);
+}
+
+.table--bordered .table__cell {
+    border: 1px solid var(--neutral-200);
+}
+
+/* Alignment */
+.table__cell--left {
+    text-align: left;
+}
+
+.table__cell--center {
+    text-align: center;
+}
+
+.table__cell--right {
+    text-align: right;
+}
+
+/* Mobile Stack View */
+@media (max-width: 768px) {
+    .table-container--stack .table {
+        display: block;
+    }
+
+    .table-container--stack .table__header {
+        display: none;
+    }
+
+    .table-container--stack .table__body,
+    .table-container--stack .table__row {
+        display: block;
+    }
+
+    .table-container--stack .table__row {
+        background: white;
+        border-radius: var(--border-radius);
+        box-shadow: var(--shadow-sm);
+        margin-bottom: 1rem;
+        border: 1px solid var(--neutral-200);
+        padding: 0.75rem;
+    }
+
+    .table-container--stack .table__cell--td {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.5rem 0;
+        border-bottom: 1px solid var(--neutral-100);
+        text-align: right;
+    }
+
+    .table-container--stack .table__cell--td:before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: var(--text-primary);
+        margin-right: 1rem;
+        text-align: left;
+    }
+
+    .table-container--stack .table__cell--td:last-child {
+        border-bottom: none;
+    }
+}

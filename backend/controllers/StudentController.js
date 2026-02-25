@@ -448,9 +448,12 @@ class StudentController {
             }
 
             // Handle Guardians Update (Array)
+            // 6. Gestionar Responsables (Guardians)
             const guardiansList = sanitizedBody.guardians || [];
 
-
+            // Limpiar relaciones existentes para evitar duplicados y permitir borrado
+            // Esto soluciona "al borrar responsable no lo borro"
+            await conn.query('DELETE FROM student_guardian WHERE student_id = ?', [id]);
 
             if (guardiansList.length > 0) {
                 // Get Tutor Role ID
@@ -496,19 +499,13 @@ class StudentController {
                     }
 
                     // 4. Update Student Linkage
+                    // Ya se hizo DELETE masivo arriba, así que aquí solo INSERT
                     await conn.query(
                         `INSERT INTO student_guardian (student_id, guardian_id, relationship_type, is_primary, is_emergency, can_pickup, has_restraining_order, can_change_diaper) 
-                         VALUES (?, ?, ?, ?, ?, ?, ?, ?) 
-                         ON DUPLICATE KEY UPDATE relationship_type=?, is_primary=?, is_emergency=?, can_pickup=?, has_restraining_order=?, can_change_diaper=?`,
+                         VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
                         [
                             id,
                             targetGuardianId,
-                            g.relationship || 'tutor',
-                            g.is_primary || false,
-                            g.is_emergency || false,
-                            g.can_pickup || false,
-                            g.has_restraining_order || false,
-                            g.can_change_diaper || false,
                             g.relationship || 'tutor',
                             g.is_primary || false,
                             g.is_emergency || false,

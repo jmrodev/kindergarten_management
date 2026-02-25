@@ -1,0 +1,154 @@
+.student-wizard {
+    max-width: 900px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.student-wizard__card {
+    min-height: 500px;
+    display: flex;
+    flex-direction: column;
+    padding: 2.5rem;
+}
+
+.student-wizard__header {
+    margin-bottom: 2.5rem;
+}
+
+.student-wizard__stepper {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 2rem;
+    position: relative;
+    padding: 0 1rem;
+}
+
+.student-wizard__stepper::before {
+    content: '';
+    position: absolute;
+    top: 17px;
+    left: 2rem;
+    right: 2rem;
+    height: 2px;
+    background-color: var(--neutral-100);
+    z-index: 1;
+}
+
+.student-wizard__step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    cursor: default;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.student-wizard__step--clickable {
+    cursor: pointer;
+}
+
+.student-wizard__circle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: white;
+    border: 2px solid var(--neutral-200);
+    color: var(--neutral-400);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    font-size: 0.9375rem;
+}
+
+.student-wizard__step--active .student-wizard__circle {
+    background-color: var(--primary-600);
+    border-color: var(--primary-600);
+    color: white;
+    box-shadow: 0 0 0 4px var(--primary-100);
+    transform: scale(1.15);
+}
+
+.student-wizard__step--completed .student-wizard__circle {
+    background-color: var(--success-500);
+    border-color: var(--success-500);
+    color: white;
+}
+
+.student-wizard__label {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    color: var(--neutral-400);
+    text-align: center;
+    max-width: 80px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: color 0.3s;
+}
+
+.student-wizard__step--active .student-wizard__label {
+    color: var(--primary-700);
+}
+
+.student-wizard__step--completed .student-wizard__label {
+    color: var(--success-700);
+}
+
+.student-wizard__save-status {
+    text-align: right;
+    font-size: 0.75rem;
+    font-weight: 600;
+    height: 1rem;
+    margin-top: 0.75rem;
+    letter-spacing: 0.01em;
+}
+
+.student-wizard__status--saving {
+    color: var(--nuetral-400);
+}
+
+.student-wizard__status--saved {
+    color: var(--success-600);
+}
+
+.student-wizard__status--error {
+    color: var(--danger-600);
+}
+
+.student-wizard__body {
+    flex: 1;
+    margin-bottom: 3rem;
+    padding: 1rem 0;
+}
+
+.student-wizard__footer {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 2rem;
+    border-top: 1px solid var(--neutral-100);
+}
+
+@media (max-width: 768px) {
+    .student-wizard__card {
+        padding: 1.5rem 1rem;
+    }
+
+    .student-wizard__label {
+        display: none;
+    }
+
+    .student-wizard__stepper::before {
+        left: 1.5rem;
+        right: 1.5rem;
+    }
+
+    .student-wizard__circle {
+        width: 32px;
+        height: 32px;
+        font-size: 0.875rem;
+    }
+}

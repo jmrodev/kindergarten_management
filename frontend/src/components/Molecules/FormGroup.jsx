@@ -1,16 +1,11 @@
-import './molecules.css';
+import './FormGroup.css';
 
-const FormGroup = ({ children, className = '', ...props }) => {
-  const baseClasses = 'form-group';
-  const customClasses = className;
-
-  const groupClasses = [
-    baseClasses,
-    customClasses
-  ].filter(Boolean).join(' ');
-
+const FormGroup = ({ children, className = '', fullWidth = false, ...props }) => {
   return (
-    <div className={groupClasses} {...props}>
+    <div
+      className={`form-group ${fullWidth ? 'form-group--full-width' : ''} ${className}`}
+      {...props}
+    >
       {children}
     </div>
   );

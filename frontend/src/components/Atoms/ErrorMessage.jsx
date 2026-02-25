@@ -1,13 +1,13 @@
-import './atoms.css';
+import './ErrorMessage.css';
 
-const ErrorMessage = ({ message = 'Ha ocurrido un error', onRetry }) => {
+const ErrorMessage = ({ message = 'Ha ocurrido un error inesperado', onRetry }) => {
   return (
-    <div className="error-container">
-      <div className="error-icon">⚠️</div>
-      <p className="error-message">{message}</p>
+    <div className="error-box">
+      <div className="error-box__icon">⚠️</div>
+      <p className="error-box__text">{message}</p>
       {onRetry && (
-        <button className="error-retry-btn" onClick={onRetry}>
-          Reintentar
+        <button className="error-box__action" onClick={onRetry}>
+          Intentar de nuevo
         </button>
       )}
     </div>

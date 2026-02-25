@@ -1,25 +1,12 @@
-import './atoms.css';
+import './Input.css';
 
 const Input = ({ label, id, type = 'text', placeholder, value, onChange, error, required = false, disabled = false, className = '', ...props }) => {
-  const baseClasses = 'input-field';
-  const errorClass = error ? 'input-error' : '';
-  const disabledClass = disabled ? 'input-disabled' : '';
-  const requiredClass = required ? 'input-required' : '';
-  const customClasses = className;
-
-  const inputClasses = [
-    baseClasses,
-    errorClass,
-    disabledClass,
-    requiredClass,
-    customClasses
-  ].filter(Boolean).join(' ');
-
   return (
-    <div className="input-container">
+    <div className={`input-group ${className}`}>
       {label && (
-        <label htmlFor={id} className="input-label">
-          {label} {required && <span className="required-indicator">*</span>}
+        <label htmlFor={id} className="input-group__label">
+          {label}
+          {required && <span className="input-group__required" title="Obligatorio">*</span>}
         </label>
       )}
       <input
@@ -30,10 +17,10 @@ const Input = ({ label, id, type = 'text', placeholder, value, onChange, error, 
         onChange={onChange}
         required={required}
         disabled={disabled}
-        className={inputClasses}
+        className={`input-group__field ${error ? 'input-group__field--error' : ''}`}
         {...props}
       />
-      {error && <span className="error-message">{error}</span>}
+      {error && <span className="input-group__error-message">{error}</span>}
     </div>
   );
 };

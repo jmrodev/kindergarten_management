@@ -1,10 +1,10 @@
-import './atoms.css';
+import './Loading.css';
 
-const Loading = ({ message = 'Cargando...' }) => {
+const Loading = ({ message = 'Cargando contenido...' }) => {
   return (
-    <div className="loading-container">
-      <div className="loading-spinner"></div>
-      <p className="loading-message">{message}</p>
+    <div className="loader">
+      <div className="loader__spinner"></div>
+      {message && <p className="loader__message">{message}</p>}
     </div>
   );
 };

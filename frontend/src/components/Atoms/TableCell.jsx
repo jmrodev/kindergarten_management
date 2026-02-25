@@ -1,28 +1,19 @@
-import './atoms.css';
+import './Table.css';
 
-const TableCell = ({ children, header = false, align = 'left', className = '', ...props }) => {
-  const baseClasses = 'table-cell';
-  const alignClass = `table-cell-${align}`;
-  const customClasses = className;
+const TableCell = ({ children, as = null, header = false, align = 'left', className = '', ...props }) => {
+  // Determine the tag: 'th' or 'td'
+  const Tag = as || (header ? 'th' : 'td');
 
   const cellClasses = [
-    baseClasses,
-    alignClass,
-    customClasses
+    header ? 'table__cell--th' : 'table__cell--td',
+    `table__cell--${align}`,
+    className
   ].filter(Boolean).join(' ');
 
-  if (header) {
-    return (
-      <th className={cellClasses} {...props}>
-        {children}
-      </th>
-    );
-  }
-
   return (
-    <td className={cellClasses} {...props}>
+    <Tag className={cellClasses} {...props}>
       {children}
-    </td>
+    </Tag>
   );
 };
 

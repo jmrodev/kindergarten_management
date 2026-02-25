@@ -22,7 +22,12 @@ const Attendance = () => {
   const [error, setError] = useState(null);
   const [saving, setSaving] = useState(false);
   const [selectedClassroom, setSelectedClassroom] = useState(null);
-  const [selectedDate, setSelectedDate] = useState(new Date().toISOString().split('T')[0]);
+  const getLocalISODate = () => {
+    const tzoffset = (new Date()).getTimezoneOffset() * 60000;
+    return (new Date(Date.now() - tzoffset)).toISOString().split('T')[0];
+  };
+
+  const [selectedDate, setSelectedDate] = useState(getLocalISODate());
   const [reportType, setReportType] = useState('daily');
   const [attendanceHistory, setAttendanceHistory] = useState([]);
   const [viewMode, setViewMode] = useState('register'); // 'register' or 'view'
@@ -74,6 +79,11 @@ const Attendance = () => {
 
     let start, end;
 
+    const formatLocal = (dateObj) => {
+      const tzoffset = dateObj.getTimezoneOffset() * 60000;
+      return (new Date(dateObj.getTime() - tzoffset)).toISOString().split('T')[0];
+    };
+
     if (reportType === 'daily') {
       return { startDate: selectedDate, endDate: selectedDate };
     } else if (reportType === 'weekly') {
@@ -86,19 +96,19 @@ const Attendance = () => {
       const sunday = new Date(monday);
       sunday.setDate(monday.getDate() + 6);
 
-      start = monday.toISOString().split('T')[0];
-      end = sunday.toISOString().split('T')[0];
+      start = formatLocal(monday);
+      end = formatLocal(sunday);
     } else if (reportType === 'monthly') {
       const firstDay = new Date(year, month - 1, 1);
       const lastDay = new Date(year, month, 0);
 
-      start = firstDay.toISOString().split('T')[0];
-      end = lastDay.toISOString().split('T')[0];
+      start = formatLocal(firstDay);
+      end = formatLocal(lastDay);
     } else if (reportType === 'yearly') {
       const firstDay = new Date(year, 0, 1);
       const lastDay = new Date(year, 11, 31);
-      start = firstDay.toISOString().split('T')[0];
-      end = lastDay.toISOString().split('T')[0];
+      start = formatLocal(firstDay);
+      end = formatLocal(lastDay);
     }
 
     return { startDate: start, endDate: end };
@@ -109,7 +119,7 @@ const Attendance = () => {
       setLoading(true);
       setError(null);
       // Fetch students from selected classroom
-      const studentsRes = await api.get(`/api/students?classroom_id=${selectedClassroom}`);
+      const studentsRes = await api.get(`/api/students?classroomId=${selectedClassroom}`);
       const studentsList = Array.isArray(studentsRes) ? studentsRes : (studentsRes.data || []);
       setStudents(studentsList);
 
@@ -281,6 +291,7 @@ const Attendance = () => {
       await Promise.all(promises);
 
       // Update original records and reset changes flag
+      setOriginalRecords({ ...attendanceRecords });
       setHasChanges(false);
 
       console.log('Asistencia guardada exitosamente');

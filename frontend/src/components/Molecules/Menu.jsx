@@ -1,18 +1,8 @@
-import '../Atoms/atoms.css';
+import './Menu.css';
 
 const Menu = ({ children, vertical = true, className = '', ...props }) => {
-  const baseClasses = 'menu';
-  const orientationClass = vertical ? 'menu-vertical' : 'menu-horizontal';
-  const customClasses = className;
-
-  const menuClasses = [
-    baseClasses,
-    orientationClass,
-    customClasses
-  ].filter(Boolean).join(' ');
-
   return (
-    <ul className={menuClasses} {...props}>
+    <ul className={`menu ${vertical ? 'menu--vertical' : 'menu--horizontal'} ${className}`} {...props}>
       {children}
     </ul>
   );

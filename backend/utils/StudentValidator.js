@@ -5,11 +5,11 @@ class StudentValidator {
     const errors = [];
 
     // Validaciones requeridas
-    if (!studentData.first_name || studentData.first_name.trim() === '') {
+    if (!studentData.first_name || (typeof studentData.first_name === 'string' && studentData.first_name.trim() === '')) {
       errors.push('Nombre es requerido');
     }
 
-    if (!studentData.paternal_surname || studentData.paternal_surname.trim() === '') {
+    if (!studentData.paternal_surname || (typeof studentData.paternal_surname === 'string' && studentData.paternal_surname.trim() === '')) {
       errors.push('Apellido paterno es requerido');
     }
 
@@ -23,7 +23,8 @@ class StudentValidator {
 
     // Validar DNI si se proporciona
     if (studentData.dni) {
-      if (studentData.dni.length < 6 || studentData.dni.length > 15) {
+      const dniStr = String(studentData.dni).trim();
+      if (dniStr.length < 6 || dniStr.length > 15) {
         errors.push('DNI inválido. Debe tener entre 6 y 15 caracteres');
       }
     }
@@ -49,13 +50,15 @@ class StudentValidator {
     // Validar guardians array
     if (studentData.guardians && Array.isArray(studentData.guardians)) {
       studentData.guardians.forEach((g, index) => {
-        if (!g.first_name || !g.paternal_surname || !g.dni) {
+        const hasFirstName = g.first_name && String(g.first_name).trim() !== '';
+        const hasLastName = g.paternal_surname && String(g.paternal_surname).trim() !== '';
+        const hasDni = g.dni && String(g.dni).trim() !== '';
+
+        if (!hasFirstName || !hasLastName || !hasDni) {
           errors.push(`Guardián #${index + 1}: Nombre, Apellido y DNI son requeridos`);
         }
       });
     }
-
-
 
     if (errors.length > 0) {
       throw new AppError(`Errores de validación: ${errors.join('; ')}`, 400);
@@ -77,7 +80,8 @@ class StudentValidator {
 
     // Validar DNI si se proporciona
     if (studentData.dni) {
-      if (studentData.dni.length < 6 || studentData.dni.length > 15) {
+      const dniStr = String(studentData.dni).trim();
+      if (dniStr.length < 6 || dniStr.length > 15) {
         errors.push('DNI inválido. Debe tener entre 6 y 15 caracteres');
       }
     }
@@ -103,13 +107,15 @@ class StudentValidator {
     // Validar guardians array for updates
     if (studentData.guardians && Array.isArray(studentData.guardians)) {
       studentData.guardians.forEach((g, index) => {
-        if (!g.first_name || !g.paternal_surname || !g.dni) {
+        const hasFirstName = g.first_name && String(g.first_name).trim() !== '';
+        const hasLastName = g.paternal_surname && String(g.paternal_surname).trim() !== '';
+        const hasDni = g.dni && String(g.dni).trim() !== '';
+
+        if (!hasFirstName || !hasLastName || !hasDni) {
           errors.push(`Guardián #${index + 1}: Nombre, Apellido y DNI son requeridos`);
         }
       });
     }
-
-
 
     if (errors.length > 0) {
       throw new AppError(`Errores de validación: ${errors.join('; ')}`, 400);

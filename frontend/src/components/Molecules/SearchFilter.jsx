@@ -1,4 +1,4 @@
-import './molecules.css';
+import './SearchFilter.css';
 import Search from '../Atoms/Search';
 import Select from '../Atoms/Select';
 

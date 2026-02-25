@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import Card from '../Atoms/Card';
 import Text from '../Atoms/Text';
 import Button from '../Atoms/Button';
+import './MobileAttendance.css';
 
 const MobileAttendance = ({
   classrooms,
@@ -21,9 +22,8 @@ const MobileAttendance = ({
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isWizardActive, setIsWizardActive] = useState(false);
   const [showSummary, setShowSummary] = useState(false);
-  const [showPresent, setShowPresent] = useState(false); // Default hidden
+  const [showPresent, setShowPresent] = useState(false);
 
-  // Reset wizard when mode changes
   useEffect(() => {
     if (viewMode === 'view') {
       setIsWizardActive(false);
@@ -31,7 +31,6 @@ const MobileAttendance = ({
     }
   }, [viewMode]);
 
-  // Reset when classroom changes
   useEffect(() => {
     setCurrentIndex(0);
     setIsWizardActive(false);
@@ -54,7 +53,7 @@ const MobileAttendance = ({
         } else {
           setShowSummary(true);
         }
-      }, 150); // Small delay for feedback
+      }, 150);
     }
   };
 
@@ -69,9 +68,11 @@ const MobileAttendance = ({
 
   const currentStudent = students[currentIndex];
 
-  // Render: Summary/Completion Screen
   if (isWizardActive && showSummary) {
-    const presentStudents = students.filter(s => attendanceRecords[s.id] === 'presente');
+    const presentStudents = students.filter(s => {
+      const st = attendanceRecords[s.id];
+      return st === 'presente' || st === 'llegada_tarde' || st === 'retiro_anticipado';
+    });
     const absentStudents = students.filter(s => attendanceRecords[s.id] === 'ausente');
     const pendingStudents = students.filter(s => !attendanceRecords[s.id]);
 
@@ -80,69 +81,50 @@ const MobileAttendance = ({
     const pendingCount = pendingStudents.length;
 
     return (
-      <div style={{ padding: '1rem', height: '100%', display: 'flex', flexDirection: 'column' }}>
-        <Text variant="h2" style={{ marginBottom: '1rem', textAlign: 'center' }}>Resumen de Asistencia</Text>
+      <div className="mobile-attendance mobile-attendance__summary">
+        <Text variant="h2" className="mobile-attendance__title">Resumen de Asistencia</Text>
 
-        <Card style={{ padding: '1rem', marginBottom: '1rem' }}>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
-            <div style={{ textAlign: 'center' }}>
-              <Text variant="h1" style={{ color: 'green' }}>{presentCount}</Text>
-              <Text>Presentes</Text>
-            </div>
-            <div style={{ textAlign: 'center' }}>
-              <Text variant="h1" style={{ color: 'red' }}>{absentCount}</Text>
-              <Text>Ausentes</Text>
-            </div>
+        <Card className="mobile-attendance__stats">
+          <div className="mobile-attendance__stat mobile-attendance__stat--present">
+            <Text variant="h1">{presentCount}</Text>
+            <Text>Presentes</Text>
+          </div>
+          <div className="mobile-attendance__stat mobile-attendance__stat--absent">
+            <Text variant="h1">{absentCount}</Text>
+            <Text>Ausentes</Text>
           </div>
           {pendingCount > 0 && (
-            <div style={{ textAlign: 'center', color: 'orange', marginTop: '1rem' }}>
+            <div className="mobile-attendance__pending-warning">
               <Text>{pendingCount} Sin Marcar</Text>
             </div>
           )}
         </Card>
 
-        <div style={{ flex: 1, overflowY: 'auto', marginBottom: '1rem', border: '1px solid #eee', borderRadius: '8px', padding: '1rem' }}>
-          {/* Pending List First (Warning) */}
+        <div className="mobile-attendance__list">
           {pendingCount > 0 && (
-            <div style={{ marginBottom: '1.5rem' }}>
-              <Text style={{ color: '#d97706', fontWeight: 'bold', borderBottom: '1px solid #fcd34d', display: 'block', marginBottom: '0.5rem' }}>⚠ Sin Marcar ({pendingCount})</Text>
-              <ul style={{ paddingLeft: '1.2rem', margin: 0 }}>
+            <div className="mobile-attendance__list-section">
+              <Text className="mobile-attendance__list-title mobile-attendance__list-title--pending">Sin Marcar ({pendingCount})</Text>
+              <ul className="mobile-attendance__items">
                 {pendingStudents.map(s => (
-                  <li key={s.id} style={{ marginBottom: '0.25rem' }}>{s.paternal_surname} {s.first_name}</li>
+                  <li key={s.id} className="mobile-attendance__item">{s.paternal_surname} {s.first_name}</li>
                 ))}
               </ul>
             </div>
           )}
 
-          {/* Absent List */}
           {absentCount > 0 && (
-            <div style={{ marginBottom: '1.5rem' }}>
-              <Text style={{ color: '#dc2626', fontWeight: 'bold', borderBottom: '1px solid #fecaca', display: 'block', marginBottom: '0.5rem' }}>Ausentes ({absentCount})</Text>
-              <ul style={{ paddingLeft: '1.2rem', margin: 0 }}>
+            <div className="mobile-attendance__list-section">
+              <Text className="mobile-attendance__list-title mobile-attendance__list-title--absent">Ausentes ({absentCount})</Text>
+              <ul className="mobile-attendance__items">
                 {absentStudents.map(s => (
-                  <li key={s.id} style={{ marginBottom: '0.25rem' }}>{s.paternal_surname} {s.first_name}</li>
+                  <li key={s.id} className="mobile-attendance__item">{s.paternal_surname} {s.first_name}</li>
                 ))}
               </ul>
             </div>
           )}
-
-          {/* Present List */}
-          {/* Present List - Hidden by default as per user request */}
-          {/* 
-          {presentCount > 0 && (
-            <div>
-              <Text style={{ color: '#059669', fontWeight: 'bold', borderBottom: '1px solid #a7f3d0', display: 'block', marginBottom: '0.5rem' }}>Presentes ({presentCount})</Text>
-              <ul style={{ paddingLeft: '1.2rem', margin: 0 }}>
-                {presentStudents.map(s => (
-                  <li key={s.id} style={{ marginBottom: '0.25rem' }}>{s.paternal_surname} {s.first_name}</li>
-                ))}
-              </ul>
-            </div>
-          )}
-          */}
         </div>
 
-        <div style={{ display: 'flex', gap: '1rem' }}>
+        <div className="mobile-attendance__footer">
           <Button variant="secondary" onClick={handlePrev} style={{ flex: 1 }}>
             Volver
           </Button>
@@ -150,7 +132,6 @@ const MobileAttendance = ({
             variant="primary"
             onClick={async () => {
               await onSave();
-              // Close wizard and summary to show the main list
               setIsWizardActive(false);
               setShowSummary(false);
             }}
@@ -164,63 +145,58 @@ const MobileAttendance = ({
     );
   }
 
-  // Render: Wizard Card
   if (isWizardActive && currentStudent) {
-    const status = attendanceRecords[currentStudent.id];
     return (
-      <div style={{ padding: '1rem', height: '100vh', display: 'flex', flexDirection: 'column' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
+      <div className="mobile-attendance__wizard">
+        <div className="mobile-attendance__wizard-header">
           <Button variant="secondary" size="small" onClick={() => setIsWizardActive(false)}>Salir</Button>
           <Text>{currentIndex + 1} / {students.length}</Text>
         </div>
 
-        <Card style={{ flex: 1, display: 'flex', flexDirection: 'column', padding: '1.5rem', justifyContent: 'center', marginBottom: '1rem' }}>
-          <Text variant="h2" style={{ textAlign: 'center', marginBottom: '0.5rem' }}>
-            {currentStudent.paternal_surname} {currentStudent.maternal_surname}
-          </Text>
-          <Text variant="h3" style={{ textAlign: 'center', marginBottom: '1.5rem', color: '#555' }}>
-            {currentStudent.first_name}
-          </Text>
-
-          <div style={{ marginBottom: '1.5rem', textAlign: 'center' }}>
-            <Text variant="small" style={{ color: '#666', display: 'block' }}>DNI: {currentStudent.dni || '-'}</Text>
-            {/* Address Display */}
-            <Text variant="small" style={{ color: '#666', display: 'block', marginTop: '0.5rem', fontWeight: 'bold' }}>
-              📍 {currentStudent.street || ''} {currentStudent.number || ''}, {currentStudent.city || ''}
+        <Card className="mobile-attendance__wizard-card">
+          <div className="mobile-attendance__student-name">
+            <Text variant="h2">
+              {currentStudent.paternal_surname} {currentStudent.maternal_surname}
+            </Text>
+            <Text variant="h3" style={{ color: '#555' }}>
+              {currentStudent.first_name}
             </Text>
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginTop: 'auto' }}>
-            {/* Primary Action: Present */}
+          <div className="mobile-attendance__student-meta">
+            <Text variant="small">DNI: {currentStudent.dni || '-'}</Text>
+            <Text variant="small" style={{ display: 'block', marginTop: '0.5rem', fontWeight: 'bold' }}>
+              {currentStudent.street || ''} {currentStudent.number || ''}, {currentStudent.city || ''}
+            </Text>
+          </div>
+
+          <div className="mobile-attendance__actions">
             <Button
-              variant="success"
+              variant="primary"
               onClick={() => handleMark('presente')}
-              style={{ padding: '1.5rem', fontSize: '1.5rem', backgroundColor: '#10b981', color: 'white', fontWeight: 'bold' }}
+              className="mobile-attendance__btn-present"
             >
-              ✅ PRESENTE
+              PRESENTE
             </Button>
 
-            {/* Secondary Actions: Exceptions */}
-            <div style={{ display: 'flex', gap: '10px' }}>
+            <div className="mobile-attendance__exception-actions">
               <Button
-                variant="warning"
+                variant="secondary"
                 onClick={() => handleMark('llegada_tarde')}
-                style={{ flex: 1, padding: '1rem', backgroundColor: '#f59e0b', color: 'white' }}
               >
-                ⏱️ Tarde
+                Llegada Tarde
               </Button>
               <Button
-                variant="info"
+                variant="secondary"
                 onClick={() => handleMark('retiro_anticipado')}
-                style={{ flex: 1, padding: '1rem', backgroundColor: '#3b82f6', color: 'white' }}
               >
-                🏃 Retiro Ant.
+                Retiro Ant.
               </Button>
             </div>
           </div>
         </Card>
 
-        <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+        <div className="mobile-attendance__nav">
           <Button
             variant="secondary"
             onClick={handlePrev}
@@ -231,47 +207,39 @@ const MobileAttendance = ({
           <Button
             variant="secondary"
             onClick={() => {
-              // Create explicit "Absent" on Skip?
-              // The user said: "por deduccion si al cerrar el turno figure ausente todo aquel que no se apreto presente".
-              // So skipping essentially leaves it undefined, which Save logic converts to 'ausente'.
-              // We just advance.
               if (currentIndex < students.length - 1) setCurrentIndex(prev => prev + 1);
               else setShowSummary(true);
             }}
           >
-            Saltar (Ausente) ➡️
+            Saltar (Ausente)
           </Button>
         </div>
       </div>
     );
   }
 
-  // Render: Initial Selection List (Default View)
   return (
-    <div style={{ padding: '1rem' }}>
-      <div style={{ marginBottom: '1rem' }}>
-        <Text variant="h1" style={{ marginBottom: '0.5rem' }}>Asistencia</Text>
-        <div style={{ display: 'flex', gap: '0.5rem' }}>
-          <Button
-            variant="secondary"
-            onClick={onToggleViewMode}
-            size="small"
-            style={{ flex: 1 }}
-          >
-            {viewMode === 'register' ? 'Ver Lista' : 'Modo Registro'}
-          </Button>
-        </div>
+    <div className="mobile-attendance__main">
+      <div className="mobile-attendance__header-row">
+        <Text variant="h1">Asistencia</Text>
+        <Button
+          variant="secondary"
+          onClick={onToggleViewMode}
+          size="small"
+          style={{ width: '100%', marginTop: '0.5rem' }}
+        >
+          {viewMode === 'register' ? 'Ver Lista' : 'Modo Registro'}
+        </Button>
       </div>
 
-      <div style={{ marginBottom: '1rem' }}>
+      <div className="mobile-attendance__controls">
         <select
           value={selectedClassroom || ''}
           onChange={(e) => setSelectedClassroom(Number(e.target.value))}
           className="select-field"
-          style={{ width: '100%', marginBottom: '0.5rem' }}
         >
           {classrooms.map(room => (
-            <option key={room.id} value={room.id}>{room.name}</option>
+            <option key={room.id} value={room.id}>{room.name || `Sala ${room.id}`}</option>
           ))}
         </select>
         <input
@@ -279,7 +247,6 @@ const MobileAttendance = ({
           value={selectedDate}
           onChange={(e) => setSelectedDate(e.target.value)}
           className="input-field"
-          style={{ width: '100%' }}
         />
       </div>
 
@@ -295,52 +262,57 @@ const MobileAttendance = ({
           </Button>
         </div>
       ) : (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-          {/* Filter Toggle */}
-          <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: '0.5rem' }}>
+        <div className="mobile-attendance__list-view">
+          <div className="mobile-attendance__toggle-view">
             <button
+              className="mobile-attendance__toggle-btn"
               onClick={() => setShowPresent(!showPresent)}
-              style={{ background: 'none', border: 'none', color: '#666', textDecoration: 'underline', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '5px' }}
             >
-              {showPresent ? '👁️ Ocultar Presentes' : '❌ Ver Presentes Ocultos'}
+              {showPresent ? 'Ocultar Presentes' : 'Ver Presentes Ocultos'}
             </button>
           </div>
 
-          {/* Filtered List View */}
           {students
             .filter(student => {
               if (showPresent) return true;
               const status = attendanceRecords[student.id];
-              // Hide if Present or Late Arrival (effectively present)
-              return status !== 'presente' && status !== 'llegada_tarde';
+              return status !== 'presente' && status !== 'llegada_tarde' && status !== 'retiro_anticipado';
             })
             .map(student => {
-              const status = attendanceRecords[student.id]; // undefined if no record
+              const status = attendanceRecords[student.id];
+              const getStatusClass = (st) => {
+                if (st === 'presente') return 'mobile-attendance__status--present';
+                if (st === 'ausente') return 'mobile-attendance__status--absent';
+                if (st === 'llegada_tarde') return 'mobile-attendance__status--late';
+                if (st === 'retiro_anticipado') return 'mobile-attendance__status--early';
+                return 'mobile-attendance__status--none';
+              };
+
+              let statusLabel = status ? status.replace('_', ' ').toUpperCase() : 'SIN REGISTRO';
+              if (status === 'llegada_tarde') statusLabel = 'LLEGADA TARDE';
+              if (status === 'retiro_anticipado') statusLabel = 'RETIRO ANTICIPADO';
+
               return (
-                <Card key={student.id} style={{ padding: '1rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <Card key={student.id} className="mobile-attendance__list-card">
                   <div>
                     <Text style={{ fontWeight: 'bold' }}>{student.paternal_surname} {student.first_name}</Text>
                     <Text variant="small" style={{ color: '#666' }}>{student.street} {student.number}</Text>
                   </div>
-                  <div style={{
-                    padding: '0.25rem 0.5rem',
-                    borderRadius: '4px',
-                    backgroundColor: status === 'presente' ? '#d1fae5' : status === 'ausente' ? '#fee2e2' : '#f3f4f6',
-                    color: status === 'presente' ? '#065f46' : status === 'ausente' ? '#991b1b' : '#374151',
-                    fontSize: '0.8rem',
-                    fontWeight: 'bold'
-                  }}>
-                    {status ? status.toUpperCase() : 'SIN REGISTRO'}
+                  <div className={`mobile-attendance__status-badge ${getStatusClass(status)}`}>
+                    {statusLabel}
                   </div>
                 </Card>
               )
             })}
 
-          {!showPresent && students.some(s => attendanceRecords[s.id] === 'presente' || attendanceRecords[s.id] === 'llegada_tarde') && (
-            <div style={{ textAlign: 'center', marginTop: '10px', color: '#999', fontSize: '0.9rem' }}>
-              Se ocultaron los alumnos presentes.
-            </div>
-          )}
+          {!showPresent && students.some(s => {
+            const st = attendanceRecords[s.id];
+            return st === 'presente' || st === 'llegada_tarde' || st === 'retiro_anticipado';
+          }) && (
+              <div style={{ textAlign: 'center', marginTop: '10px', color: '#999', fontSize: '0.9rem' }}>
+                Se ocultaron los alumnos presentes.
+              </div>
+            )}
         </div>
       )}
     </div>

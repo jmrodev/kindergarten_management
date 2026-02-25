@@ -1,45 +1,24 @@
-import { Link, useLocation } from 'react-router-dom';
-import '../Atoms/atoms.css';
+import { Link } from 'react-router-dom';
+import './Menu.css';
 
 const MenuItem = ({ children, active = false, href = '#', onClick, className = '', ...props }) => {
-  const baseClasses = 'menu-item';
-  const activeClass = active ? 'menu-item-active' : '';
-  const customClasses = className;
+  const linkClasses = `menu__link ${active ? 'menu__link--active' : ''}`;
 
-  const menuItemClasses = [
-    baseClasses,
-    activeClass,
-    customClasses
-  ].filter(Boolean).join(' ');
-
-  // If href starts with '/', use Link, otherwise use regular anchor
-  if (href.startsWith('/')) {
-    return (
-      <li className={menuItemClasses}>
-        <Link
-          to={href}
-          className="menu-link"
-          onClick={onClick}
-          {...props}
-        >
+  const content = (
+    <li className={`menu__item ${className}`}>
+      {href.startsWith('/') ? (
+        <Link to={href} className={linkClasses} onClick={onClick} {...props}>
           {children}
         </Link>
-      </li>
-    );
-  }
-
-  return (
-    <li className={menuItemClasses}>
-      <a
-        href={href}
-        className="menu-link"
-        onClick={onClick}
-        {...props}
-      >
-        {children}
-      </a>
+      ) : (
+        <a href={href} className={linkClasses} onClick={onClick} {...props}>
+          {children}
+        </a>
+      )}
     </li>
   );
+
+  return content;
 };
 
 export default MenuItem;

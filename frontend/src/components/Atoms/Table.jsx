@@ -1,4 +1,4 @@
-import './atoms.css';
+import './Table.css';
 
 const Table = ({
   children,
@@ -6,30 +6,27 @@ const Table = ({
   bordered = false,
   hover = false,
   responsive = false,
-  responsiveStack = false, // For stacked view on mobile
+  responsiveStack = false,
   className = '',
   ...props
 }) => {
-  const baseClasses = 'table';
-  const stripedClass = striped ? 'table-striped' : '';
-  const borderedClass = bordered ? 'table-bordered' : '';
-  const hoverClass = hover ? 'table-hover' : '';
-  const customClasses = className;
-
   const tableClasses = [
-    baseClasses,
-    stripedClass,
-    borderedClass,
-    hoverClass,
-    customClasses
+    'table',
+    striped ? 'table--striped' : '',
+    bordered ? 'table--bordered' : '',
+    hover ? 'table--hover' : '',
+    className
   ].filter(Boolean).join(' ');
 
-  const tableElement = <table className={tableClasses} {...props}>{children}</table>;
+  const tableElement = (
+    <table className={tableClasses} {...props}>
+      {children}
+    </table>
+  );
 
   if (responsive) {
-    const responsiveClass = responsiveStack ? 'table-responsive-stack' : 'table-responsive';
     return (
-      <div className={responsiveClass}>
+      <div className={`table-container ${responsiveStack ? 'table-container--stack' : ''}`}>
         {tableElement}
       </div>
     );

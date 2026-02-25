@@ -1,13 +1,13 @@
 import { useState } from 'react';
-import LoginCard from '../components/Atoms/LoginCard';
 import LoginForm from '../components/Molecules/LoginForm';
 import Input from '../components/Atoms/Input';
 import Button from '../components/Atoms/Button';
 import Text from '../components/Atoms/Text';
+import './Login.css';
 
 const Login = ({ onLogin }) => {
-  const [userType, setUserType] = useState('staff'); // 'staff' or 'family'
-  const [isRegistering, setIsRegistering] = useState(false); // Only for family
+  const [userType, setUserType] = useState('staff');
+  const [isRegistering, setIsRegistering] = useState(false);
 
   const [formData, setFormData] = useState({
     email: '',
@@ -43,8 +43,6 @@ const Login = ({ onLogin }) => {
       }
     }
 
-    console.log('Submitting Registration Form:', formData);
-
     try {
       const authService = await import('../services/authService');
       let data;
@@ -68,7 +66,6 @@ const Login = ({ onLogin }) => {
 
       onLogin(data.user);
     } catch (err) {
-      // Fix error handling to match api.js structure (err.payload)
       const message = err.payload?.error || err.message || 'Error de conexión con el servidor';
       setError(message);
       console.error('Auth error:', err);
@@ -85,37 +82,35 @@ const Login = ({ onLogin }) => {
   };
 
   return (
-    <div className="login-container">
-      <LoginCard>
-        <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '1.5rem', gap: '1rem' }}>
-          <Button
+    <div className="login-page">
+      <div className="login-card">
+        <header className="login-header">
+          <div className="login-logo">🏫</div>
+          <Text variant="h1" className="login-title">Kindergarten</Text>
+          <Text variant="sm" weight="medium">Gestión Institucional</Text>
+        </header>
+
+        <div className="login-type-selector">
+          <button
             type="button"
-            variant={userType === 'staff' ? 'primary' : 'secondary'}
+            className={`login-type-btn ${userType === 'staff' ? 'login-type-btn--active' : ''}`}
             onClick={() => toggleUserType('staff')}
-            style={{ flex: 1 }}
           >
-            Personal
-          </Button>
-          <Button
+            Institución
+          </button>
+          <button
             type="button"
-            variant={userType === 'family' ? 'primary' : 'secondary'}
+            className={`login-type-btn ${userType === 'family' ? 'login-type-btn--active' : ''}`}
             onClick={() => toggleUserType('family')}
-            style={{ flex: 1 }}
           >
             Familia
-          </Button>
+          </button>
         </div>
 
-        <LoginForm onSubmit={handleSubmit}>
-          <Text variant="h3" className="form-title">
-            {userType === 'staff' ? 'Acceso Personal' : (isRegistering ? 'Registro Familia' : 'Acceso Familia')}
+        <LoginForm onSubmit={handleSubmit} error={error}>
+          <Text variant="h3" className="login-form__title" weight="bold">
+            {userType === 'staff' ? 'Acceso Personal' : (isRegistering ? 'Crear Cuenta' : 'Acceso Familiar')}
           </Text>
-
-          {error && (
-            <div className="login-error">
-              {error}
-            </div>
-          )}
 
           {isRegistering && (
             <Input
@@ -165,26 +160,25 @@ const Login = ({ onLogin }) => {
             type="submit"
             variant="primary"
             disabled={loading}
-            className="login-submit-btn"
+            className="login-form__submit"
           >
-            {loading ? 'Procesando...' : (isRegistering ? 'Registrarse' : 'Iniciar Sesión')}
+            {loading ? 'Procesando...' : (isRegistering ? 'Registrarse' : 'Ingresar')}
           </Button>
 
           {userType === 'family' && (
-            <div style={{ marginTop: '1rem', textAlign: 'center' }}>
-              <Button
+            <div className="login-footer">
+              <button
                 type="button"
-                variant="text" // Assuming text variant exists or falls back to default button style but lightweight
+                className="login-toggle-mode-btn"
                 onClick={() => setIsRegistering(!isRegistering)}
-                style={{ background: 'none', border: 'none', color: '#007bff', cursor: 'pointer', textDecoration: 'underline' }}
               >
                 {isRegistering ? '¿Ya tienes cuenta? Inicia Sesión' : '¿No tienes cuenta? Regístrate'}
-              </Button>
+              </button>
             </div>
           )}
         </LoginForm>
-      </LoginCard>
-    </div >
+      </div>
+    </div>
   );
 };
 

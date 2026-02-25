@@ -1,0 +1,126 @@
+.permissions-tree {
+    max-height: 70vh;
+    overflow-y: auto;
+    padding-right: 1rem;
+}
+
+.permissions-role-node {
+    margin-bottom: 0.5rem;
+    border: 1px solid var(--neutral-200);
+    border-radius: 0.5rem;
+    overflow: hidden;
+}
+
+.permissions-role-header {
+    background-color: var(--neutral-50);
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    font-weight: bold;
+}
+
+.permissions-role-icon {
+    margin-right: 0.75rem;
+    font-size: 1.2rem;
+}
+
+.permissions-role-count {
+    margin-left: auto;
+    font-size: 0.8rem;
+    color: var(--text-tertiary);
+    font-weight: normal;
+}
+
+.permissions-module-list {
+    padding: 0.5rem 1rem;
+    background-color: white;
+}
+
+.permissions-module-node {
+    margin-left: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.permissions-module-header {
+    cursor: pointer;
+    padding: 0.5rem;
+    display: flex;
+    align-items: center;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+
+.permissions-module-header--expanded {
+    background-color: var(--primary-50);
+}
+
+.permissions-module-arrow {
+    width: 25px;
+    display: inline-block;
+    text-align: center;
+}
+
+.permissions-module-title {
+    color: var(--neutral-800);
+}
+
+.permissions-module-summary {
+    margin-left: auto;
+    font-size: 0.85rem;
+    color: var(--neutral-600);
+    background-color: var(--neutral-100);
+    padding: 2px 8px;
+    border-radius: 12px;
+}
+
+.permissions-actions-grid {
+    margin-left: 2.5rem;
+    margin-top: 0.5rem;
+    padding-bottom: 0.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 0.5rem;
+}
+
+.permissions-action-card {
+    display: flex;
+    align-items: center;
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid transparent;
+}
+
+.permissions-action-card--granted {
+    border-color: var(--success-200);
+    background-color: var(--success-50);
+}
+
+.permissions-action-card--denied {
+    border-color: var(--danger-200);
+    background-color: var(--danger-50);
+}
+
+.permissions-action-icon {
+    margin-right: 0.5rem;
+    font-size: 1rem;
+}
+
+.permissions-action-text {
+    font-weight: 500;
+}
+
+.permissions-action-text--granted {
+    color: var(--success-700);
+}
+
+.permissions-action-text--denied {
+    color: var(--danger-700);
+}
+
+.permissions-action-key {
+    font-size: 0.75rem;
+    opacity: 0.7;
+}

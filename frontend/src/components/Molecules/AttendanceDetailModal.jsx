@@ -1,6 +1,10 @@
 import { useState, useEffect } from 'react';
+import Modal from '../Atoms/Modal';
+import Button from '../Atoms/Button';
+import Input from '../Atoms/Input';
+import Textarea from '../Atoms/Textarea';
+import Text from '../Atoms/Text';
 import './AttendanceDetailModal.css';
-import { ATTENDANCE_CONFIG } from '../../config/attendance';
 
 const AttendanceDetailModal = ({ isOpen, onClose, onSave, student, currentStatus, initialData, guardians = [] }) => {
     const [status, setStatus] = useState(currentStatus);
@@ -24,14 +28,13 @@ const AttendanceDetailModal = ({ isOpen, onClose, onSave, student, currentStatus
                 notes: initialData.notes || ''
             });
         } else {
-            // Auto-fill time with current time for new entries
             const now = new Date();
             const timeString = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
 
             setDetails(prev => ({
                 ...prev,
-                check_in_time: prev.check_in_time || timeString,
-                check_out_time: prev.check_out_time || timeString
+                check_in_time: prev.check_in_time || (currentStatus === 'llegada_tarde' ? timeString : ''),
+                check_out_time: prev.check_out_time || (currentStatus === 'retiro_anticipado' ? timeString : '')
             }));
         }
         if (currentStatus) {
@@ -49,13 +52,12 @@ const AttendanceDetailModal = ({ isOpen, onClose, onSave, student, currentStatus
 
     const handleSelectStatus = (newStatus) => {
         setStatus(newStatus);
-        // Auto-fill time on selection
         const now = new Date();
         const timeString = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
         setDetails(prev => ({
             ...prev,
-            check_in_time: prev.check_in_time || timeString,
-            check_out_time: prev.check_out_time || timeString
+            check_in_time: newStatus === 'llegada_tarde' ? (prev.check_in_time || timeString) : prev.check_in_time,
+            check_out_time: newStatus === 'retiro_anticipado' ? (prev.check_out_time || timeString) : prev.check_out_time
         }));
     };
 
@@ -66,158 +68,121 @@ const AttendanceDetailModal = ({ isOpen, onClose, onSave, student, currentStatus
         setShowManualInput(false);
     };
 
-    const renderGuardianButtons = (field) => {
+    const renderGuardianSelection = (field) => {
         return (
-            <div className="guardian-selection">
-                <label>Seleccionar Responsable:</label>
-                <div className="guardian-buttons">
-                    {guardians.map(g => (
-                        <button
-                            key={g.id}
-                            type="button"
-                            className={`guardian-btn ${details[field] === `${g.first_name} ${g.paternal_surname}` ? 'selected' : ''}`}
-                            onClick={() => handleSelectGuardian(field, `${g.first_name} ${g.paternal_surname}`)}
-                        >
-                            <span className="guardian-name">{g.first_name} {g.paternal_surname}</span>
-                            <span className="guardian-relation">({g.relationship_type || 'R'})</span>
-                        </button>
-                    ))}
-                    <button
-                        type="button"
-                        className={`guardian-btn ${showManualInput ? 'selected' : ''}`}
+            <div className="attendance-detail-modal__section">
+                <Text variant="h4" className="attendance-detail-modal__section-title">Autorizado por:</Text>
+                <div className="attendance-detail-modal__guardian-grid">
+                    {guardians.map(g => {
+                        const fullName = `${g.first_name} ${g.paternal_surname}`;
+                        const isSelected = details[field] === fullName;
+                        return (
+                            <div
+                                key={g.id}
+                                className={`attendance-detail-modal__guardian-card ${isSelected ? 'attendance-detail-modal__guardian-card--selected' : ''}`}
+                                onClick={() => handleSelectGuardian(field, fullName)}
+                            >
+                                <span className="attendance-detail-modal__guardian-name">{g.first_name} {g.paternal_surname}</span>
+                                <span className="attendance-detail-modal__guardian-info">{g.relationship_type || 'Responsable'}</span>
+                            </div>
+                        );
+                    })}
+                    <div
+                        className={`attendance-detail-modal__guardian-card ${showManualInput ? 'attendance-detail-modal__guardian-card--selected' : ''}`}
                         onClick={() => { setShowManualInput(true); setDetails({ ...details, [field]: '' }); }}
                     >
-                        Otro / Manual
-                    </button>
+                        <span className="attendance-detail-modal__guardian-name">Otro / Manual</span>
+                        <span className="attendance-detail-modal__guardian-info">Ingresar nombre</span>
+                    </div>
                 </div>
+
+                {(showManualInput || (details[field] && !guardians.some(g => `${g.first_name} ${g.paternal_surname}` === details[field]))) && (
+                    <Input
+                        label="Nombre completo del adulto"
+                        type="text"
+                        placeholder="Escriba el nombre aquí..."
+                        value={details[field]}
+                        onChange={(e) => setDetails({ ...details, [field]: e.target.value })}
+                        required
+                    />
+                )}
             </div>
         );
     };
 
     return (
-        <div className="attendance-modal-overlay">
-            <div className="attendance-modal">
-                <div className="attendance-modal-header">
-                    <h3>Asistencia: {student.first_name} {student.paternal_surname}</h3>
-                    <button className="close-btn" onClick={onClose}>&times;</button>
+        <Modal isOpen={isOpen} onClose={onClose} title="Registro de Asistencia" subtitle={`${student.first_name} ${student.paternal_surname}`} size="md">
+            {isSelectionMode ? (
+                <div className="attendance-detail-modal__selection-view">
+                    <Text variant="p" className="attendance-detail-modal__selection-text">
+                        Indique el tipo de registro especial:
+                    </Text>
+                    <Button
+                        variant="warning"
+                        onClick={() => handleSelectStatus('llegada_tarde')}
+                    >
+                        ⏱️ Registrar Llegada Tarde
+                    </Button>
+                    <Button
+                        variant="primary"
+                        onClick={() => handleSelectStatus('retiro_anticipado')}
+                    >
+                        🏃 Registrar Retiro Anticipado
+                    </Button>
+                    <Button
+                        variant="secondary"
+                        onClick={onClose}
+                    >
+                        Cancelar
+                    </Button>
                 </div>
-                {isSelectionMode ? (
-                    <div className="modal-selection-view" style={{ padding: '20px', display: 'flex', flexDirection: 'column', gap: '15px' }}>
-                        <p style={{ textAlign: 'center', marginBottom: '10px' }}>Seleccione el tipo de registro fuera de horario:</p>
-                        <button
-                            className="action-btn-large late"
-                            onClick={() => handleSelectStatus('llegada_tarde')}
-                            style={{ padding: '15px', fontSize: '1.1rem', background: '#fffbeb', border: '1px solid #fcd34d', borderRadius: '8px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px' }}
-                        >
-                            ⏱️ Registrar Llegada Tarde
-                        </button>
-                        <button
-                            className="action-btn-large early"
-                            onClick={() => handleSelectStatus('retiro_anticipado')}
-                            style={{ padding: '15px', fontSize: '1.1rem', background: '#eef2ff', border: '1px solid #a5b4fc', borderRadius: '8px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px' }}
-                        >
-                            🏃 Registrar Retiro Anticipado
-                        </button>
-                        <button
-                            className="action-btn-large cancel"
-                            onClick={onClose}
-                            style={{ padding: '10px', marginTop: '10px', background: '#f3f4f6', border: '1px solid #d1d5db', borderRadius: '8px', cursor: 'pointer' }}
-                        >
-                            Cancelar
-                        </button>
+            ) : (
+                <form onSubmit={handleSubmit} className="attendance-detail-modal__form">
+                    <div className={`attendance-detail-modal__status-indicator ${status === 'llegada_tarde' ? 'attendance-detail-modal__status-indicator--late' : 'attendance-detail-modal__status-indicator--early'}`}>
+                        {status === 'llegada_tarde' ? 'Registro: Llegada Tarde' : 'Registro: Retiro Anticipado'}
                     </div>
-                ) : (
-                    <form onSubmit={handleSubmit}>
-                        {/* Status selection handled by action buttons */}
-                        <div className="status-indicator" style={{
-                            marginBottom: '20px',
-                            padding: '10px',
-                            borderRadius: '6px',
-                            backgroundColor: status === 'llegada_tarde' ? '#fffbeb' : '#eef2ff',
-                            color: status === 'llegada_tarde' ? '#92400e' : '#3730a3',
-                            border: `1px solid ${status === 'llegada_tarde' ? '#fde68a' : '#c7d2fe'}`,
-                            textAlign: 'center',
-                            fontWeight: 'bold'
-                        }}>
-                            {status === 'llegada_tarde' ? '⏱️ REGISTRAR LLEGADA TARDE' : '🏃 REGISTRAR RETIRO ANTICIPADO'}
-                        </div>
 
-                        {status === 'llegada_tarde' && (
-                            <div className="special-fields">
-                                <div className="form-group">
-                                    <label>Hora de Llegada</label>
-                                    <input
-                                        type="time"
-                                        value={details.check_in_time}
-                                        onChange={(e) => setDetails({ ...details, check_in_time: e.target.value })}
-                                        required
-                                    />
-                                </div>
+                    <div className="attendance-detail-modal__fields">
+                        <Input
+                            label={status === 'llegada_tarde' ? "Hora de Entrada" : "Hora de Salida"}
+                            type="time"
+                            value={status === 'llegada_tarde' ? details.check_in_time : details.check_out_time}
+                            onChange={(e) => setDetails({
+                                ...details,
+                                [status === 'llegada_tarde' ? 'check_in_time' : 'check_out_time']: e.target.value
+                            })}
+                            required
+                        />
 
-                                {renderGuardianButtons('check_in_adult')}
+                        {renderGuardianSelection(status === 'llegada_tarde' ? 'check_in_adult' : 'check_out_adult')}
 
-                                {(showManualInput || (details.check_in_adult && !guardians.some(g => `${g.first_name} ${g.paternal_surname}` === details.check_in_adult))) && (
-                                    <div className="form-group" style={{ marginTop: '10px' }}>
-                                        <label>Nombre del adulto (Manual)</label>
-                                        <input
-                                            type="text"
-                                            placeholder="Nombre del adulto"
-                                            value={details.check_in_adult}
-                                            onChange={(e) => setDetails({ ...details, check_in_adult: e.target.value })}
-                                            required
-                                        />
-                                    </div>
-                                )}
-                            </div>
-                        )}
+                        <Textarea
+                            label="Observaciones (opcional)"
+                            placeholder="Ingrese notas sobre el registro..."
+                            rows="3"
+                            value={details.notes}
+                            onChange={(e) => setDetails({ ...details, notes: e.target.value })}
+                        />
+                    </div>
 
-                        {status === 'retiro_anticipado' && (
-                            <div className="special-fields">
-                                <div className="form-group">
-                                    <label>Hora de Retiro</label>
-                                    <input
-                                        type="time"
-                                        value={details.check_out_time}
-                                        onChange={(e) => setDetails({ ...details, check_out_time: e.target.value })}
-                                        required
-                                    />
-                                </div>
-
-                                {renderGuardianButtons('check_out_adult')}
-
-                                {(showManualInput || (details.check_out_adult && !guardians.some(g => `${g.first_name} ${g.paternal_surname}` === details.check_out_adult))) && (
-                                    <div className="form-group" style={{ marginTop: '10px' }}>
-                                        <label>Nombre del adulto (Manual)</label>
-                                        <input
-                                            type="text"
-                                            placeholder="Nombre del adulto"
-                                            value={details.check_out_adult}
-                                            onChange={(e) => setDetails({ ...details, check_out_adult: e.target.value })}
-                                            required
-                                        />
-                                    </div>
-                                )}
-                            </div>
-                        )}
-
-                        <div className="form-group">
-                            <label>Notas / Observaciones</label>
-                            <textarea
-                                rows="3"
-                                value={details.notes}
-                                onChange={(e) => setDetails({ ...details, notes: e.target.value })}
-                            />
-                        </div>
-
-                        <div className="attendance-modal-actions">
-                            <button type="button" onClick={() => setStatus(null)} className="cancel-btn" style={{ marginRight: 'auto' }}>⬅ Volver</button>
-                            <button type="button" onClick={onClose} className="cancel-btn">Cancelar</button>
-                            <button type="submit" className="save-btn">Guardar</button>
-                        </div>
-                    </form>
-                )}
-            </div>
-        </div>
+                    <div className="attendance-detail-modal__footer">
+                        <Button
+                            variant="secondary"
+                            onClick={() => setStatus(null)}
+                            className="attendance-detail-modal__back-btn"
+                        >
+                            Volver
+                        </Button>
+                        <Button variant="secondary" onClick={onClose}>
+                            Cancelar
+                        </Button>
+                        <Button variant="primary" type="submit">
+                            Confirmar Registro
+                        </Button>
+                    </div>
+                </form>
+            )}
+        </Modal>
     );
 };
 
