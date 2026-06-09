@@ -277,7 +277,7 @@ const Classes = () => {
         title={currentClass ? "Editar Sala" : "Nueva Sala"}
         size="large"
       >
-        <div style={{ padding: '0.5rem' }}>
+        <div className="classes-modal__body">
           <div className="classes-modal__grid">
             <FormGroup>
               <Input label="Nombre de la Sala *" name="name" value={formState.name} onChange={handleChange} placeholder="Ej: Sala Azul" required />
@@ -311,7 +311,7 @@ const Classes = () => {
           </FormGroup>
 
           <FormGroup>
-            <Text variant="sm" weight="bold" style={{ display: 'block', marginBottom: '0.75rem' }}>Grupos de Edad / Referencia</Text>
+            <Text variant="sm" weight="bold" className="classes-modal__age-label">Grupos de Edad / Referencia</Text>
             <div className="classes-modal__age-groups">
               {AGE_GROUP_OPTIONS.map(option => (
                 <Checkbox
@@ -337,7 +337,7 @@ const Classes = () => {
 
       {/* Delete Confirmation Modal */}
       <Modal isOpen={isDeleteModalOpen} onClose={() => setIsDeleteModalOpen(false)} title="Confirmar Eliminación">
-        <div style={{ padding: '1.5rem' }}>
+        <div className="classes-modal__body">
           <Text variant="p">¿Está seguro que desea eliminar la sala <strong>{classToDelete?.name}</strong>?</Text>
           <Text variant="p" color="tertiary">Esta acción no se puede deshacer.</Text>
           <div className="classes-modal__footer">

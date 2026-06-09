@@ -39,7 +39,7 @@
 
 .sidebar-menu {
   width: 260px;
-  padding: 1.5rem 1rem;
+  padding: 1rem;
 }
 
 .sidebar-layout-collapsed {
@@ -49,7 +49,7 @@
 }
 
 .menu-title {
-  margin: 0 0 2rem 0;
+  margin: 0 0 1rem 0;
   padding: 0 0.5rem 1rem 0.5rem;
   border-bottom: 1px solid var(--neutral-100);
   font-size: var(--font-size-lg);
@@ -479,14 +479,14 @@ tr:hover td {
 }
 
 .app-main {
-  padding: 2rem;
+  padding: 1.25rem;
   flex: 1;
   overflow-y: auto;
 }
 
 .app-header {
-  height: 64px;
-  padding: 0 2rem;
+  height: 56px;
+  padding: 0 1.25rem;
   background: var(--glass-bg);
   backdrop-filter: var(--backdrop-blur);
   -webkit-backdrop-filter: var(--backdrop-blur);

@@ -86,7 +86,7 @@ const Login = ({ onLogin }) => {
       <div className="login-card">
         <header className="login-header">
           <div className="login-logo">🏫</div>
-          <Text variant="h1" className="login-title">Kindergarten</Text>
+          <Text variant="h1" className="login-title">Jardín Zarini</Text>
           <Text variant="sm" weight="medium">Gestión Institucional</Text>
         </header>
 

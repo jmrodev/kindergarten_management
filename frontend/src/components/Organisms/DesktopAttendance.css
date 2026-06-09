@@ -2,9 +2,9 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 1.5rem;
+    margin-bottom: var(--spacing-md);
     flex-wrap: wrap;
-    gap: 1rem;
+    gap: var(--spacing-md);
 }
 
 .desktop-attendance__actions {
@@ -13,10 +13,11 @@
 }
 
 .desktop-attendance__controls {
-    margin-bottom: 2rem;
-    padding: 1rem;
+    margin-bottom: var(--spacing-lg);
+    padding: var(--spacing-sm) var(--spacing-md);
     background: var(--neutral-50);
     border-radius: var(--border-radius);
+    border: 1px solid var(--neutral-100);
 }
 
 .desktop-attendance__filters {
@@ -34,14 +35,14 @@
 /* Stats */
 .desktop-attendance__stats {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-    gap: 1rem;
-    margin-bottom: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
 }
 
 .desktop-attendance__stat-card {
-    padding: 1rem;
-    border-radius: 12px;
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: var(--border-radius);
     background: white;
     border: 1px solid var(--neutral-200);
     text-align: center;
@@ -69,16 +70,17 @@
 }
 
 .desktop-attendance__stat-value {
-    font-size: 1.75rem;
+    font-size: 1.25rem;
     font-weight: 700;
-    margin-bottom: 0.25rem;
+    margin-bottom: 0.125rem;
 }
 
 .desktop-attendance__stat-label {
-    font-size: 0.8rem;
+    font-size: 0.65rem;
     color: var(--text-tertiary);
     text-transform: uppercase;
-    font-weight: 600;
+    font-weight: 700;
+    letter-spacing: 0.025em;
 }
 
 /* Table Cells and Badges */
@@ -163,13 +165,13 @@
 .desktop-attendance__warnings {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 1.5rem;
-    margin-bottom: 2.5rem;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-xl);
 }
 
 .desktop-attendance__warning-card {
-    padding: 1.25rem;
-    border-radius: 12px;
+    padding: var(--spacing-md);
+    border-radius: var(--border-radius);
     border: 1px solid var(--neutral-200);
 }
 

@@ -19,6 +19,7 @@ const roleRoutes = require('./routes/roleRoutes');
 const meetingMinutesRoutes = require('./routes/meetingMinutesRoutes');
 const vaccinationRecordRoutes = require('./routes/vaccinationRecordRoutes');
 const documentReviewRoutes = require('./routes/documentReviewRoutes');
+const studentDocumentRoutes = require('./routes/studentDocumentRoutes');
 const attendanceRoutes = require('./routes/attendanceRoutes');
 const calendarRoutes = require('./routes/calendarRoutes');
 const activityRoutes = require('./routes/activityRoutes');
@@ -70,7 +71,7 @@ app.use('/uploads', express.static(path.join(__dirname, 'uploads'))); // Servir 
 
 // Routes
 app.get('/', (req, res) => {
-    res.json({ status: 'success', message: 'Kindergarten Management API is running' });
+    res.json({ status: 'success', message: 'Jardín Zarini API is running' });
 });
 
 app.use('/api/auth', authRoutes); // Auth routes (public)
@@ -86,6 +87,7 @@ app.use('/api/lottery', lotteryRoutes); // Lottery list management
 app.use('/api/meeting-minutes', meetingMinutesRoutes); // Meeting minutes management
 app.use('/api/vaccination-records', vaccinationRecordRoutes); // Vaccination records management
 app.use('/api/document-reviews', documentReviewRoutes); // Document reviews management
+app.use('/api/student-documents', studentDocumentRoutes); // Student document repository
 app.use('/api/attendance', attendanceRoutes); // Attendance management
 app.use('/api/calendar', calendarRoutes); // Calendar management
 app.use('/api/activities', activityRoutes); // Activities management

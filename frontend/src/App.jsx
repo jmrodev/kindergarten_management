@@ -19,6 +19,10 @@ import MobileMenu from './components/Organisms/MobileMenu';
 import ParentRegistrationWrapper from './components/Organisms/ParentRegistrationWrapper';
 import Contacts from './Pages/Contacts';
 import PermissionsView from './Pages/Permissions';
+import DocumentsRepository from './Pages/DocumentsRepository';
+import MobileUpload from './Pages/MobileUpload';
+
+
 
 function App() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -101,6 +105,7 @@ function App() {
     // Enrollments - ONLY if has inscripciones:ver permission in BD
     if (can('inscripciones', 'ver')) {
       baseItems.push({ path: '/enrollments', label: 'Inscripciones', icon: '/src/assets/svg/menu.svg' });
+      baseItems.push({ path: '/documents', label: 'Repositorio', icon: '/src/assets/svg/dashboard.svg' }); // Using dashboard icon for now
     }
 
     // Configuración general o de permisos
@@ -272,7 +277,7 @@ function App() {
             items={menuItems}
             collapsed={sidebarCollapsed}
             onToggleCollapse={toggleSidebarCollapse}
-            title={`Sistema de Gestión - ${user.firstName} ${user.lastName}`}
+            title={sidebarCollapsed ? "Zarini" : "Jardín Zarini"}
             currentPath={location.pathname}
           />
         )}
@@ -280,7 +285,7 @@ function App() {
           <HeaderWithMenu
             onMenuToggle={toggleMobileMenu}
             isMenuOpen={isMobileMenuOpen}
-            title={`Sistema de Gestión - ${user.firstName} ${user.lastName}`}
+            title={isMobileView ? "Zarini" : "Jardín Zarini"}
             onLogout={handleLogout}
           />
         }
@@ -312,7 +317,11 @@ function App() {
           <Route path="/attendance" element={<Attendance />} />
           <Route path="/enrollments" element={<Enrollments />} />
           <Route path="/contacts" element={<Contacts />} />
+          <Route path="/documents" element={<DocumentsRepository />} />
+          <Route path="/mobile-upload" element={<MobileUpload />} />
+
           <Route path="/permissions" element={<PermissionsView />} />
+
           <Route path="/parent/register" element={<ParentRegistrationWrapper />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

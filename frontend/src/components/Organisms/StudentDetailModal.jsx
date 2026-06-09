@@ -12,11 +12,27 @@ import GuardianEditModal from './GuardianEditModal';
 import studentsService from '../../services/studentsService';
 import './StudentDetailModal.css';
 
-const FieldRow = ({ label, value }) => (
-    <TableRow>
-        <TableCell as="th" className="student-detail-modal__field-label">{label}</TableCell>
-        <TableCell className="student-detail-modal__field-value">{value ?? '—'}</TableCell>
-    </TableRow>
+const InfoSection = ({ title, children }) => (
+    <div className="student-detail-modal__section">
+        <Text variant="h3" className="student-detail-modal__section-title">
+            {title}
+        </Text>
+        <div className="student-detail-modal__info-grid">
+            {children}
+        </div>
+    </div>
+);
+
+const InfoRow = ({ icon, label, value }) => (
+    <div className="student-detail-modal__row">
+        <span className="student-detail-modal__icon">
+            {icon}
+        </span>
+        <div className="student-detail-modal__content">
+            <div className="student-detail-modal__label">{label}</div>
+            <div className="student-detail-modal__value">{value || '—'}</div>
+        </div>
+    </div>
 );
 
 const StudentDetailModal = ({ student, isOpen, onClose }) => {
@@ -50,9 +66,20 @@ const StudentDetailModal = ({ student, isOpen, onClose }) => {
 
     return (
         <Modal isOpen={isOpen} onClose={onClose} title="Ficha del Alumno" size="lg">
-            <div className="student-detail-modal__content">
+            <div className="student-detail-modal__body">
                 <header className="student-detail-modal__header">
-                    <Text variant="h2" className="student-detail-modal__title">{fullName}</Text>
+                    <div className="student-detail-modal__avatar">
+                        👶
+                    </div>
+                    <Text variant="h2" className="student-detail-modal__name">{fullName}</Text>
+                    <div className="student-detail-modal__badges">
+                        <span className="student-detail-modal__badge student-detail-modal__badge--classroom">
+                            {currentStudent.classroom_name || 'Sin Sala'}
+                        </span>
+                        <span className="student-detail-modal__badge student-detail-modal__badge--shift">
+                            {currentStudent.shift || '—'}
+                        </span>
+                    </div>
                     {student.nickname_optional && (
                         <Text variant="p" className="student-detail-modal__nickname">
                             "{student.nickname_optional}"
@@ -60,51 +87,36 @@ const StudentDetailModal = ({ student, isOpen, onClose }) => {
                     )}
                 </header>
 
-                <div className="student-detail-modal__grid">
-                    <div className="student-detail-modal__main-info">
-                        <Text variant="h3" className="student-detail-modal__section-title">Información General</Text>
-                        <Table bordered responsive compact className="student-detail-modal__table">
-                            <TableBody>
-                                <FieldRow label="DNI" value={currentStudent.dni} />
-                                <FieldRow label="Nacimiento" value={currentStudent.birth_date} />
-                                <FieldRow label="Estado" value={currentStudent.status} />
-                                <FieldRow label="Sala" value={currentStudent.classroom_name} />
-                                <FieldRow label="Turno" value={currentStudent.shift} />
-                                <FieldRow label="Grupo Sanguíneo" value={currentStudent.blood_type} />
-                                <FieldRow label="Obra Social" value={currentStudent.health_insurance} />
-                            </TableBody>
-                        </Table>
-                    </div>
+                <div className="student-detail-modal__sections-grid">
+                    <InfoSection title="Información General">
+                        <div className="student-detail-modal__2col">
+                            <InfoRow icon="🆔" label="DNI" value={currentStudent.dni} />
+                            <InfoRow icon="📅" label="Nacimiento" value={currentStudent.birth_date} />
+                        </div>
+                        <div className="student-detail-modal__2col">
+                            <InfoRow icon="🩸" label="Grupo Sanguíneo" value={currentStudent.blood_type} />
+                            <InfoRow icon="🏥" label="Obra Social" value={currentStudent.health_insurance} />
+                        </div>
+                    </InfoSection>
 
-                    <div className="student-detail-modal__address-info">
-                        <Text variant="h3" className="student-detail-modal__section-title">Dirección</Text>
-                        <Table bordered responsive compact className="student-detail-modal__table">
-                            <TableBody>
-                                <FieldRow label="Calle" value={currentStudent.address?.street} />
-                                <FieldRow label="Número" value={currentStudent.address?.number} />
-                                <FieldRow label="Ciudad" value={currentStudent.address?.city} />
-                                <FieldRow label="CP" value={currentStudent.address?.postal_code_optional} />
-                            </TableBody>
-                        </Table>
-                    </div>
-                </div>
+                    <InfoSection title="Dirección y Residencia">
+                        <InfoRow
+                            icon="🏠"
+                            label="Domicilio"
+                            value={`${currentStudent.address?.street || ''} ${currentStudent.address?.number || ''}, ${currentStudent.address?.city || ''}`}
+                        />
+                    </InfoSection>
 
-                <div className="student-detail-modal__medical-info">
-                    <Text variant="h3" className="student-detail-modal__section-title">Información Médica</Text>
-                    <Table bordered responsive compact className="student-detail-modal__table">
-                        <TableBody>
-                            <FieldRow label="Alergias" value={currentStudent.allergies} />
-                            <FieldRow label="Medicaciones" value={currentStudent.medications} />
-                            <FieldRow label="Necesidades Especiales" value={currentStudent.special_needs} />
-                            <FieldRow label="Pediatra" value={`${currentStudent.pediatrician_name || ''} ${currentStudent.pediatrician_phone ? '(' + currentStudent.pediatrician_phone + ')' : ''}`} />
-                        </TableBody>
-                    </Table>
+                    <InfoSection title="Información Médica">
+                        <InfoRow icon="⚠️" label="Alergias / Medicaciones" value={`${currentStudent.allergies || 'Ninguna'} / ${currentStudent.medications || 'Ninguna'}`} />
+                        <InfoRow icon="👩‍⚕️" label="Pediatra" value={`${currentStudent.pediatrician_name || ''} ${currentStudent.pediatrician_phone ? '(' + currentStudent.pediatrician_phone + ')' : ''}`} />
+                    </InfoSection>
                 </div>
 
                 {currentStudent.guardians && currentStudent.guardians.length > 0 && (
                     <div className="student-detail-modal__guardians-section">
-                        <Text variant="h3" className="student-detail-modal__section-title">Responsables y Contactos</Text>
-                        <Table bordered responsive hover className="student-detail-modal__guardian-table">
+                        <Text variant="h3" className="student-detail-modal__section-title">Responsables Autorizados</Text>
+                        <Table bordered responsive hover compact className="student-detail-modal__guardian-table">
                             <TableHeader>
                                 <TableRow>
                                     <TableCell as="th">Nombre</TableCell>
@@ -145,6 +157,7 @@ const StudentDetailModal = ({ student, isOpen, onClose }) => {
                     </div>
                 )}
             </div>
+
 
             <GuardianDetailModal
                 guardian={selectedGuardian}

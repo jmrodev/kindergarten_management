@@ -1,7 +1,7 @@
 import { useLocation } from 'react-router-dom';
 import { Link } from 'react-router-dom';
 import Icon from '../Atoms/Icon';
-import './mobile-menu.css';
+import './MobileMenu.css';
 
 const MobileMenu = ({ items, title, currentPath, onClose }) => {
     const location = useLocation();

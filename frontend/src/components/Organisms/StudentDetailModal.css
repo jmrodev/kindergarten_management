@@ -1,106 +1,178 @@
-.student-detail-modal__content {
-    padding: 0.5rem;
-}
-
 .student-detail-modal__header {
     text-align: center;
-    margin-bottom: 2rem;
-    padding-bottom: 1.5rem;
-    border-bottom: 1px solid var(--neutral-100);
+    margin-bottom: var(--spacing-md);
+    padding: var(--spacing-md);
+    background: linear-gradient(to bottom, var(--neutral-50), white);
+    border-radius: var(--border-radius);
+    border: 1px solid var(--neutral-200);
+}
+
+.student-detail-modal__avatar {
+    width: 64px;
+    height: 64px;
+    background-color: var(--primary-100);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto var(--spacing-sm);
+    font-size: 1.75rem;
+    border: 3px solid white;
+    box-shadow: var(--shadow-sm);
 }
 
 .student-detail-modal__title {
-    margin-bottom: 0.25rem;
+    margin-bottom: 0.15rem;
+    font-size: var(--font-size-xl);
 }
 
 .student-detail-modal__nickname {
     color: var(--text-tertiary);
     font-style: italic;
-    font-weight: 500;
+    font-size: 0.8rem;
+    margin-top: 0.25rem;
 }
 
-.student-detail-modal__grid {
+.student-detail-modal__badges {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: var(--spacing-xs);
+}
+
+.student-detail-modal__badge {
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.student-detail-modal__badge--classroom {
+    background-color: var(--primary-50);
+    color: var(--primary-700);
+    border: 1px solid var(--primary-100);
+}
+
+.student-detail-modal__badge--shift {
+    background-color: var(--neutral-100);
+    color: var(--neutral-600);
+}
+
+.student-detail-modal__sections-grid {
     display: grid;
-    grid-template-columns: 1.5fr 1fr;
-    gap: 2rem;
-    margin-bottom: 2rem;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+}
+
+.student-detail-modal__section {
+    padding: var(--spacing-md);
+    border: 1px solid var(--neutral-100);
+    border-radius: var(--border-radius);
+    background: white;
+}
+
+.student-detail-modal__section:first-child {
+    grid-column: span 2;
 }
 
 .student-detail-modal__section-title {
-    font-size: 0.9rem;
+    font-size: 0.75rem;
     text-transform: uppercase;
     letter-spacing: 0.05em;
     color: var(--text-tertiary);
-    margin-bottom: 1rem;
-    border-bottom: 1px solid var(--neutral-100);
-    padding-bottom: 0.5rem;
+    margin-bottom: var(--spacing-md);
+    border-bottom: 1px solid var(--neutral-50);
+    padding-bottom: var(--spacing-xs);
     font-weight: 700;
 }
 
-.student-detail-modal__table {
-    width: 100%;
-    font-size: 0.9rem;
+.student-detail-modal__info-grid {
+    display: grid;
+    gap: var(--spacing-sm);
 }
 
-.student-detail-modal__field-label {
-    width: 40%;
+.student-detail-modal__row {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.student-detail-modal__2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-md);
+}
+
+.student-detail-modal__icon {
+    width: 28px;
+    height: 28px;
     background-color: var(--neutral-50);
-    color: var(--text-secondary);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    border: 1px solid var(--neutral-100);
+}
+
+.student-detail-modal__content {
+    flex: 1;
+}
+
+.student-detail-modal__label {
+    font-size: 0.65rem;
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+}
+
+.student-detail-modal__value {
+    font-size: 0.85rem;
     font-weight: 600;
-    text-align: left !important;
-}
-
-.student-detail-modal__field-value {
-    text-align: left !important;
-}
-
-.student-detail-modal__medical-info {
-    margin-bottom: 2rem;
+    color: var(--text-primary);
 }
 
 .student-detail-modal__guardians-section {
-    margin-bottom: 1rem;
+    margin-top: var(--spacing-md);
 }
 
 .student-detail-modal__guardian-row {
     cursor: pointer;
-    transition: background-color 0.2s;
 }
 
 .student-detail-modal__relation-badge {
-    background: var(--neutral-200);
-    color: var(--neutral-800);
-    padding: 2px 8px;
+    background: var(--neutral-100);
+    color: var(--neutral-700);
+    padding: 1px 6px;
     border-radius: 4px;
-    font-size: 0.7rem;
-    font-weight: 600;
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
 }
 
 .student-detail-modal__badge-container {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 4px;
     align-items: center;
 }
 
-.student-detail-modal__badge {
-    padding: 2px 8px;
-    border-radius: 4px;
-    font-size: 0.7rem;
-    font-weight: 600;
-    color: white;
-}
-
 .student-detail-modal__badge--primary {
-    background-color: var(--primary-500);
+    background: var(--primary-100);
+    color: var(--primary-700);
 }
 
 .student-detail-modal__badge--emergency {
-    background-color: var(--danger-500);
+    background: var(--danger-50);
+    color: var(--danger-700);
+    border: 1px solid var(--danger-100);
 }
 
 .student-detail-modal__badge--pickup {
-    background-color: var(--success-500);
+    background: var(--success-50);
+    color: var(--success-700);
+    border: 1px solid var(--success-100);
 }
 
 .student-detail-modal__actions {
@@ -108,13 +180,12 @@
     justify-content: flex-end;
 }
 
-.student-detail-modal__actions-header {
-    text-align: right !important;
-}
-
-@media (max-width: 768px) {
-    .student-detail-modal__grid {
+@media (max-width: 1024px) {
+    .student-detail-modal__sections-grid {
         grid-template-columns: 1fr;
-        gap: 1.5rem;
+    }
+
+    .student-detail-modal__section:first-child {
+        grid-column: span 1;
     }
 }

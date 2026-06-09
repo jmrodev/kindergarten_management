@@ -1,11 +1,11 @@
 services:
   db:
     image: mariadb:10.11
-    container_name: kindergarten_db
+    container_name: zarini_db
     restart: always
     environment:
       MARIADB_ROOT_PASSWORD: cima1255
-      MARIADB_DATABASE: kindergarten_db
+      MARIADB_DATABASE: zarini_db
     ports:
       - "3306:3306"
     volumes:
@@ -14,7 +14,7 @@ services:
 
   backend:
     build: ./backend
-    container_name: kindergarten_backend
+    container_name: zarini_backend
     restart: always
     ports:
       - "3000:3000"
@@ -22,7 +22,7 @@ services:
       - DB_HOST=db
       - DB_USER=root
       - DB_PASSWORD=cima1255
-      - DB_NAME=kindergarten_db
+      - DB_NAME=zarini_db
       - PORT=3000
     depends_on:
       - db
@@ -32,7 +32,7 @@ services:
 
   frontend:
     build: ./frontend
-    container_name: kindergarten_frontend
+    container_name: zarini_frontend
     restart: always
     ports:
       - "5173:5173"

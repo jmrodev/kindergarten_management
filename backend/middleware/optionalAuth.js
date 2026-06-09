@@ -15,7 +15,7 @@ const optionalAuth = async (req, res, next) => {
       token = req.headers.authorization.split(' ')[1];
 
       // Verify token
-      const decoded = jwt.verify(token, process.env.JWT_SECRET || 'kindergarten_secret');
+      const decoded = jwt.verify(token, process.env.JWT_SECRET || 'zarini_secret');
 
       // Convertir decoded.id a BigInt si es necesario para la consulta
       const userId = typeof decoded.id === 'number' ? BigInt(decoded.id) : decoded.id;
@@ -27,9 +27,9 @@ const optionalAuth = async (req, res, next) => {
 
         if (!user || !user.is_active) {
           // This might be a parent portal user, let's continue without a full user object
-          req.user = { 
-            id: decoded.id, 
-            email: decoded.email, 
+          req.user = {
+            id: decoded.id,
+            email: decoded.email,
             name: decoded.name,
             google_user: decoded.google_user
           };
@@ -39,9 +39,9 @@ const optionalAuth = async (req, res, next) => {
       } catch (err) {
         // If it's not a staff user, it might be a parent portal user
         // In this case, we'll just set the decoded information
-        req.user = { 
-          id: decoded.id, 
-          email: decoded.email, 
+        req.user = {
+          id: decoded.id,
+          email: decoded.email,
           name: decoded.name,
           google_user: decoded.google_user
         };

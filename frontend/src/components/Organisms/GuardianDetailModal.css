@@ -1,35 +1,112 @@
-.guardian-detail-modal__title {
-    margin-bottom: 1.5rem;
+.guardian-detail-modal__header {
+    text-align: center;
+    margin-bottom: var(--spacing-md);
+    padding: var(--spacing-md);
+    background: linear-gradient(to bottom, var(--neutral-50), white);
+    border-radius: var(--border-radius);
+    border: 1px solid var(--neutral-200);
 }
 
-.guardian-detail-modal__field-label {
-    width: 35%;
-    text-align: left !important;
-    font-weight: 600;
-    background-color: var(--neutral-50);
-    color: var(--text-secondary);
+.guardian-detail-modal__avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background-color: var(--primary-100);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto var(--spacing-sm);
+    font-size: 1.5rem;
+    color: var(--primary-600);
+    border: 2px solid white;
+    box-shadow: var(--shadow-sm);
 }
 
-.guardian-detail-modal__field-value {
-    text-align: left !important;
+.guardian-detail-modal__name {
+    margin: 0 0 var(--spacing-xs);
+    font-size: var(--font-size-lg);
+}
+
+.guardian-detail-modal__badges {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.guardian-detail-modal__section {
+    padding: var(--spacing-md);
+    border: 1px solid var(--neutral-100);
+    border-radius: var(--border-radius);
+    margin-bottom: var(--spacing-md);
 }
 
 .guardian-detail-modal__section-title {
-    margin-top: 1.5rem;
-    margin-bottom: 0.75rem;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-tertiary);
+    margin-bottom: var(--spacing-sm);
+    border-bottom: 1px solid var(--neutral-50);
+    padding-bottom: var(--spacing-xs);
+    font-weight: 700;
+}
+
+.guardian-detail-modal__info-grid {
+    display: grid;
+    gap: var(--spacing-sm);
+}
+
+.guardian-detail-modal__grid-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-md);
+}
+
+.guardian-detail-modal__row {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.guardian-detail-modal__icon {
+    width: 28px;
+    height: 28px;
+    background-color: var(--neutral-100);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+}
+
+.guardian-detail-modal__label {
+    font-size: 0.7rem;
+    color: var(--text-tertiary);
+}
+
+.guardian-detail-modal__value {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-primary);
 }
 
 .guardian-detail-modal__badge-container {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: 0.35rem;
 }
 
 .guardian-detail-modal__badge {
-    padding: 0.25rem 0.75rem;
-    border-radius: 999px;
-    font-size: 0.75rem;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.7rem;
     font-weight: 600;
+    text-transform: uppercase;
+}
+
+.guardian-detail-modal__badge--role {
+    background-color: var(--primary-50);
+    color: var(--primary-700);
 }
 
 .guardian-detail-modal__badge--primary {
@@ -38,21 +115,24 @@
 }
 
 .guardian-detail-modal__badge--emergency {
-    background-color: var(--danger-100);
+    background-color: var(--danger-50);
     color: var(--danger-700);
+    border: 1px solid var(--danger-100);
 }
 
 .guardian-detail-modal__badge--success {
-    background-color: var(--success-100);
+    background-color: var(--success-50);
     color: var(--success-700);
+    border: 1px solid var(--success-100);
 }
 
 .guardian-detail-modal__badge--info {
-    background-color: var(--info-100);
+    background-color: var(--info-50);
     color: var(--info-700);
+    border: 1px solid var(--info-100);
 }
 
 .guardian-detail-modal__badge--error {
-    background-color: var(--danger-500);
-    color: white;
+    background-color: var(--danger-100);
+    color: var(--danger-800);
 }

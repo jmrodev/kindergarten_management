@@ -8,7 +8,7 @@ const pool = mariadb.createPool({
     host: process.env.DB_HOST || 'localhost',
     user: process.env.DB_USER || 'root',
     password: process.env.DB_PASSWORD || '',
-    database: process.env.DB_NAME || 'kindergarten_db',
+    database: process.env.DB_NAME || 'zarini_db',
     connectionLimit: 10, // Aumentado para mejor rendimiento
     acquireTimeout: 60000, // Tiempo de espera para adquirir conexión (60 segundos)
     timeout: 60000, // Tiempo de espera general (60 segundos)

@@ -1,3 +1,12 @@
+.classes-modal__body {
+    padding: 0.5rem;
+}
+
+.classes-modal__age-label {
+    display: block;
+    margin-bottom: 0.75rem;
+}
+
 .classes-header {
     display: flex;
     justify-content: space-between;
@@ -85,4 +94,25 @@
     .classes-modal__age-groups {
         grid-template-columns: 1fr;
     }
+}
+
+/* Mobile Classes */
+.mobile-classes__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.mobile-classes__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    flex: 1;
+}
+
+.mobile-classes__search {
+    width: 100%;
 }

@@ -1,9 +1,9 @@
 /*M!999999\- enable the sandbox mode */ 
--- MariaDB dump 10.19  Distrib 10.11.13-MariaDB, for debian-linux-gnu (x86_64)
+-- MariaDB dump 10.19  Distrib 10.11.16-MariaDB, for debian-linux-gnu (x86_64)
 --
--- Host: localhost    Database: kindergarten_db
+-- Host: localhost    Database: zarini_db
 -- ------------------------------------------------------
--- Server version	10.11.13-MariaDB-0ubuntu0.24.04.1
+-- Server version	10.11.16-MariaDB-ubu2204
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
 /*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
@@ -15,6 +15,14 @@
 /*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
 /*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
 /*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
+
+--
+-- Current Database: `zarini_db`
+--
+
+CREATE DATABASE /*!32312 IF NOT EXISTS*/ `zarini_db` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci */;
+
+USE `zarini_db`;
 
 --
 -- Table structure for table `access_level`
@@ -94,7 +102,7 @@ CREATE TABLE `address` (
   `provincia` text DEFAULT NULL,
   `postal_code_optional` text DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=14 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -104,7 +112,8 @@ CREATE TABLE `address` (
 LOCK TABLES `address` WRITE;
 /*!40000 ALTER TABLE `address` DISABLE KEYS */;
 INSERT INTO `address` VALUES
-(1,'Admin Street','123','Admin City','Admin Province','12345');
+(1,'Admin Street','123','Admin City','Admin Province','12345'),
+(13,'sdafadsf','3141243',NULL,NULL,NULL);
 /*!40000 ALTER TABLE `address` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -135,7 +144,7 @@ CREATE TABLE `attendance` (
   CONSTRAINT `attendance_ibfk_1` FOREIGN KEY (`student_id`) REFERENCES `student` (`id`),
   CONSTRAINT `attendance_ibfk_2` FOREIGN KEY (`staff_id`) REFERENCES `staff` (`id`),
   CONSTRAINT `attendance_ibfk_3` FOREIGN KEY (`classroom_id`) REFERENCES `classroom` (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -144,6 +153,10 @@ CREATE TABLE `attendance` (
 
 LOCK TABLES `attendance` WRITE;
 /*!40000 ALTER TABLE `attendance` DISABLE KEYS */;
+INSERT INTO `attendance` VALUES
+(3,14,NULL,'2026-02-21','llegada_tarde',NULL,2,'09:00:00',NULL,'mom',NULL,NULL),
+(4,14,NULL,'2026-02-22','llegada_tarde',NULL,2,'00:58:00',NULL,NULL,NULL,NULL),
+(5,14,NULL,'2026-02-26','llegada_tarde',NULL,2,'07:02:00',NULL,NULL,NULL,NULL);
 /*!40000 ALTER TABLE `attendance` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -225,13 +238,13 @@ CREATE TABLE `classroom` (
   `capacity` int(11) DEFAULT NULL,
   `shift` enum('Mañana','Tarde','Completo') DEFAULT NULL,
   `academic_year` int(11) DEFAULT NULL,
-  `age_group` int(11) DEFAULT NULL,
+  `age_group` varchar(50) DEFAULT NULL,
   `is_active` tinyint(1) DEFAULT NULL,
   `teacher_id` int(11) DEFAULT NULL,
   PRIMARY KEY (`id`),
   KEY `teacher_id` (`teacher_id`),
   CONSTRAINT `classroom_ibfk_1` FOREIGN KEY (`teacher_id`) REFERENCES `staff` (`id`) ON DELETE SET NULL
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -241,9 +254,7 @@ CREATE TABLE `classroom` (
 LOCK TABLES `classroom` WRITE;
 /*!40000 ALTER TABLE `classroom` DISABLE KEYS */;
 INSERT INTO `classroom` VALUES
-(1,'Sala Azul',NULL,NULL,NULL,NULL,NULL,NULL),
-(2,'Sala Roja',NULL,NULL,NULL,NULL,NULL,NULL),
-(3,'Sala Verde',NULL,NULL,NULL,NULL,NULL,NULL);
+(2,'Sala 2',22,'Mañana',2026,'Multiedad, Sala de 3 años, Sala de 5 años',1,8);
 /*!40000 ALTER TABLE `classroom` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -426,7 +437,7 @@ CREATE TABLE `guardian` (
   CONSTRAINT `guardian_ibfk_1` FOREIGN KEY (`address_id`) REFERENCES `address` (`id`),
   CONSTRAINT `guardian_ibfk_2` FOREIGN KEY (`parent_portal_user_id`) REFERENCES `parent_portal_users` (`id`) ON DELETE SET NULL,
   CONSTRAINT `guardian_ibfk_3` FOREIGN KEY (`role_id`) REFERENCES `role` (`id`) ON DELETE SET NULL
-) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -435,6 +446,8 @@ CREATE TABLE `guardian` (
 
 LOCK TABLES `guardian` WRITE;
 /*!40000 ALTER TABLE `guardian` DISABLE KEYS */;
+INSERT INTO `guardian` VALUES
+(6,'juan',NULL,'perez',NULL,NULL,'123456',NULL,'234567','padre@zarini.com',NULL,NULL,NULL,NULL,NULL,5);
 /*!40000 ALTER TABLE `guardian` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -620,7 +633,7 @@ CREATE TABLE `parent_portal_users` (
   UNIQUE KEY `google_id` (`google_id`) USING HASH,
   KEY `fk_ppu_role` (`role_id`),
   CONSTRAINT `fk_ppu_role` FOREIGN KEY (`role_id`) REFERENCES `role` (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -629,6 +642,8 @@ CREATE TABLE `parent_portal_users` (
 
 LOCK TABLES `parent_portal_users` WRITE;
 /*!40000 ALTER TABLE `parent_portal_users` DISABLE KEYS */;
+INSERT INTO `parent_portal_users` VALUES
+(3,NULL,'padre@zarini.com','$2b$10$yfEOYUg9Re5TglYVOrdrn.dBDDlthHpYbyeqJ20q5he0/4FZzcEPu','juan perez','2026-02-22 22:36:51',10);
 /*!40000 ALTER TABLE `parent_portal_users` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -1073,9 +1088,12 @@ INSERT INTO `role_permission` VALUES
 (3,3,5,1,1,'2025-12-21 23:20:18'),
 (3,3,8,1,1,'2025-12-21 23:20:18'),
 (3,6,1,1,1,'2025-12-21 23:20:18'),
+(3,6,2,1,NULL,'2026-02-21 16:47:20'),
 (3,6,3,1,1,'2025-12-21 23:20:18'),
 (3,6,5,1,1,'2025-12-21 23:20:18'),
 (3,6,8,1,1,'2025-12-21 23:20:18'),
+(3,6,9,NULL,NULL,'2026-02-21 12:33:42'),
+(3,6,10,NULL,NULL,'2026-02-21 12:33:42'),
 (3,8,1,1,1,'2025-12-21 23:20:18'),
 (3,8,3,1,1,'2025-12-21 23:20:18'),
 (3,8,5,1,1,'2025-12-21 23:20:18'),
@@ -1188,7 +1206,7 @@ CREATE TABLE `staff` (
   CONSTRAINT `staff_ibfk_1` FOREIGN KEY (`address_id`) REFERENCES `address` (`id`),
   CONSTRAINT `staff_ibfk_2` FOREIGN KEY (`classroom_id`) REFERENCES `classroom` (`id`),
   CONSTRAINT `staff_ibfk_3` FOREIGN KEY (`role_id`) REFERENCES `role` (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1198,7 +1216,9 @@ CREATE TABLE `staff` (
 LOCK TABLES `staff` WRITE;
 /*!40000 ALTER TABLE `staff` DISABLE KEYS */;
 INSERT INTO `staff` VALUES
-(1,'Admin',NULL,NULL,'User',NULL,NULL,'admin@kindergarten.com','$2b$10$p0k.m554O2pNZonFTs4yUe9lfheKwmGfeB6KiAYKKh7CxaMDySvwq',1,'2025-12-29 10:17:32','2025-12-21 23:20:18',NULL,1,NULL,NULL,NULL,1);
+(1,'Admin',NULL,NULL,'User',NULL,NULL,'admin@zarini.com','$2b$10$XUA1ITAq4sKJLYOoNefwiObQhlNxBAlQtpykNqGbC/UneNszFihtm',1,'2026-02-26 14:08:29','2025-12-21 23:20:18',NULL,NULL,NULL,NULL,2,1),
+(8,'ewrqr',NULL,NULL,'wqerwr',NULL,'1234','profe@zarini.com','$2b$10$/0EB2VNm/WmJJIxxYcm/XuMQSQ0D1K3lLyNJRb73BXDpNjNRhKgE2',1,'2026-02-21 16:54:59','2026-02-20 15:13:07',NULL,NULL,NULL,NULL,2,3),
+(9,'dire',NULL,NULL,'dire',NULL,'123456789','dire@zarini.com','$2b$10$bGKNMZSy0QU/CyADsDsBWuass83ih5YfQSR//vEZ4BuZwWKQBwoDu',1,'2026-02-25 15:23:42','2026-02-21 10:59:08',NULL,NULL,NULL,NULL,NULL,2);
 /*!40000 ALTER TABLE `staff` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -1284,7 +1304,7 @@ CREATE TABLE `student` (
   CONSTRAINT `student_ibfk_2` FOREIGN KEY (`classroom_id`) REFERENCES `classroom` (`id`),
   CONSTRAINT `student_ibfk_3` FOREIGN KEY (`blood_type_id`) REFERENCES `blood_types` (`id`) ON DELETE SET NULL ON UPDATE CASCADE,
   CONSTRAINT `student_ibfk_4` FOREIGN KEY (`shift_id`) REFERENCES `shifts` (`id`) ON DELETE SET NULL ON UPDATE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=14 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=16 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1293,6 +1313,8 @@ CREATE TABLE `student` (
 
 LOCK TABLES `student` WRITE;
 /*!40000 ALTER TABLE `student` DISABLE KEYS */;
+INSERT INTO `student` VALUES
+(14,'asdf','sadf','sadf','qwer','qwer','asdf','123445555','2019-01-02',13,2,'Mañana','preinscripto',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,1,1,1,0,NULL,'no_informado','ewqfqwefqwfwef',NULL,NULL,NULL);
 /*!40000 ALTER TABLE `student` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -1376,6 +1398,8 @@ CREATE TABLE `student_guardian` (
 
 LOCK TABLES `student_guardian` WRITE;
 /*!40000 ALTER TABLE `student_guardian` DISABLE KEYS */;
+INSERT INTO `student_guardian` VALUES
+(14,6,'Padre',1,1,NULL,NULL,NULL,NULL,NULL,NULL,NULL,1,0,1);
 /*!40000 ALTER TABLE `student_guardian` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -1604,12 +1628,10 @@ LOCK TABLES `vaccination_records` WRITE;
 UNLOCK TABLES;
 
 --
--- Dumping events for database 'kindergarten_db'
+-- Current Database: `zarini_db`
 --
 
---
--- Dumping routines for database 'kindergarten_db'
---
+USE `zarini_db`;
 
 --
 -- Final view structure for view `v_lottery_list`
@@ -1728,4 +1750,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2025-12-29  9:50:03
+-- Dump completed on 2026-02-26 14:08:52

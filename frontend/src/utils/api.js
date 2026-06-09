@@ -1,11 +1,14 @@
 // Pequeño wrapper para fetch que añade `Authorization` si hay token en localStorage
 const getToken = () => localStorage.getItem('token')
 
-const buildHeaders = (headers = {}) => {
+const buildHeaders = (headers = {}, isFormData = false) => {
   const token = getToken()
   const base = {
-    'Content-Type': 'application/json',
     ...headers,
+  }
+
+  if (!isFormData) {
+    base['Content-Type'] = 'application/json'
   }
 
   if (token) {
@@ -16,9 +19,10 @@ const buildHeaders = (headers = {}) => {
 }
 
 const request = async (url, options = {}) => {
+  const isFormData = options.body instanceof FormData
   const res = await fetch(url, {
     ...options,
-    headers: buildHeaders(options.headers || {}),
+    headers: buildHeaders(options.headers || {}, isFormData),
   })
 
   const text = await res.text()
@@ -43,9 +47,11 @@ const request = async (url, options = {}) => {
 
 const get = (url) => request(url, { method: 'GET' })
 const post = (url, body) =>
-  request(url, { method: 'POST', body: JSON.stringify(body) })
+  request(url, { method: 'POST', body: body instanceof FormData ? body : JSON.stringify(body) })
 const put = (url, body) =>
-  request(url, { method: 'PUT', body: JSON.stringify(body) })
+  request(url, { method: 'PUT', body: body instanceof FormData ? body : JSON.stringify(body) })
+const patch = (url, body) =>
+  request(url, { method: 'PATCH', body: body instanceof FormData ? body : JSON.stringify(body) })
 const del = (url) => request(url, { method: 'DELETE' })
 
-export default { get, post, put, del }
+export default { get, post, put, patch, del }

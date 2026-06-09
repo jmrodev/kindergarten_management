@@ -216,3 +216,64 @@
     cursor: pointer;
     font-size: 0.9rem;
 }
+
+/* Footer buttons (flex stretch) */
+.mobile-attendance__footer-btn {
+    flex: 1;
+}
+
+/* View toggle button (full width) */
+.mobile-attendance__view-toggle {
+    width: 100%;
+    margin-top: 0.5rem;
+}
+
+/* Start attendance view */
+.mobile-attendance__start-view {
+    text-align: center;
+    margin-top: 2rem;
+}
+
+.mobile-attendance__start-count {
+    display: block;
+    margin-bottom: 1rem;
+    color: var(--text-secondary);
+}
+
+.mobile-attendance__start-btn {
+    width: 100%;
+    padding: 1rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+/* Wizard student display */
+.mobile-attendance__student-firstname {
+    color: var(--neutral-500);
+}
+
+.mobile-attendance__student-address {
+    display: block;
+    margin-top: 0.5rem;
+    font-weight: 600;
+}
+
+/* List view rows */
+.mobile-attendance__list-name {
+    display: block;
+    font-weight: 700;
+    color: var(--neutral-800);
+}
+
+.mobile-attendance__list-address {
+    display: block;
+    color: var(--neutral-500);
+}
+
+/* Hidden hint */
+.mobile-attendance__hidden-hint {
+    text-align: center;
+    margin-top: 0.625rem;
+    color: var(--neutral-400);
+    font-size: 0.875rem;
+}

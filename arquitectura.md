@@ -1,4 +1,4 @@
-# Arquitectura del Proyecto - Gestión de Jardín de Infantes
+# Arquitectura del Proyecto - Jardín Zarini
 
 ## Principios Fundamentales
 
@@ -64,7 +64,7 @@
 ## Estructura del Proyecto
 
 ```
-kindergarten_management/
+zarini_management/
 ├── frontend/
 │   ├── src/
 │   │   ├── components/

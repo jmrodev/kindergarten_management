@@ -38,9 +38,7 @@
   }
 }
 
-.card {
-  padding: 2em;
-}
+/* Card styles moved to Card.css */
 
 .read-the-docs {
   color: #888;

@@ -1,8 +1,8 @@
 .attendance-detail-modal__selection-view {
-    padding: 1.5rem;
+    padding: var(--spacing-md);
     display: flex;
     flex-direction: column;
-    gap: 1.25rem;
+    gap: var(--spacing-md);
     text-align: center;
 }
 
@@ -12,9 +12,9 @@
 }
 
 .attendance-detail-modal__status-indicator {
-    margin-bottom: 2rem;
-    padding: 1rem;
-    border-radius: 12px;
+    margin-bottom: var(--spacing-lg);
+    padding: var(--spacing-sm);
+    border-radius: var(--border-radius);
     text-align: center;
     font-weight: 700;
     font-size: 0.9rem;
@@ -35,7 +35,7 @@
 }
 
 .attendance-detail-modal__section {
-    margin-bottom: 1.5rem;
+    margin-bottom: var(--spacing-md);
 }
 
 .attendance-detail-modal__section-title {
@@ -90,8 +90,8 @@
     display: flex;
     justify-content: flex-end;
     gap: 0.75rem;
-    margin-top: 2.5rem;
-    padding-top: 1.5rem;
+    margin-top: var(--spacing-lg);
+    padding-top: var(--spacing-md);
     border-top: 1px solid var(--neutral-100);
 }
 

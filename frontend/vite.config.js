@@ -18,9 +18,9 @@ export default defineConfig(({ mode }) => {
         },
         includeAssets: ['favicon.ico', 'apple-touch-icon.png', 'mask-icon.svg'],
         manifest: {
-          name: 'Kindergarten Management',
-          short_name: 'Jardín App',
-          description: 'Gestión Integral de Jardín de Infantes',
+          name: 'Jardín Zarini',
+          short_name: 'Zarini',
+          description: 'Gestión Integral Jardín Zarini',
           theme_color: '#4f46e5',
           background_color: '#ffffff',
           display: 'standalone',
@@ -47,10 +47,16 @@ export default defineConfig(({ mode }) => {
     ],
     server: {
       host: true, // Necesario para Docker
+      watch: {
+        usePolling: true,
+      },
       proxy: {
         '/api': {
-          // Si estamos en Docker, el target debería ser 'http://backend:3000'
-          // Si estamos local, 'http://localhost:3000'
+          target: env.VITE_API_URL || 'http://backend:3000',
+          changeOrigin: true,
+          secure: false,
+        },
+        '/uploads': {
           target: env.VITE_API_URL || 'http://backend:3000',
           changeOrigin: true,
           secure: false,

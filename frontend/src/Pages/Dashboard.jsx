@@ -53,7 +53,7 @@ const Dashboard = () => {
           {getGreeting()}, {user?.firstName || 'Usuario'}
         </Text>
         <Text variant="p" className="dashboard__subtitle">
-          Bienvenido al panel de gestión del Jardín de Infantes.
+          Bienvenido al panel de gestión de Jardín Zarini.
         </Text>
       </header>
 

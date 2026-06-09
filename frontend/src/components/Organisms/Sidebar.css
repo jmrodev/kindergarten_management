@@ -1,5 +1,5 @@
 .sidebar {
-    width: 260px;
+    width: 230px;
     height: 100vh;
     background-color: white;
     border-right: 1px solid var(--neutral-200);
@@ -17,8 +17,8 @@
 }
 
 .sidebar__header {
-    height: 64px;
-    padding: 0 1rem;
+    height: 56px;
+    padding: 0 var(--spacing-md);
     display: flex;
     align-items: center;
     justify-content: space-between;

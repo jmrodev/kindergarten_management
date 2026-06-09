@@ -61,7 +61,7 @@ const Permissions = () => {
     return (
         <Card className="permissions">
             <Text variant="h1">Configuración - Visor de Permisos BDD</Text>
-            <Text variant="p" className="text-secondary" style={{ marginBottom: '1.5rem' }}>
+            <Text variant="p" className="permissions__subtitle">
                 Explora los permisos asignados en vivo en la base de datos haciendo clic en cada rol y módulo.
             </Text>
 

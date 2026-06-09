@@ -46,7 +46,7 @@
 }
 
 .modal__header {
-    padding: 1.25rem 1.75rem;
+    padding: var(--spacing-md) var(--spacing-lg);
     border-bottom: 1px solid var(--neutral-100);
     display: flex;
     align-items: center;
@@ -56,7 +56,7 @@
 
 .modal__title {
     margin: 0;
-    font-size: 1.25rem;
+    font-size: 1.15rem;
     font-weight: 700;
     color: var(--neutral-800);
 }
@@ -83,7 +83,7 @@
 }
 
 .modal__body {
-    padding: 1.75rem;
+    padding: var(--spacing-lg);
     overflow-y: auto;
     flex: 1;
     background-color: white;
@@ -91,7 +91,7 @@
 }
 
 .modal__footer {
-    padding: 1.25rem 1.75rem;
+    padding: var(--spacing-md) var(--spacing-lg);
     border-top: 1px solid var(--neutral-100);
     display: flex;
     justify-content: flex-end;

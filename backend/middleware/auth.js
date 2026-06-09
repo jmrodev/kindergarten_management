@@ -28,7 +28,7 @@ const generateToken = (user) => {
 
     console.log('[generateToken] Payload:', payload);
 
-    return jwt.sign(payload, process.env.JWT_SECRET || 'kindergarten_secret', {
+    return jwt.sign(payload, process.env.JWT_SECRET || 'zarini_secret', {
       expiresIn: '24h',
     })
   } catch (error) {
@@ -52,7 +52,7 @@ const protect = async (req, res, next) => {
       // Verify token
       const decoded = jwt.verify(
         token,
-        process.env.JWT_SECRET || 'kindergarten_secret'
+        process.env.JWT_SECRET || 'zarini_secret'
       )
 
       // Check if it's a parent portal user token (has google_user flag)

@@ -1,0 +1,172 @@
+.documents-repository {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    padding-bottom: var(--spacing-xl);
+}
+
+.documents-repository__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-sm);
+}
+
+.documents-repository__title-group h1 {
+    margin: 0;
+    line-height: 1.2;
+}
+
+.documents-repository__filters {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--spacing-md);
+    background: white;
+    padding: var(--spacing-md);
+    border-radius: var(--border-radius);
+    border: 1px solid var(--neutral-100);
+}
+
+.documents-repository__content {
+    padding: 0;
+    overflow: hidden;
+}
+
+.documents-repository__student-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.documents-repository__student-info small {
+    color: var(--text-tertiary);
+    font-size: 0.7rem;
+}
+
+.documents-repository__type-badge {
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    background: var(--neutral-100);
+    color: var(--neutral-600);
+}
+
+.documents-repository__type-badge--dni {
+    background: var(--primary-50);
+    color: var(--primary-700);
+}
+
+.documents-repository__type-badge--certificado_vacunas {
+    background: var(--success-bg);
+    color: var(--success-color);
+}
+
+.documents-repository__type-badge--foto {
+    background: var(--info-bg);
+    color: var(--info-color);
+}
+
+.documents-repository__link {
+    color: var(--primary-600);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.documents-repository__link:hover {
+    text-decoration: underline;
+}
+
+.documents-repository__status {
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.documents-repository__status--verified {
+    color: var(--success-color);
+}
+
+.documents-repository__status--pending {
+    color: var(--warning-color);
+}
+
+.documents-repository__actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+/* Upload Modal & Form */
+.documents-repository__upload-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.documents-repository__file-input-wrapper {
+    margin: var(--spacing-sm) 0;
+}
+
+.documents-repository__file-label {
+    display: block;
+    padding: var(--spacing-lg);
+    border: 2px dashed var(--neutral-200);
+    border-radius: var(--border-radius);
+    text-align: center;
+    cursor: pointer;
+    transition: var(--transition-fast);
+    color: var(--text-secondary);
+}
+
+.documents-repository__file-label:hover {
+    border-color: var(--primary-400);
+    background: var(--primary-50);
+}
+
+.documents-repository__file-native {
+    display: none;
+}
+
+.documents-repository__modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-md);
+    padding-top: var(--spacing-md);
+    border-top: 1px solid var(--neutral-100);
+}
+
+@media (max-width: 768px) {
+    .documents-repository__header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--spacing-md);
+    }
+
+    .documents-repository__main-actions {
+        width: 100%;
+    }
+
+    .documents-repository__main-actions button {
+        width: 100%;
+    }
+}
+
+.documents-repository__qr-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.documents-repository__qr-image-wrapper {
+    background: white;
+    padding: var(--spacing-md);
+    border-radius: var(--border-radius);
+    border: 1px solid var(--neutral-100);
+}
+
+.documents-repository__qr-footer {
+    margin-top: var(--spacing-lg);
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+}

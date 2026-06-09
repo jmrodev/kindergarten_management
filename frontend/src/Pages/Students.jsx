@@ -10,6 +10,7 @@ import StudentDetailModal from '../components/Organisms/StudentDetailModal';
 import studentsService from '../services/studentsService';
 import StudentWizard from '../components/Organisms/StudentWizard';
 import Pagination from '../components/Atoms/Pagination';
+import './Students.css';
 
 const Students = () => {
   const [students, setStudents] = useState([]);
@@ -298,12 +299,10 @@ const Students = () => {
         onClose={() => setIsRecoveryModalOpen(false)}
         title="Recuperar Borrador"
       >
-        <div style={{ padding: '20px' }}>
-          <p>Existe un borrador de estudiante no guardado. ¿Desea recuperarlo o empezar de nuevo?</p>
-          <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px', marginTop: '20px' }}>
-            <Button variant="secondary" onClick={handleDiscardDraft}>Empezar de Nuevo</Button>
-            <Button variant="primary" onClick={handleRecoverDraft}>Recuperar Borrador</Button>
-          </div>
+        <p>Existe un borrador de estudiante no guardado. ¿Desea recuperarlo o empezar de nuevo?</p>
+        <div className="modal__footer">
+          <Button variant="secondary" onClick={handleDiscardDraft}>Empezar de Nuevo</Button>
+          <Button variant="primary" onClick={handleRecoverDraft}>Recuperar Borrador</Button>
         </div>
       </Modal>
 
@@ -313,12 +312,10 @@ const Students = () => {
         onClose={() => setIsDeleteModalOpen(false)}
         title="Confirmar Eliminación"
       >
-        <div style={{ padding: '20px' }}>
-          <p>¿Está seguro que desea eliminar este estudiante? Esta acción no se puede deshacer.</p>
-          <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px', marginTop: '20px' }}>
-            <Button variant="secondary" onClick={() => setIsDeleteModalOpen(false)}>Cancelar</Button>
-            <Button variant="danger" onClick={handleDelete}>Eliminar</Button>
-          </div>
+        <p>¿Está seguro que desea eliminar este estudiante? Esta acción no se puede deshacer.</p>
+        <div className="modal__footer">
+          <Button variant="secondary" onClick={() => setIsDeleteModalOpen(false)}>Cancelar</Button>
+          <Button variant="danger" onClick={handleDelete}>Eliminar</Button>
         </div>
       </Modal>
     </>

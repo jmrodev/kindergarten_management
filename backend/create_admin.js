@@ -26,7 +26,7 @@ async function createAdmin() {
         const roleId = roleRows[0].id;
 
         // 2. Create Admin User
-        const email = 'admin@kindergarten.com';
+        const email = 'admin@zarini.com';
         const password = 'admin123'; // User requested this password
         const hashedPassword = await bcrypt.hash(password, 10);
 

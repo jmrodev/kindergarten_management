@@ -17,17 +17,18 @@ const MobileClasses = ({ classes, onEdit, onDelete, onAdd, searchTerm, setSearch
 
   return (
     <Card>
-      <Text variant="h1">Clases - Móvil</Text>
-
-      <div className="classes-header">
-        <Button variant="primary" onClick={onAdd}>Agregar Clase</Button>
-        <Input
-          type="text"
-          placeholder="Buscar clases..."
-          value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
-          className="search-input"
-        />
+      <div className="mobile-classes__header">
+        <Text variant="h1">Salas y Clases</Text>
+        <div className="mobile-classes__actions">
+          <Button variant="primary" onClick={onAdd}>+ Agregar Sala</Button>
+          <Input
+            type="text"
+            placeholder="Buscar clases..."
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            className="mobile-classes__search"
+          />
+        </div>
       </div>
 
       <DataCardList

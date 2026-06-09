@@ -125,7 +125,7 @@ const MobileAttendance = ({
         </div>
 
         <div className="mobile-attendance__footer">
-          <Button variant="secondary" onClick={handlePrev} style={{ flex: 1 }}>
+          <Button variant="secondary" onClick={handlePrev} className="mobile-attendance__footer-btn">
             Volver
           </Button>
           <Button
@@ -136,7 +136,7 @@ const MobileAttendance = ({
               setShowSummary(false);
             }}
             disabled={!hasChanges || saving}
-            style={{ flex: 1 }}
+            className="mobile-attendance__footer-btn"
           >
             {saving ? 'Guardando...' : 'Guardar Todo'}
           </Button>
@@ -158,14 +158,14 @@ const MobileAttendance = ({
             <Text variant="h2">
               {currentStudent.paternal_surname} {currentStudent.maternal_surname}
             </Text>
-            <Text variant="h3" style={{ color: '#555' }}>
+            <Text variant="h3" className="mobile-attendance__student-firstname">
               {currentStudent.first_name}
             </Text>
           </div>
 
           <div className="mobile-attendance__student-meta">
             <Text variant="small">DNI: {currentStudent.dni || '-'}</Text>
-            <Text variant="small" style={{ display: 'block', marginTop: '0.5rem', fontWeight: 'bold' }}>
+            <Text variant="small" className="mobile-attendance__student-address">
               {currentStudent.street || ''} {currentStudent.number || ''}, {currentStudent.city || ''}
             </Text>
           </div>
@@ -226,7 +226,7 @@ const MobileAttendance = ({
           variant="secondary"
           onClick={onToggleViewMode}
           size="small"
-          style={{ width: '100%', marginTop: '0.5rem' }}
+          className="mobile-attendance__view-toggle"
         >
           {viewMode === 'register' ? 'Ver Lista' : 'Modo Registro'}
         </Button>
@@ -251,12 +251,12 @@ const MobileAttendance = ({
       </div>
 
       {viewMode === 'register' ? (
-        <div style={{ textAlign: 'center', marginTop: '2rem' }}>
-          <Text style={{ marginBottom: '1rem', display: 'block' }}>{students.length} Estudiantes cargados</Text>
+        <div className="mobile-attendance__start-view">
+          <Text className="mobile-attendance__start-count">{students.length} Estudiantes cargados</Text>
           <Button
             variant="primary"
             onClick={handleStart}
-            style={{ width: '100%', padding: '1rem', fontSize: '1.2rem' }}
+            className="mobile-attendance__start-btn"
           >
             COMENZAR TOMA DE ASISTENCIA
           </Button>
@@ -295,8 +295,8 @@ const MobileAttendance = ({
               return (
                 <Card key={student.id} className="mobile-attendance__list-card">
                   <div>
-                    <Text style={{ fontWeight: 'bold' }}>{student.paternal_surname} {student.first_name}</Text>
-                    <Text variant="small" style={{ color: '#666' }}>{student.street} {student.number}</Text>
+                    <Text className="mobile-attendance__list-name">{student.paternal_surname} {student.first_name}</Text>
+                    <Text variant="small" className="mobile-attendance__list-address">{student.street} {student.number}</Text>
                   </div>
                   <div className={`mobile-attendance__status-badge ${getStatusClass(status)}`}>
                     {statusLabel}
@@ -309,7 +309,7 @@ const MobileAttendance = ({
             const st = attendanceRecords[s.id];
             return st === 'presente' || st === 'llegada_tarde' || st === 'retiro_anticipado';
           }) && (
-              <div style={{ textAlign: 'center', marginTop: '10px', color: '#999', fontSize: '0.9rem' }}>
+              <div className="mobile-attendance__hidden-hint">
                 Se ocultaron los alumnos presentes.
               </div>
             )}

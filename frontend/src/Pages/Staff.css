@@ -1,10 +1,12 @@
+/* staff-modal__body removed - handled by Modal component */
+
 .staff-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 2rem;
+    margin-bottom: var(--spacing-xl);
     flex-wrap: wrap;
-    gap: 1.25rem;
+    gap: var(--spacing-lg);
 }
 
 .staff-header__actions {
@@ -23,8 +25,8 @@
 .staff-modal__grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 1.25rem;
-    margin-bottom: 1.25rem;
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
 }
 
 .staff-modal__active-banner {
@@ -49,14 +51,7 @@
     color: var(--neutral-500);
 }
 
-.staff-modal__footer {
-    display: flex;
-    justify-content: flex-end;
-    gap: 1rem;
-    margin-top: 2rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--neutral-100);
-}
+/* staff-modal__footer removed - handled by Modal.css */
 
 .staff-table__actions {
     display: flex;

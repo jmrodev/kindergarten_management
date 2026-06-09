@@ -21,7 +21,9 @@ const SidebarMenu = ({
   return (
     <Sidebar collapsed={collapsed} {...props}>
       <div className="sidebar__header">
-        {!collapsed && <Text variant="h3" className="sidebar__title">{title}</Text>}
+        <Text variant="h3" className={`sidebar__title ${collapsed ? 'sidebar__title--collapsed' : ''}`}>
+          {title}
+        </Text>
         <Button
           variant="secondary"
           size="small"
