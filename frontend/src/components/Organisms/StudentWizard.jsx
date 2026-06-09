@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useReducer, useCallback } from 'react';
 import Card from '../Atoms/Card';
 import Button from '../Atoms/Button';
 import Text from '../Atoms/Text';
@@ -16,8 +16,10 @@ const STEPS = [
     { id: 6, title: 'Revisión', component: StepReview }
 ];
 
+const EMPTY_INITIAL_DATA = {};
+
 const StudentWizard = ({
-    initialData = {},
+    initialData = EMPTY_INITIAL_DATA,
     onSaveDraft,
     onSubmit,
     isLoading = false,
@@ -28,6 +30,12 @@ const StudentWizard = ({
     const [formData, setFormData] = useState({
         ...initialData,
         guardians: initialData.guardians || []
+    });
+
+    const [metadata, setMetadata] = useState({
+        healthInsurances: [],
+        pediatricians: [],
+        classrooms: []
     });
 
     useEffect(() => {
@@ -43,7 +51,7 @@ const StudentWizard = ({
         }
     }, [initialData]);
 
-    const handleChange = (e) => {
+    const updateWizardFormData = useCallback((e) => {
         const { name, value, type, checked } = e.target;
         setFormData(prev => {
             const newData = {
@@ -51,13 +59,14 @@ const StudentWizard = ({
                 [name]: type === 'checkbox' ? checked : value
             };
             if (onSaveDraft) {
+                // Consider debouncing this instead of setTimeout(0)
                 setTimeout(() => {
                     onSaveDraft(newData, currentStep);
                 }, 0);
             }
             return newData;
         });
-    };
+    }, [onSaveDraft, currentStep]);
 
     const handleAddGuardian = (guardian) => {
         setFormData(prev => ({
@@ -115,7 +124,7 @@ const StudentWizard = ({
         }
     };
 
-    const handleSubmit = () => {
+    const handleFormSubmit = () => {
         const cleanedGuardians = (formData.guardians || []).filter(g => {
             return (g.first_name?.trim() && g.paternal_surname?.trim() && g.dni?.trim());
         });
@@ -123,10 +132,6 @@ const StudentWizard = ({
         const finalData = { ...formData, guardians: cleanedGuardians };
         if (onSubmit) onSubmit(finalData);
     };
-
-    const [healthInsurances, setHealthInsurances] = useState([]);
-    const [pediatricians, setPediatricians] = useState([]);
-    const [classrooms, setClassrooms] = useState([]);
 
     useEffect(() => {
         const fetchData = async () => {
@@ -136,9 +141,11 @@ const StudentWizard = ({
                     api.get('/api/pediatricians'),
                     api.get('/api/classrooms')
                 ]);
-                setHealthInsurances(hiRes.data || hiRes || []);
-                setPediatricians(pedRes.data || pedRes || []);
-                setClassrooms(classRes.data || classRes || []);
+                setMetadata({
+                    healthInsurances: hiRes.data || hiRes || [],
+                    pediatricians: pedRes.data || pedRes || [],
+                    classrooms: classRes.data || classRes || []
+                });
             } catch (error) {
                 console.error("Error fetching wizard metadata", error);
             }
@@ -164,7 +171,7 @@ const StudentWizard = ({
         } catch (error) { return null; }
     };
 
-    if (isLoading) return <Loading message="Preparando formulario..." />;
+    if (isLoading) return <Loading message="Preparando formulario…" />;
 
     const CurrentStepComponent = STEPS[currentStep - 1].component;
 
@@ -173,11 +180,19 @@ const StudentWizard = ({
             <Card className="student-wizard__card">
                 <header className="student-wizard__header">
                     <Text variant="h2">{title}</Text>
-                    <nav className="student-wizard__stepper">
+                    <nav className="student-wizard__stepper" aria-label="Pasos de inscripción">
                         {STEPS.map(step => (
                             <div
                                 key={step.id}
                                 onClick={() => { if (step.id < currentStep) setCurrentStep(step.id); }}
+                                onKeyDown={(e) => {
+                                    if ((e.key === 'Enter' || e.key === ' ') && step.id < currentStep) {
+                                        setCurrentStep(step.id);
+                                    }
+                                }}
+                                role="button"
+                                tabIndex={step.id < currentStep ? 0 : -1}
+                                aria-current={step.id === currentStep ? 'step' : undefined}
                                 className={`student-wizard__step ${step.id === currentStep ? 'student-wizard__step--active' : ''} ${step.id < currentStep ? 'student-wizard__step--completed student-wizard__step--clickable' : ''}`}
                             >
                                 <div className="student-wizard__circle">{step.id}</div>
@@ -187,7 +202,7 @@ const StudentWizard = ({
                     </nav>
 
                     <div className="student-wizard__save-status">
-                        {savingStatus === 'saving' && <span className="student-wizard__status--saving">Sincronizando...</span>}
+                        {savingStatus === 'saving' && <span className="student-wizard__status--saving">Sincronizando…</span>}
                         {savingStatus === 'saved' && <span className="student-wizard__status--saved">✓ Cambios guardados</span>}
                         {savingStatus === 'error' && <span className="student-wizard__status--error">⚠️ Error de red</span>}
                     </div>
@@ -196,14 +211,14 @@ const StudentWizard = ({
                 <div className="student-wizard__body">
                     <CurrentStepComponent
                         data={formData}
-                        onChange={handleChange}
+                        onChange={updateWizardFormData}
                         onAddGuardian={handleAddGuardian}
                         onRemoveGuardian={handleRemoveGuardian}
                         onVerifyGuardian={verifyGuardianDni}
                         onVerifyStudent={verifyStudentDni}
-                        healthInsurances={healthInsurances}
-                        pediatricians={pediatricians}
-                        classrooms={classrooms}
+                        healthInsurances={metadata.healthInsurances}
+                        pediatricians={metadata.pediatricians}
+                        classrooms={metadata.classrooms}
                     />
                 </div>
 
@@ -221,7 +236,7 @@ const StudentWizard = ({
                             Siguiente Paso
                         </Button>
                     ) : (
-                        <Button variant="success" onClick={handleSubmit}>
+                        <Button variant="success" onClick={handleFormSubmit}>
                             {initialData?.id ? 'Guardar Cambios' : 'Confirmar e Inscribir'}
                         </Button>
                     )}

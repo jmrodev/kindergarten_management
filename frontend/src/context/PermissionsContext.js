@@ -1,7 +1,7 @@
-import { createContext, useContext } from 'react'
+import { createContext, use } from 'react'
 
 const PermissionsContext = createContext({})
 
-export const usePermissions = () => useContext(PermissionsContext)
+export const usePermissions = () => use(PermissionsContext)
 
 export default PermissionsContext

@@ -1,0 +1,136 @@
+react-doctor v0.1.6
+
+✔ Select projects to scan › frontend
+Scanning /home/jmro/Documentos/proyectos/kindergarten_management/frontend...
+
+- Detecting framework. Found Vite.
+[32m✔[39m Detecting framework. Found Vite.
+- Detecting React version. Found React ^19.2.0.
+[32m✔[39m Detecting React version. Found React ^19.2.0.
+- Detecting language. Found JavaScript.
+[32m✔[39m Detecting language. Found JavaScript.
+- Detecting React Compiler. Not found.
+[32m✔[39m Detecting React Compiler. Not found.
+- Found 107 source files.
+[32m✔[39m Found 107 source files.
+
+- Running lint checks...
+- Detecting dead code.
+[32m✔[39m Detecting dead code.
+- Running lint checks...
+[32m✔[39m Running lint checks.
+
+Architecture 53 issues
+  ⚠ Generic handler names ×38
+    Non-descriptive handler name "handleChange" — name should describe what it does,
+    not when it runs
+    Rename to describe the action: e.g. `handleSubmit` → `saveUserProfile`,
+    `handleClick` → `toggleSidebar`
+    src/Pages/Classes.jsx:283
+  ⚠ Giant component ×6
+    Component "Classes" is 320 lines — consider breaking it into smaller focused
+    components
+    Extract logical sections into focused components: `<UserHeader />`, `<UserActions
+    />`, etc.
+    src/Pages/Classes.jsx:32
+  ⚠ React19 deprecated apis ×4
+    useContext is superseded by `use()` on React 19+ — `use()` reads context
+    conditionally inside hooks, branches, and loops; switch to `import { use } from
+    'react'`
+    Pass `ref` as a regular prop on function components — `forwardRef` is no longer
+    needed in React 19+. Replace `useContext(X)` with `use(X)` for branch-aware context
+    reads. Only enabled on projects detected as React 19+.
+    src/context/PermissionsContext.js:1
+
+Performance 42 issues
+  ⚠ Async await in loop ×13
+    await inside a for…of loop runs the calls sequentially — for independent
+    operations, collect them and use `await Promise.all(items.map(...))` to run them
+    concurrently
+    Collect the items and use `await Promise.all(items.map(...))` to run independent
+    operations concurrently
+    dev-dist/workbox-5a5d9309.js:1687
+  ⚠ Rerender state only in handlers ×7
+    useState "loading" is updated but never read in the component's return — use useRef
+    so updates don't trigger re-renders
+    Replace useState with useRef when the value is only mutated and never read in
+    render — `ref.current = ...` updates without re-rendering the component
+    src/Pages/Permissions.jsx:11
+  ⚠ Rerender memo with default value ×6
+    Default prop value {} creates a new object reference every render — extract to a
+    module-level constant
+    Move to module scope: `const EMPTY_ITEMS: Item[] = []` then use as the default value
+    src/components/Organisms/StudentWizard.jsx:20
+
+State & Effects 30 issues
+  ⚠ UseReducer ×11
+    Component "Classes" has 15 useState calls — consider useReducer for related state
+    Group related state: `const [state, dispatch] = useReducer(reducer, { field1,
+    field2, ... })`
+    src/Pages/Classes.jsx:32
+  ⚠ Cascading set state ×10
+    3 setState calls in a single useEffect — consider using useReducer or deriving state
+    Combine into useReducer: `const [state, dispatch] = useReducer(reducer,
+    initialState)`
+    src/components/Organisms/StudentWizard.jsx:131
+  ⚠ Effect event handler ×3
+    useEffect simulating an event handler — move logic to an actual event handler
+    instead
+    Move the conditional logic into onClick, onChange, or onSubmit handlers directly
+    src/components/Atoms/Modal.jsx:7
+
+Accessibility 28 issues
+  ⚠ Click events have key events ×11
+    Enforce a clickable non-interactive element has at least one keyboard event
+    listener.
+    Visible, non-interactive elements with click handlers must have one of `keyup`,
+    `keydown`, or `keypress` listener.
+    https://oxc.rs/docs/guide/usage/linter/rules/jsx_a11y/click-events-have-key-events.html
+    src/components/Organisms/StudentWizard.jsx:178
+  ⚠ Label has associated control ×8
+    A form label must have accessible text.
+    Ensure the label either has text inside it or is accessibly labelled using an
+    attribute such as `aria-label`, or `aria-labelledby`. You can mark more attributes
+    as accessible labels by configuring the `labelAttributes` option.
+    https://oxc.rs/docs/guide/usage/linter/rules/jsx_a11y/label-has-associated-control.html
+    src/components/Molecules/WizardSteps/StepAuth.jsx:13
+  ⚠ Static element interactions ×7
+    Static HTML elements with event handlers require a role.
+    Add a role attribute to this element, or use a semantic HTML element instead.
+    https://oxc.rs/docs/guide/usage/linter/rules/jsx_a11y/no-static-element-interactions.html
+    src/components/Organisms/StudentWizard.jsx:178
+
+Correctness 27 issues
+  ⚠ Array index as key ×12
+    Array index "index" used as key — causes bugs when list is reordered or filtered
+    Use a stable unique identifier: `key={item.id}` or `key={item.slug}` — index keys
+    break on reorder/filter
+    src/components/Organisms/MobileMenu.jsx:28
+  ⚠ Rendering hydration mismatch time ×12
+    new Date() reachable from JSX renders differently on server vs client — wrap in
+    useEffect+useState (client-only) or add suppressHydrationWarning to the parent if
+    intentional
+    Wrap dynamic time/random values in useEffect+useState (client-only) or add
+    suppressHydrationWarning to the parent if intentional
+    src/components/Organisms/ParentRegistrationWrapper.jsx:154
+  ⚠ Client localstorage no version ×3
+    localStorage.setItem("student_creation_draft", JSON.stringify(...)) — bake a
+    version into the key (e.g. "student_creation_draft:v1") so a future schema change
+    can ignore old data instead of crashing on it
+    Bake a version into the storage key (e.g. "myKey:v1"); a future schema change can
+    ignore old data instead of crashing on it
+    src/Pages/Students.jsx:114
+
+  ⚠ 31 more warnings
+    Run `npx react-doctor@latest . --verbose` to get all details
+
+  ┌─────┐  78 / 100 Great
+  │ ◠ ◠ │  ███████████████████████████████████████░░░░░░░░░░░
+  │  ▽  │  React Doctor (www.react.doctor)
+  └─────┘
+
+  182 issues across 37/107 files  in 936ms
+  Full diagnostics written to /tmp/react-doctor-fd736ac5-8c62-4699-ab8e-003405eaed3d
+
+  → Share your results: https://www.react.doctor/share?p=frontend&s=78&w=182&f=37
+

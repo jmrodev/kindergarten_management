@@ -1,7 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, use } from 'react';
 
 // Simple router implementation without external dependencies
-const RouterContext = React.createContext();
+export const RouterContext = React.createContext();
 
 const Router = ({ children, initialPath = '/' }) => {
   const [currentPath, setCurrentPath] = useState(initialPath);
@@ -37,7 +37,7 @@ const Router = ({ children, initialPath = '/' }) => {
 };
 
 const useNavigate = () => {
-  const context = React.useContext(RouterContext);
+  const context = use(RouterContext);
   if (!context) {
     throw new Error('useNavigate must be used within a Router');
   }
@@ -45,7 +45,7 @@ const useNavigate = () => {
 };
 
 const useLocation = () => {
-  const context = React.useContext(RouterContext);
+  const context = use(RouterContext);
   if (!context) {
     throw new Error('useLocation must be used within a Router');
   }

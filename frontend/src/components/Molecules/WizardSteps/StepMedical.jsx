@@ -150,7 +150,7 @@ export const StepMedical = ({ data, onChange, healthInsurances = [], pediatricia
                             label="Pediatra"
                             name="pediatrician_name"
                             value={data.pediatrician_name || ''}
-                            onChange={handlePediatricianChange}
+                            onChange={updatePediatricianField}
                             options={[
                                 ...pediatricians.map(p => ({ value: p.full_name, label: p.full_name })),
                                 { value: '___NEW___', label: '+ Agregar Nuevo...' }

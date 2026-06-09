@@ -71,6 +71,14 @@ const Permissions = () => {
                         <div
                             className="permissions-role-header"
                             onClick={() => toggleRole(roleName)}
+                            onKeyDown={(e) => {
+                                if (e.key === 'Enter' || e.key === ' ') {
+                                    toggleRole(roleName);
+                                }
+                            }}
+                            role="button"
+                            tabIndex="0"
+                            aria-expanded={!!expandedRoles[roleName]}
                         >
                             <span className="permissions-role-icon">
                                 {expandedRoles[roleName] ? '○' : '•'}
@@ -91,6 +99,13 @@ const Permissions = () => {
                                             <div
                                                 className={`permissions-module-header ${isExpanded ? 'permissions-module-header--expanded' : ''}`}
                                                 onClick={() => toggleModule(roleName, moduleName)}
+                                                onKeyDown={(e) => {
+                                                    if (e.key === 'Enter' || e.key === ' ') {
+                                                        toggleModule(roleName, moduleName);
+                                                    }
+                                                }}
+                                                role="button"
+                                                tabIndex="0"
                                             >
                                                 <span className="permissions-module-arrow">
                                                     {isExpanded ? '▼' : '▶'}

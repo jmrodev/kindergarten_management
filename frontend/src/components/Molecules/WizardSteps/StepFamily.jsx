@@ -136,7 +136,7 @@ export const StepFamily = ({ data, onChange, onAddGuardian, onRemoveGuardian, on
                         label="Buscar por DNI *"
                         name="dni"
                         value={newGuardian.dni}
-                        onChange={handleLocalChange}
+                        onChange={updateGuardianFields}
                         placeholder="Ingrese DNI y presione Buscar"
                         error={feedback.type === 'error' ? feedback.message : ''}
                     />
@@ -144,17 +144,17 @@ export const StepFamily = ({ data, onChange, onAddGuardian, onRemoveGuardian, on
                         <span className={`wizard-step__feedback wizard-step__feedback--${feedback.type}`}>{feedback.message}</span>
                     )}
                 </FormGroup>
-                <Button variant="secondary" onClick={handleDniSearch} type="button" disabled={isVerifying}>
+                <Button variant="secondary" onClick={searchGuardianByDni} type="button" disabled={isVerifying}>
                     {isVerifying ? 'Buscando...' : 'Buscar'}
                 </Button>
             </div>
 
             <div className="form-row">
                 <FormGroup>
-                    <Input label="Nombre *" name="first_name" value={newGuardian.first_name} onChange={handleLocalChange} disabled={isFieldDisabled} />
+                    <Input label="Nombre *" name="first_name" value={newGuardian.first_name} onChange={updateGuardianFields} disabled={isFieldDisabled} />
                 </FormGroup>
                 <FormGroup>
-                    <Input label="Apellido *" name="paternal_surname" value={newGuardian.paternal_surname} onChange={handleLocalChange} disabled={isFieldDisabled} />
+                    <Input label="Apellido *" name="paternal_surname" value={newGuardian.paternal_surname} onChange={updateGuardianFields} disabled={isFieldDisabled} />
                 </FormGroup>
             </div>
 
@@ -164,7 +164,7 @@ export const StepFamily = ({ data, onChange, onAddGuardian, onRemoveGuardian, on
                         label="Relación *"
                         name="relationship"
                         value={newGuardian.relationship}
-                        onChange={handleLocalChange}
+                        onChange={updateGuardianFields}
                         disabled={isFieldDisabled}
                         options={[
                             { value: 'Madre', label: 'Madre' },
@@ -178,47 +178,47 @@ export const StepFamily = ({ data, onChange, onAddGuardian, onRemoveGuardian, on
                     />
                 </FormGroup>
                 <FormGroup>
-                    <Input label="Teléfono *" name="phone" value={newGuardian.phone} onChange={handleLocalChange} disabled={isFieldDisabled} />
+                    <Input label="Teléfono *" name="phone" value={newGuardian.phone} onChange={updateGuardianFields} disabled={isFieldDisabled} />
                 </FormGroup>
             </div>
 
             <FormGroup>
-                <Input label="Email" name="email" value={newGuardian.email} onChange={handleLocalChange} type="email" disabled={isFieldDisabled} />
+                <Input label="Email" name="email" value={newGuardian.email} onChange={updateGuardianFields} type="email" disabled={isFieldDisabled} />
             </FormGroup>
 
             <FormGroup fullWidth>
                 <Text variant="h5" weight="bold" style={{ marginBottom: '1rem' }}>Roles y Permisos:</Text>
                 <div className="wizard-step__grid">
                     <label className="wizard-step__checkbox-card">
-                        <input type="checkbox" name="is_primary" checked={newGuardian.is_primary} onChange={handleLocalChange} />
+                        <input type="checkbox" name="is_primary" checked={newGuardian.is_primary} onChange={updateGuardianFields} />
                         <div>
                             <strong>Tutor Principal</strong>
                             <Text variant="xs" color="tertiary" style={{ display: 'block' }}>Responsable Legal</Text>
                         </div>
                     </label>
                     <label className="wizard-step__checkbox-card">
-                        <input type="checkbox" name="is_emergency" checked={newGuardian.is_emergency} onChange={handleLocalChange} />
+                        <input type="checkbox" name="is_emergency" checked={newGuardian.is_emergency} onChange={updateGuardianFields} />
                         <div>
                             <strong>Emergencia</strong>
                             <Text variant="xs" color="tertiary" style={{ display: 'block' }}>Contacto Primario</Text>
                         </div>
                     </label>
                     <label className="wizard-step__checkbox-card">
-                        <input type="checkbox" name="can_pickup" checked={newGuardian.can_pickup} onChange={handleLocalChange} />
+                        <input type="checkbox" name="can_pickup" checked={newGuardian.can_pickup} onChange={updateGuardianFields} />
                         <div>
                             <strong>Retiro</strong>
                             <Text variant="xs" color="tertiary" style={{ display: 'block' }}>Autorizado a Retirar</Text>
                         </div>
                     </label>
                     <label className="wizard-step__checkbox-card">
-                        <input type="checkbox" name="can_change_diaper" checked={newGuardian.can_change_diaper} onChange={handleLocalChange} />
+                        <input type="checkbox" name="can_change_diaper" checked={newGuardian.can_change_diaper} onChange={updateGuardianFields} />
                         <div>
                             <strong>Pañales</strong>
                             <Text variant="xs" color="tertiary" style={{ display: 'block' }}>Cambio permitido</Text>
                         </div>
                     </label>
                     <label className="wizard-step__checkbox-card">
-                        <input type="checkbox" name="has_restraining_order" checked={newGuardian.has_restraining_order} onChange={handleLocalChange} />
+                        <input type="checkbox" name="has_restraining_order" checked={newGuardian.has_restraining_order} onChange={updateGuardianFields} />
                         <div>
                             <strong>Restricción</strong>
                             <Text variant="xs" color="danger" style={{ display: 'block' }}>No contactar / Judicial</Text>
@@ -253,6 +253,10 @@ export const StepFamily = ({ data, onChange, onAddGuardian, onRemoveGuardian, on
                     ))}
                 </div>
             )}
+        </div>
+    );
+};
+ )}
         </div>
     );
 };

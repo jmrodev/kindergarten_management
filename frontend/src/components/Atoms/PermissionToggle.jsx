@@ -1,17 +1,18 @@
 import React from 'react';
 
-const PermissionToggle = ({ checked = false, onChange = () => { }, disabled = false }) => {
-    const handleChange = (e) => {
+const PermissionToggle = ({ id, checked = false, onChange = () => { }, disabled = false }) => {
+    const handleToggleChange = (e) => {
         const newValue = e.target.checked;
         onChange(newValue);
     };
 
     return (
-        <label className="permission-toggle">
+        <label htmlFor={id} className="permission-toggle">
             <input
+                id={id}
                 type="checkbox"
                 checked={!!checked}
-                onChange={handleChange}
+                onChange={handleToggleChange}
                 disabled={disabled}
                 aria-label="Alternar permiso"
             />

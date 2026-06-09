@@ -1,5 +1,5 @@
-import React from 'react';
-import { useLocation } from './Router';
+import React, { use } from 'react';
+import { useLocation, RouterContext } from './Router';
 
 const Routes = ({ children }) => {
   const currentPath = useLocation();
@@ -23,9 +23,10 @@ const Route = ({ path, element, children }) => {
 };
 
 const Link = ({ to, children, className, onClick, ...props }) => {
-  const navigate = React.useContext(require('./Router').RouterContext).navigate || (() => {});
+  const context = use(RouterContext);
+  const navigate = context ? context.navigate : (() => {});
   
-  const handleClick = (e) => {
+  const handleNavigationClick = (e) => {
     e.preventDefault();
     if (onClick) onClick(e);
     navigate(to);
@@ -34,7 +35,7 @@ const Link = ({ to, children, className, onClick, ...props }) => {
   return React.createElement('a', {
     href: to,
     className,
-    onClick: handleClick,
+    onClick: handleNavigationClick,
     ...props
   }, children);
 };

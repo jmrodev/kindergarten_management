@@ -10,8 +10,8 @@ export const StepAuth = ({ data, onChange }) => (
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginTop: '1.5rem' }}>
             <FormGroup>
-                <label className="wizard-step__checkbox-card">
-                    <input type="checkbox" name="photo_authorization" checked={!!data.photo_authorization} onChange={onChange} />
+                <label htmlFor="photo_auth" className="wizard-step__checkbox-card">
+                    <input id="photo_auth" type="checkbox" name="photo_authorization" checked={!!data.photo_authorization} onChange={onChange} />
                     <div>
                         <strong>Uso de Imagen:</strong>
                         <Text variant="sm" color="tertiary" style={{ display: 'block', marginTop: '0.25rem' }}>
@@ -22,8 +22,8 @@ export const StepAuth = ({ data, onChange }) => (
             </FormGroup>
 
             <FormGroup>
-                <label className="wizard-step__checkbox-card">
-                    <input type="checkbox" name="trip_authorization" checked={!!data.trip_authorization} onChange={onChange} />
+                <label htmlFor="trip_auth" className="wizard-step__checkbox-card">
+                    <input id="trip_auth" type="checkbox" name="trip_authorization" checked={!!data.trip_authorization} onChange={onChange} />
                     <div>
                         <strong>Paseos:</strong>
                         <Text variant="sm" color="tertiary" style={{ display: 'block', marginTop: '0.25rem' }}>
@@ -34,8 +34,8 @@ export const StepAuth = ({ data, onChange }) => (
             </FormGroup>
 
             <FormGroup>
-                <label className="wizard-step__checkbox-card">
-                    <input type="checkbox" name="medical_attention_authorization" checked={!!data.medical_attention_authorization} onChange={onChange} />
+                <label htmlFor="medical_auth" className="wizard-step__checkbox-card">
+                    <input id="medical_auth" type="checkbox" name="medical_attention_authorization" checked={!!data.medical_attention_authorization} onChange={onChange} />
                     <div>
                         <strong>Atención Médica:</strong>
                         <Text variant="sm" color="tertiary" style={{ display: 'block', marginTop: '0.25rem' }}>

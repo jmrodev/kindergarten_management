@@ -196,8 +196,8 @@ export const StepChildInfo = ({ data, onChange, onVerifyStudent, classrooms }) =
                     />
                 </FormGroup>
                 <FormGroup>
-                    <label className="wizard-step__checkbox-card">
-                        <input type="checkbox" name="has_siblings_in_school" checked={!!data.has_siblings_in_school} onChange={onChange} disabled={isFieldDisabled} />
+                    <label htmlFor="has_siblings" className="wizard-step__checkbox-card">
+                        <input id="has_siblings" type="checkbox" name="has_siblings_in_school" checked={!!data.has_siblings_in_school} onChange={onChange} disabled={isFieldDisabled} />
                         <span>Tiene hermanos en la escuela</span>
                     </label>
                 </FormGroup>

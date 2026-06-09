@@ -72,7 +72,7 @@ const StudentHistoryModal = ({
                                 else if (rec.status === 'retiro_anticipado') { statusLabel = 'Retiro Anticipado'; statusModifier = 'early'; }
 
                                 return (
-                                    <TableRow key={idx}>
+                                    <TableRow key={rec.id || `${rec.date}-${rec.status}-${idx}`}>
                                         <TableCell>{formatDate(rec.date)}</TableCell>
                                         <TableCell>
                                             <span className={`student-history-modal__status student-history-modal__status--${statusModifier}`}>

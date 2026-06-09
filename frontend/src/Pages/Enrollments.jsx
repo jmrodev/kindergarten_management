@@ -173,7 +173,7 @@ const Enrollments = () => {
                   badgeLabel = 'Rechazado';
                 }
 
-                const submittedDate = enrollment.submitted_at ? new Date(enrollment.submitted_at).toLocaleDateString('es-AR') : '—';
+                const submittedDate = enrollment.submittedDateFormatted || '—';
 
                 return (
                   <TableRow key={enrollment.id}>
@@ -204,6 +204,19 @@ const Enrollments = () => {
                           </div>
                         )}
                       </div>
+                    </TableCell>
+                  </TableRow>
+                );
+              })}
+            </TableBody>
+          </Table>
+        </div>
+      )}
+    </Card>
+  );
+};
+
+export default Enrollments;            </div>
                     </TableCell>
                   </TableRow>
                 );

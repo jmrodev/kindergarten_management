@@ -1,0 +1,906 @@
+{
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/vite.config.js": {
+    "mtime": 1778749791.0923796,
+    "hash": "2f6ccbd5b075a7cd26d7bf40ae4cc4e0"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/eslint.config.js": {
+    "mtime": 1778749791.080322,
+    "hash": "6bce2d6ae2f449c38646f3726a608296"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/dev-dist/registerSW.js": {
+    "mtime": 1778749791.0801713,
+    "hash": "3ca0b8505b4bec776b69afdba2768812"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/dev-dist/workbox-5a5d9309.js": {
+    "mtime": 1778749791.080322,
+    "hash": "5e1be2ced820369c087e631fdca1a550"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/dev-dist/sw.js": {
+    "mtime": 1778749791.0802643,
+    "hash": "24ea58c00608d73ba845333569abcff4"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/App.jsx": {
+    "mtime": 1778749791.0828848,
+    "hash": "bb333dde26e8fdb27ba367692ebcde25"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/main.jsx": {
+    "mtime": 1778749791.0914156,
+    "hash": "663ec956f1fe3219db340ed96f4879cb"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/context/PermissionsContext.js": {
+    "mtime": 1778749791.0912192,
+    "hash": "ff956ed1b5c7770cfca9307b4afe808c"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/config/attendance.js": {
+    "mtime": 1778749791.0909314,
+    "hash": "2014dd4053198a3841f74dc683467496"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/config/fields/studentFields.jsx": {
+    "mtime": 1778749791.0911381,
+    "hash": "d189312a6fb2d0786015681a8918c185"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/config/fields/classFields.js": {
+    "mtime": 1778749791.0910714,
+    "hash": "32a208c590e1a7bf6db3b9cebd774350"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/config/fields/userFields.jsx": {
+    "mtime": 1778749791.0912192,
+    "hash": "62d299da9c6b4caff36e4fde43352e1f"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/hooks/useScreenSize.js": {
+    "mtime": 1778749791.0914156,
+    "hash": "e2864eb760de184135d79ead1bf36efb"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/hooks/useUserPermissions.js": {
+    "mtime": 1778749791.0914156,
+    "hash": "2aeda9af24255b1594a00a14dc83d3a5"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/hooks/useIsMobile.js": {
+    "mtime": 1778749791.0912192,
+    "hash": "4b519859aa257a6650f27ab5a7521d4e"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/components/Organisms/MobileStudents.jsx": {
+    "mtime": 1778749791.0899408,
+    "hash": "9565a19b6ec1dd45e332c19e4a77b7fb"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/components/Organisms/GuardianDetailModal.jsx": {
+    "mtime": 1778749791.0893834,
+    "hash": "66b87b50326379af48c991495dbb2cab"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/components/Organisms/ClassDetailModal.jsx": {
+    "mtime": 1778749791.0887966,
+    "hash": "a95b281227a6b6ef63cc344c1bdee078"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/components/Organisms/StaffDetailModal.jsx": {
+    "mtime": 1778749791.0903087,
+    "hash": "cba635c550c4d6c4ebd2dcdec404d26b"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/components/Organisms/DesktopAttendance.jsx": {
+    "mtime": 1778749791.0891528,
+    "hash": "96cba3651b1c13825dcdc1718959febd"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/components/Organisms/ProtectedRoute.jsx": {
+    "mtime": 1778749791.0900598,
+    "hash": "12833916dfdbf85541fc738a61034390"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/components/Organisms/DataCardList.jsx": {
+    "mtime": 1778749791.089044,
+    "hash": "155db5268d02d51d79abb4662a6c7ad5"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/components/Organisms/Layout.jsx": {
+    "mtime": 1778749791.0895991,
+    "hash": "b5ed7838fc3aab7f71079502812b1bfd"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/components/Organisms/MobileMenu.jsx": {
+    "mtime": 1778749791.0898404,
+    "hash": "4dbe3e0ddcdfe5f86f6847d9af8edb2d"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/components/Organisms/MobileAttendance.jsx": {
+    "mtime": 1778749791.089693,
+    "hash": "0c023f9649418fd5d81aa491af4053b8"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/components/Organisms/MobileClasses.jsx": {
+    "mtime": 1778749791.0897655,
+    "hash": "4f8de8a183375ea2a12604735fc31e50"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/components/Organisms/MobileStaff.jsx": {
+    "mtime": 1778749791.089889,
+    "hash": "1274bf963a7bc1f900335f9e1d0e55cd"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/components/Organisms/DesktopStudents.jsx": {
+    "mtime": 1778749791.0892649,
+    "hash": "cec070582271f5ad0a7b5b30242e0fa0"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/components/Organisms/AppLayout.jsx": {
+    "mtime": 1778749791.088504,
+    "hash": "fab2f772b30ec7f90629b9d3f8aeb446"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/components/Organisms/GuardianEditModal.jsx": {
+    "mtime": 1778749791.0894816,
+    "hash": "924656f19699aa83f250ef49d6204102"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/components/Organisms/SidebarMenu.jsx": {
+    "mtime": 1778749791.0901575,
+    "hash": "1fe2a81d50ed993e5e87ce7f0b24a3ba"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/components/Organisms/Sidebar.jsx": {
+    "mtime": 1778749791.0901575,
+    "hash": "56255cbbc3faffbced8fa1c53ae49710"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/components/Organisms/ParentRegistrationWrapper.jsx": {
+    "mtime": 1778749791.0899918,
+    "hash": "0c93b9b91195e0b6530181e0f27a7198"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/components/Organisms/StudentDetailModal.jsx": {
+    "mtime": 1778749791.090448,
+    "hash": "93f1d7da2195250b0b8d1cf639c4168c"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/components/Organisms/ContactDetailModal.jsx": {
+    "mtime": 1778749791.0889068,
+    "hash": "1ac076d7b1d49555f463a55dd22ff047"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/components/Organisms/StudentWizard.jsx": {
+    "mtime": 1778749791.0905123,
+    "hash": "037beadcbb548d44d345b5717c07cd3c"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/components/Molecules/MenuItem.jsx": {
+    "mtime": 1778749791.0877078,
+    "hash": "a22bad1855f971283c5bac5a35f314a7"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/components/Molecules/MobileCardSection.jsx": {
+    "mtime": 1778749791.0877562,
+    "hash": "eaa7159f3ebf4e1f3c363259e57f1645"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/components/Molecules/StudentHistoryModal.jsx": {
+    "mtime": 1778749791.0879333,
+    "hash": "f4141ab6ae43ab59c463e16504f4bca6"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/components/Molecules/Menu.jsx": {
+    "mtime": 1778749791.087666,
+    "hash": "3c8fd39b033338e52e576623032a60d2"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/components/Molecules/LoginForm.jsx": {
+    "mtime": 1778749791.087557,
+    "hash": "8f89d3fa3926977e15a3aa6ba6ad41ab"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/components/Molecules/FormGroup.jsx": {
+    "mtime": 1778749791.0874324,
+    "hash": "41cc82aca9b02307110f82feed86f204"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/components/Molecules/FormContainer.jsx": {
+    "mtime": 1778749791.0873275,
+    "hash": "30fa6f0d4a4a77fb4a14fb8522d8080b"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/components/Molecules/AttendanceDetailModal.jsx": {
+    "mtime": 1778749791.0873275,
+    "hash": "5c0c6c3d53873d74d424803313f12199"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/components/Molecules/PermissionRow.jsx": {
+    "mtime": 1778749791.0878,
+    "hash": "a1ab6d319ef0da14cea24ad01579f020"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/components/Molecules/SearchFilter.jsx": {
+    "mtime": 1778749791.0878866,
+    "hash": "fd6d4f83fc5713bdd7c52e8ae801d125"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/components/Molecules/WizardSteps/StepMedical.jsx": {
+    "mtime": 1778749791.0882514,
+    "hash": "381738d52cf401b0cafff1aa74eeaf00"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/components/Molecules/WizardSteps/StepFamily.jsx": {
+    "mtime": 1778749791.0882514,
+    "hash": "1e4745927d77fa288dca4139b845558c"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/components/Molecules/WizardSteps/StepAddress.jsx": {
+    "mtime": 1778749791.0880487,
+    "hash": "c3c7691c7d4be2168202d6a5ba75c035"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/components/Molecules/WizardSteps/StepAuth.jsx": {
+    "mtime": 1778749791.088114,
+    "hash": "a6bcf3dbd577c5cb8344329a6b7c2e2f"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/components/Molecules/WizardSteps/StepReview.jsx": {
+    "mtime": 1778749791.0883923,
+    "hash": "4ce3a1357848367ac1b28c0569f75b2d"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/components/Molecules/WizardSteps/StepChildInfo.jsx": {
+    "mtime": 1778749791.088114,
+    "hash": "95e38d93b6889ecf5318e9d5abe3f199"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/components/Molecules/WizardSteps/index.js": {
+    "mtime": 1778749791.088504,
+    "hash": "69fe217e462b1c3023acd40e5140ba09"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/components/Router/Routes.jsx": {
+    "mtime": 1778749791.0909314,
+    "hash": "24567763532ccf5565812bdbc40b82cd"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/components/Router/Router.jsx": {
+    "mtime": 1778749791.090742,
+    "hash": "671a6fdf90091c2b4fe289506e4c2bac"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/components/Atoms/Table.jsx": {
+    "mtime": 1778749791.0867574,
+    "hash": "1c386ebe642111b74fbb0f18448338ae"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/components/Atoms/PaginationInfo.jsx": {
+    "mtime": 1778749791.086252,
+    "hash": "bd5b16fd5af26ecf9a648b7bc197b0fe"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/components/Atoms/NavItem.jsx": {
+    "mtime": 1778749791.0860016,
+    "hash": "7cbd0a4777aebe815ed921a10ec90457"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/components/Atoms/Radio.jsx": {
+    "mtime": 1778749791.0864615,
+    "hash": "129819c00bc70c64df2891679de73c44"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/components/Atoms/Navbar.jsx": {
+    "mtime": 1778749791.0860708,
+    "hash": "1f2d567a5d416fb89be09928ad4c31f2"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/components/Atoms/Button.jsx": {
+    "mtime": 1778749791.0849736,
+    "hash": "978ab91618ae7ade1311991e8a4a33bd"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/components/Atoms/LoginCard.jsx": {
+    "mtime": 1778749791.0858412,
+    "hash": "dc66f346b883a4a2c9481b23fc4de758"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/components/Atoms/Modal.jsx": {
+    "mtime": 1778749791.0859494,
+    "hash": "2cdf06e447a22c6dcf0a4961f643fd65"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/components/Atoms/HeaderWithMenu.jsx": {
+    "mtime": 1778749791.0854394,
+    "hash": "0eff1417f4d3483ad509a4c84c4ae1ef"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/components/Atoms/TableHeader.jsx": {
+    "mtime": 1778749791.0868936,
+    "hash": "e17ae88fb6c96af491d1f6260de60987"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/components/Atoms/TableBody.jsx": {
+    "mtime": 1778749791.0868037,
+    "hash": "510a7b9d9efc0c81d7c4582eb2cd2b8e"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/components/Atoms/Search.jsx": {
+    "mtime": 1778749791.086556,
+    "hash": "1b002ac7c112ef343f8e3fdb16b06b63"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/components/Atoms/ErrorMessage.jsx": {
+    "mtime": 1778749791.085262,
+    "hash": "81dee6c37092b34cba6aaa40614c7ac9"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/components/Atoms/TableRow.jsx": {
+    "mtime": 1778749791.086929,
+    "hash": "d2a7056f80d426b00f32b432ce466618"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/components/Atoms/TableCell.jsx": {
+    "mtime": 1778749791.0868475,
+    "hash": "65a746c24fc04145d2774b0d931f5634"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/components/Atoms/Pagination.jsx": {
+    "mtime": 1778749791.0861888,
+    "hash": "7b4a9c07c0ac6ff5b2023065793d0e06"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/components/Atoms/Textarea.jsx": {
+    "mtime": 1778749791.0871108,
+    "hash": "559bb911770f694573523a43ef2acaff"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/components/Atoms/Label.jsx": {
+    "mtime": 1778749791.0857027,
+    "hash": "961b63930ede35e1627111de6634df3f"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/components/Atoms/Icon.jsx": {
+    "mtime": 1778749791.0855253,
+    "hash": "da3929aeb5b0adb15804fb09e6060846"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/components/Atoms/NavLink.jsx": {
+    "mtime": 1778749791.0860364,
+    "hash": "5a96330f55235da4f63846d28ed9732e"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/components/Atoms/Loading.jsx": {
+    "mtime": 1778749791.0857918,
+    "hash": "7d6b0cb334fc31973c8a8e668af880e8"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/components/Atoms/Header.jsx": {
+    "mtime": 1778749791.0853941,
+    "hash": "06bdb1d90a89a7e545dffca9930f1ba7"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/components/Atoms/Checkbox.jsx": {
+    "mtime": 1778749791.085153,
+    "hash": "1c5fc152edbab246d605b83acd1cda1c"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/components/Atoms/Select.jsx": {
+    "mtime": 1778749791.0866535,
+    "hash": "edf38e3f37c9e160eaf3d36088874d5f"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/components/Atoms/Input.jsx": {
+    "mtime": 1778749791.0856152,
+    "hash": "17ea2b228c2c3b6774d57e9734ca8b45"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/components/Atoms/PermissionToggle.jsx": {
+    "mtime": 1778749791.0863292,
+    "hash": "838cdb763ac4f77fb1f5bdc2e7f863b3"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/components/Atoms/Text.jsx": {
+    "mtime": 1778749791.0870185,
+    "hash": "03698993f97cf6517479eb5d19869903"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/components/Atoms/HamburgerMenu.jsx": {
+    "mtime": 1778749791.0853505,
+    "hash": "c2057bd63c6da39a176d3d14e6fcbd01"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/components/Atoms/Card.jsx": {
+    "mtime": 1778749791.085065,
+    "hash": "276687d4fa1c35f218b910d01cde1c4a"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/utils/studentUtils.js": {
+    "mtime": 1778749791.0923796,
+    "hash": "6771646729f3139b5a1e76f79339b456"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/utils/api.js": {
+    "mtime": 1778749791.0921268,
+    "hash": "4a6c4824e8bf624a5785ddeb93720c2b"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/services/authService.js": {
+    "mtime": 1778749791.0916924,
+    "hash": "3c75c238ab82d2bdff9f0714950425ad"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/services/guardianService.js": {
+    "mtime": 1778749791.0916924,
+    "hash": "a8bad3063e792245e7a0124a9e9713b5"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/services/permissionsService.js": {
+    "mtime": 1778749791.0919037,
+    "hash": "bc58148eaa5b851d56366fb701e07483"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/services/enrollmentManagementService.js": {
+    "mtime": 1778749791.0916924,
+    "hash": "e849e80274cb5ce43766a411d6d1cb9a"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/services/usersService.js": {
+    "mtime": 1778749791.0921268,
+    "hash": "0f9ffd8cd489f4a7aa5c0c638b520d72"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/services/dashboardService.js": {
+    "mtime": 1778749791.0916924,
+    "hash": "52eb157c0cb6ed4a8f34e7d214eaeb85"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/services/classesService.js": {
+    "mtime": 1778749791.0916924,
+    "hash": "aa1c26e63a3e6145464afffe560099dc"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/services/userPermissionsService.js": {
+    "mtime": 1778749791.0920756,
+    "hash": "e496ee27a65e43fdd1771145cdcf1d21"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/services/studentsService.js": {
+    "mtime": 1778749791.0919037,
+    "hash": "e7b6c1671cfc6611d0355feb9cb6d425"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/services/attendanceService.js": {
+    "mtime": 1778749791.0914156,
+    "hash": "9fc8b86edd5f8951ce50f4f82fcac012"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/services/parentPortalService.js": {
+    "mtime": 1778749791.0919037,
+    "hash": "4102a4595f40aa7ca2af222d864f9633"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/Pages/Staff.jsx": {
+    "mtime": 1778749791.0843232,
+    "hash": "773ef4e5a4d9eea7fe2a44db8f05ddd0"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/Pages/Dashboard.jsx": {
+    "mtime": 1778749791.083706,
+    "hash": "93fd05109dc07c7f3f0ccd6f772770a7"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/Pages/ParentDashboard.jsx": {
+    "mtime": 1778749791.0840826,
+    "hash": "82a1d40d48ea560d24acbd758c7df527"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/Pages/Contacts.jsx": {
+    "mtime": 1778749791.083561,
+    "hash": "dc8ccb63c04f25661f5efc72fdedd44a"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/Pages/Attendance.jsx": {
+    "mtime": 1778749791.0831225,
+    "hash": "4bfb9d6188ae2d5ad5b5de9a34dd9204"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/Pages/Enrollments.jsx": {
+    "mtime": 1778749791.0838528,
+    "hash": "34c5b3f750e237bd47d7f25328f1e279"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/Pages/Login.jsx": {
+    "mtime": 1778749791.0839763,
+    "hash": "a127914bceef4a8528467dacc4d6ab3c"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/Pages/Students.jsx": {
+    "mtime": 1778749791.084409,
+    "hash": "54e5be23ec3c911cb29ea44bb6c08248"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/Pages/Permissions.jsx": {
+    "mtime": 1778749791.0842109,
+    "hash": "9c56b5b1eab8a6ef8af69d17c081e63a"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/Pages/Classes.jsx": {
+    "mtime": 1778749791.0833547,
+    "hash": "ccbf0290502fa801942b2d9505442548"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/db/init_db.sql": {
+    "mtime": 1778749791.0784154,
+    "hash": "d83ad74ee35a3225d7a8229671cf8f8d"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/db.js": {
+    "mtime": 1778749791.0607307,
+    "hash": "4595faa851754115bf08a6ac2b701ea1"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/server.js": {
+    "mtime": 1778749791.0669053,
+    "hash": "b6a7a8dd3578ff8495fe0fecb6a98d70"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/check_users.js": {
+    "mtime": 1778749791.0588512,
+    "hash": "cfcdda12f48b41a77c71be2a0e72bec7"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/create_admin.js": {
+    "mtime": 1778749791.0607307,
+    "hash": "33ed48c79daa88459c8db8867ac08732"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/middleware/validation.js": {
+    "mtime": 1778749791.0612752,
+    "hash": "dca9ce57cf13e652cd3a26718202adc3"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/middleware/auth.js": {
+    "mtime": 1778749791.06093,
+    "hash": "7bbe2f4f7a8b432d402884fa8a0e452a"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/middleware/optionalAuth.js": {
+    "mtime": 1778749791.0610414,
+    "hash": "e37de613f9876c0714e76b2fd6550826"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/middleware/parentAuth.js": {
+    "mtime": 1778749791.0610414,
+    "hash": "ebcfc01ff87f15783903d6a2a19f8f90"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/middleware/errorHandler.js": {
+    "mtime": 1778749791.0610414,
+    "hash": "1c3bc2ba837b98f7ba1dd686e1c4ec40"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/controllers/PediatricianController.js": {
+    "mtime": 1778749791.0602508,
+    "hash": "0c08d510e95c1171030cf917fcba2314"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/controllers/ClassroomController.js": {
+    "mtime": 1778749791.0593278,
+    "hash": "1597909b0640602373a5f864b744f3f6"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/controllers/RoleController.js": {
+    "mtime": 1778749791.0604622,
+    "hash": "f272c271937e515af67a44f308b4489e"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/controllers/HealthInsuranceController.js": {
+    "mtime": 1778749791.0599203,
+    "hash": "78621ccaa4bd9bc6b1beae1c2135f390"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/controllers/StaffController.js": {
+    "mtime": 1778749791.0605526,
+    "hash": "72a796893a2f8a1c001bdd29f75c4627"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/controllers/VaccinationRecordController.js": {
+    "mtime": 1778749791.060674,
+    "hash": "d7eb98c70ca4deb77072ff0f601c24ff"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/controllers/DocumentReviewController.js": {
+    "mtime": 1778749791.0595028,
+    "hash": "6a20a7aa21ce7c7a0e95de0840180bdc"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/controllers/MeetingMinutesController.js": {
+    "mtime": 1778749791.059969,
+    "hash": "141b15c895465349b38792bc69c4e6df"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/controllers/ActivityController.js": {
+    "mtime": 1778749791.0590005,
+    "hash": "ef35b985659a89dd18806d535c44b608"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/controllers/EnrollmentController.js": {
+    "mtime": 1778749791.0596063,
+    "hash": "6672b17009d2683c73d6e00c2a05f1e6"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/controllers/ParentPortalController.js": {
+    "mtime": 1778749791.0600216,
+    "hash": "fb5dc9fa5b063e08ca83e3ee0a0e1c32"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/controllers/CalendarController.js": {
+    "mtime": 1778749791.0592384,
+    "hash": "08107cdc4c1144d4c7d67c3372915b41"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/controllers/dashboardController.js": {
+    "mtime": 1778749791.0607307,
+    "hash": "e49704795e961fcdad729c626a2adeec"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/controllers/GuardianController.js": {
+    "mtime": 1778749791.0598462,
+    "hash": "1734722eb125414c90b8502b456e137f"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/controllers/StudentController.js": {
+    "mtime": 1778749791.0605934,
+    "hash": "95a5aabe5b2af4664fc48df68a20f4b6"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/controllers/AttendanceController.js": {
+    "mtime": 1778749791.0591578,
+    "hash": "e45a229e3c0c41118ec689df10acdd41"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/routes/activityRoutes.js": {
+    "mtime": 1778749791.0646203,
+    "hash": "344bb4cfe2e6092124dca5a3d5258e06"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/routes/parentPortalRoutes.js": {
+    "mtime": 1778749791.0664349,
+    "hash": "0d5eaa86e1d8ba772e0ec890a0b12711"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/routes/meetingMinutesRoutes.js": {
+    "mtime": 1778749791.066357,
+    "hash": "e3ab40e70828601707607b9fd5e3e39e"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/routes/attendanceRoutes.js": {
+    "mtime": 1778749791.0650032,
+    "hash": "6f14206d4f3c9f2d2392afea03437647"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/routes/roleRoutes.js": {
+    "mtime": 1778749791.06663,
+    "hash": "8f634608f81e2952acd1981cb5771857"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/routes/lotteryRoutes.js": {
+    "mtime": 1778749791.0660803,
+    "hash": "999bbc6f5a1f1f124853d1f2fe1dc228"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/routes/auth.js": {
+    "mtime": 1778749791.0650032,
+    "hash": "d048abcd8fc4f6f1ae1e524cf935eae5"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/routes/studentRoutes.js": {
+    "mtime": 1778749791.0669053,
+    "hash": "eb6a726e9146326f17857cb68ab59d96"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/routes/staffRoutes.js": {
+    "mtime": 1778749791.06663,
+    "hash": "3e94d0599dfd870635f586ff69baa715"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/routes/dashboardRoutes.js": {
+    "mtime": 1778749791.0653963,
+    "hash": "9568b7004026667566e1f3a2f5d0746c"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/routes/enrollmentManagementRoutes.js": {
+    "mtime": 1778749791.065538,
+    "hash": "e91916be64890aa8184598d926733874"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/routes/pediatricianRoutes.js": {
+    "mtime": 1778749791.0665424,
+    "hash": "36c6ae2caeec041c333c68d19a9f9ec3"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/routes/classroomRoutes.js": {
+    "mtime": 1778749791.0653045,
+    "hash": "4872a74df4ebe356cf41231ca7133ae7"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/routes/healthInsuranceRoutes.js": {
+    "mtime": 1778749791.0659878,
+    "hash": "4a9dc916ea55027b58a4ec65cc86ea6a"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/routes/calendarRoutes.js": {
+    "mtime": 1778749791.0652275,
+    "hash": "e01f88b7a73828a3e5a0236990e9dd92"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/routes/enrollmentRoutes.js": {
+    "mtime": 1778749791.0657866,
+    "hash": "9086c5402903c3b6aecd087947c29d05"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/routes/permissions.js": {
+    "mtime": 1778749791.06663,
+    "hash": "7399f670c5f2dbc50f002735aef59f88"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/routes/documentReviewRoutes.js": {
+    "mtime": 1778749791.0654697,
+    "hash": "a16f9164170df480a0a546d46cdedca8"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/routes/vaccinationRecordRoutes.js": {
+    "mtime": 1778749791.0669053,
+    "hash": "1c384fbedb2b3e95d9e8684d2de12291"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/routes/guardianRoutes.js": {
+    "mtime": 1778749791.0658863,
+    "hash": "b7335de945178641f449c832462bced9"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/utils/serialization.js": {
+    "mtime": 1778749791.0783238,
+    "hash": "89df6772e6c68c8b8b5fa17e947014a9"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/utils/StudentValidator.js": {
+    "mtime": 1778749791.077898,
+    "hash": "14eaff98725a425390625496e0d2a967"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/utils/ClassroomValidator.js": {
+    "mtime": 1778749791.0769873,
+    "hash": "7c965e58704481268e53eb4e79e302ac"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/utils/StudentClass.js": {
+    "mtime": 1778749791.077898,
+    "hash": "6c599afe3e60d058a9790717498a1777"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/utils/dateUtils.js": {
+    "mtime": 1778749791.0780933,
+    "hash": "0a446a16a8257b718cc902bda37782b1"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/utils/sanitization.js": {
+    "mtime": 1778749791.078218,
+    "hash": "a567eda601dc3af21cea543d6c1ec466"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/utils/validators.js": {
+    "mtime": 1778749791.0784154,
+    "hash": "5930c2cc005ed2d99d2db3fb44003b37"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/scripts/fix_duplicate_roles.js": {
+    "mtime": 1778749791.0669053,
+    "hash": "817263b38000bfc50cd825b0804c5388"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/models/Address.js": {
+    "mtime": 1778749791.0614562,
+    "hash": "5634b31fe987dcc10103707ec6e02e3d"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/models/Student.js": {
+    "mtime": 1778749791.062229,
+    "hash": "29995528608af5689d03207115320f2c"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/models/MeetingMinutes.js": {
+    "mtime": 1778749791.0619802,
+    "hash": "db18a2c0a8f316664baea63858cfe348"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/models/DocumentReview.js": {
+    "mtime": 1778749791.0618124,
+    "hash": "0d2e3ae644738e50a00907b7e1b5fab1"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/models/AccessLevel.js": {
+    "mtime": 1778749791.0612752,
+    "hash": "1b4870cec1035a7f8e941870d7523b7e"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/models/VaccinationRecord.js": {
+    "mtime": 1778749791.0623097,
+    "hash": "48b9f13ff0af08e60166bf95510c2acb"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/models/Attendance.js": {
+    "mtime": 1778749791.061539,
+    "hash": "b6992a57c5c99910c630c3eb84df1d83"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/models/Calendar.js": {
+    "mtime": 1778749791.061539,
+    "hash": "8b4bd04dfb8d23a83c829dfb9842e22d"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/models/Guardian.js": {
+    "mtime": 1778749791.0618908,
+    "hash": "d244506985d6e1cdddc7e6e340e3cf9b"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/models/Staff.js": {
+    "mtime": 1778749791.0621274,
+    "hash": "4e368dd7b73c99cbff268e71591019b7"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/models/Role.js": {
+    "mtime": 1778749791.0620546,
+    "hash": "f5f3395979bbcd920f66872f47342eec"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/models/Activity.js": {
+    "mtime": 1778749791.0614562,
+    "hash": "38a686b3a97879268b6d3c7362808607"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/models/Classroom.js": {
+    "mtime": 1778750123.6969624,
+    "hash": "dd33785e4e8bbabffb9cc3b62683682f"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/services/notificationService.js": {
+    "mtime": 1778749791.0673423,
+    "hash": "b66a5ec4740ebca418f1b226c0e66063"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/services/documentReviewService.js": {
+    "mtime": 1778749791.0673423,
+    "hash": "70e61d0be108bea795ad66c125f2183d"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/services/attendanceService.js": {
+    "mtime": 1778749791.0673423,
+    "hash": "6191150e260b056577ae1b6b2a50a9cc"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/services/WhatsAppCloudService.js": {
+    "mtime": 1778749791.0669053,
+    "hash": "19baea24acddd217c0db94e06f2fcc93"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/services/vaccinationService.js": {
+    "mtime": 1778749791.067517,
+    "hash": "d056c6976de4bf4ec7439b1049923322"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/repositories/AttendanceRepository.js": {
+    "mtime": 1778749791.0632412,
+    "hash": "e93a3d478844844e9536acefb4e9214a"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/repositories/ClassroomRepository.js": {
+    "mtime": 1778749791.0634108,
+    "hash": "a480ae50333ff63972858fb49574c0cf"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/repositories/GuardianRepository.js": {
+    "mtime": 1778749791.063667,
+    "hash": "f9db50e45d514ad43a71588e80435d98"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/repositories/DocumentReviewRepository.js": {
+    "mtime": 1778749791.0635676,
+    "hash": "47685e3c6dd1f67019a6fc4d22838ca8"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/repositories/AddressRepository.js": {
+    "mtime": 1778749791.0631447,
+    "hash": "1fa910cf9675578d96a69212604b5974"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/repositories/VaccinationRecordRepository.js": {
+    "mtime": 1778749791.0646203,
+    "hash": "e181bd40dad94eba96385c8a0cd21390"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/repositories/RoleRepository.js": {
+    "mtime": 1778749791.0641234,
+    "hash": "f1802ec92b6259127f909832f915c337"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/repositories/StudentRepository.js": {
+    "mtime": 1778749791.064449,
+    "hash": "19e2b61604b6d7e2d34580a042c47f11"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/repositories/StaffRepository.js": {
+    "mtime": 1778749791.0642898,
+    "hash": "b360c144506646309044c483eba22bc1"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/repositories/PediatricianRepository.js": {
+    "mtime": 1778749791.064065,
+    "hash": "f7e6bb9c3812de1af18678fb20ab17de"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/repositories/ActivityRepository.js": {
+    "mtime": 1778749791.06295,
+    "hash": "2cab3896d28fb871b3b474768cec74f8"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/repositories/MeetingMinutesRepository.js": {
+    "mtime": 1778749791.0639477,
+    "hash": "1a5b31244004d7743ad944cbc5f3a01b"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/repositories/HealthInsuranceRepository.js": {
+    "mtime": 1778749791.063812,
+    "hash": "10d1eea2669e538a492af915d948007e"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/repositories/CalendarRepository.js": {
+    "mtime": 1778749791.0633466,
+    "hash": "4b9d8f7768ec9b1f34af54623b1cdded"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/arquitectura.md": {
+    "mtime": 1778749791.0583491,
+    "hash": "137dabf45b28b69b45d0809e0945562e"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/docker-compose.yml": {
+    "mtime": 1778749791.0784154,
+    "hash": "9aa3d86b29594ab841377c73d96d6bbf"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/README.md": {
+    "mtime": 1778749791.0800285,
+    "hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/index.html": {
+    "mtime": 1778749791.080322,
+    "hash": "70e30a39382e7aa588c5f2c3462bb5eb"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/documentation/estructura_bbdd.md": {
+    "mtime": 1778749791.0792959,
+    "hash": "0d5e92f326f09b323c4c20df675e8358"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/documentation/features_attendance.md": {
+    "mtime": 1778749791.0794861,
+    "hash": "9b001e494d053165eac949315e9e272a"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/assets/svg/students.svg": {
+    "mtime": 1778749791.0847335,
+    "hash": "ed3f5e0867b492345de75a3ecafb791a"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/assets/svg/dashboard.svg": {
+    "mtime": 1778749791.084587,
+    "hash": "e3136949533499d21e5e4aa65e60bacb"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/assets/svg/user.svg": {
+    "mtime": 1778749791.0847335,
+    "hash": "af94a8f25725123716a1ad0589488685"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/assets/svg/menu.svg": {
+    "mtime": 1778749791.084656,
+    "hash": "e3f5540d15551744e05cf4d2724dd0e9"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/src/assets/svg/notification.svg": {
+    "mtime": 1778749791.084656,
+    "hash": "f3a45594a8cb330e1e2e6b418f87c806"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/public/apple-touch-icon.png": {
+    "mtime": 1778749791.0826135,
+    "hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/public/pwa-512x512.png": {
+    "mtime": 1778749791.0826771,
+    "hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/public/pwa-192x192.png": {
+    "mtime": 1778749791.0826771,
+    "hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/frontend/public/mask-icon.svg": {
+    "mtime": 1778749791.0826135,
+    "hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/uploads/documents/document-1764402662397-49045433.png": {
+    "mtime": 1778749791.0728745,
+    "hash": "992b30d9662131af103234dacb042cc4"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/uploads/documents/document-1764402331703-665763153.png": {
+    "mtime": 1778749791.0688605,
+    "hash": "992b30d9662131af103234dacb042cc4"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/uploads/documents/document-1764403058974-620757141.jpeg": {
+    "mtime": 1778749791.0745466,
+    "hash": "706607f1c20e1e27fd4a389f6e4740c0"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/uploads/documents/document-1764402331756-871317900.png": {
+    "mtime": 1778749791.070561,
+    "hash": "992b30d9662131af103234dacb042cc4"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/uploads/documents/document-1764402331626-897788848.jpeg": {
+    "mtime": 1778749791.0676227,
+    "hash": "706607f1c20e1e27fd4a389f6e4740c0"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/uploads/documents/document-1764402662383-72409125.jpeg": {
+    "mtime": 1778749791.0727742,
+    "hash": "706607f1c20e1e27fd4a389f6e4740c0"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/uploads/documents/document-1764402331724-853323476.png": {
+    "mtime": 1778749791.0696857,
+    "hash": "992b30d9662131af103234dacb042cc4"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/uploads/documents/document-1764402662365-966749079.jpg": {
+    "mtime": 1778749791.0718582,
+    "hash": "135c0f7dc26fcbc0320ee756f94d17cf"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/uploads/documents/document-1764403059046-293889474.png": {
+    "mtime": 1778749791.075379,
+    "hash": "992b30d9662131af103234dacb042cc4"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/uploads/documents/document-1764402662415-749069647.png": {
+    "mtime": 1778749791.0734625,
+    "hash": "992b30d9662131af103234dacb042cc4"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/uploads/documents/document-1764402331742-289431241.jpg": {
+    "mtime": 1778749791.070561,
+    "hash": "135c0f7dc26fcbc0320ee756f94d17cf"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/uploads/documents/document-1764403059067-25301703.jpg": {
+    "mtime": 1778749791.0759802,
+    "hash": "135c0f7dc26fcbc0320ee756f94d17cf"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/uploads/documents/document-1764402662430-113142095.png": {
+    "mtime": 1778749791.0740507,
+    "hash": "992b30d9662131af103234dacb042cc4"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/uploads/documents/document-1764403059011-550644325.jpg": {
+    "mtime": 1778749791.0745609,
+    "hash": "1aa66a7dcc2287772085ef5e8dac260b"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/uploads/documents/document-1764403059082-127490810.png": {
+    "mtime": 1778749791.0769873,
+    "hash": "992b30d9662131af103234dacb042cc4"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/uploads/documents/document-1764403059034-371323860.jpeg": {
+    "mtime": 1778749791.0745609,
+    "hash": "706607f1c20e1e27fd4a389f6e4740c0"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/uploads/documents/document-1764402331659-325307151.jpg": {
+    "mtime": 1778749791.0677447,
+    "hash": "135c0f7dc26fcbc0320ee756f94d17cf"
+  },
+  "/home/jmro/Documentos/proyectos/kindergarten_management/backend/uploads/documents/document-1764402662325-150598967.jpeg": {
+    "mtime": 1778749791.0717556,
+    "hash": "706607f1c20e1e27fd4a389f6e4740c0"
+  }
+}

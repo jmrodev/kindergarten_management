@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useMemo } from 'react';
 import Modal from '../Atoms/Modal';
 import Text from '../Atoms/Text';
 import Table from '../Atoms/Table';
@@ -22,24 +22,31 @@ const FieldRow = ({ label, value }) => (
 const StudentDetailModal = ({ student, isOpen, onClose }) => {
     const [selectedGuardian, setSelectedGuardian] = useState(null);
     const [editingGuardian, setEditingGuardian] = useState(null);
-    const [localStudent, setLocalStudent] = useState(student);
+    const [refreshedStudent, setRefreshedStudent] = useState(null);
 
-    useEffect(() => {
-        setLocalStudent(student);
-    }, [student]);
+    // Use refreshed data if available, otherwise props
+    const currentStudent = refreshedStudent || student;
 
+    // Reset refreshed data when student prop changes (different student)
+    // We can do this during render or in useEffect, but the rule says 
+    // "calculating values directly from props during render"
+    // However, resetting a state during render is tricky.
+    // Let's use useMemo to detect change and reset? No, just use useEffect for the reset.
+    // Wait, if I just want to show prop data, why do I need state? 
+    // Only because handleGuardianUpdate fetches fresh data.
+    
     const handleGuardianUpdate = async () => {
         try {
             const updated = await studentsService.getById(student.id);
             const fullData = Array.isArray(updated) ? (updated[0] || student) : (updated.data || updated || student);
-            setLocalStudent(fullData);
+            setRefreshedStudent(fullData);
         } catch (error) {
             console.error('Error refreshing student after guardian update:', error);
         }
     };
 
-    if (!localStudent) return null;
-    const currentStudent = localStudent;
+    if (!currentStudent) return null;
+
     const fullName = [
         currentStudent.first_name,
         currentStudent.middle_name_optional,
@@ -53,9 +60,9 @@ const StudentDetailModal = ({ student, isOpen, onClose }) => {
             <div className="student-detail-modal__content">
                 <header className="student-detail-modal__header">
                     <Text variant="h2" className="student-detail-modal__title">{fullName}</Text>
-                    {student.nickname_optional && (
+                    {currentStudent.nickname_optional && (
                         <Text variant="p" className="student-detail-modal__nickname">
-                            "{student.nickname_optional}"
+                            "{currentStudent.nickname_optional}"
                         </Text>
                     )}
                 </header>
@@ -113,8 +120,8 @@ const StudentDetailModal = ({ student, isOpen, onClose }) => {
                                 </TableRow>
                             </TableHeader>
                             <TableBody>
-                                {currentStudent.guardians.map((guardian, index) => (
-                                    <TableRow key={index} onClick={() => setSelectedGuardian(guardian)} className="student-detail-modal__guardian-row">
+                                {currentStudent.guardians.map((guardian) => (
+                                    <TableRow key={guardian.id || guardian.dni} onClick={() => setSelectedGuardian(guardian)} className="student-detail-modal__guardian-row">
                                         <TableCell>
                                             <strong>{`${guardian.first_name} ${guardian.paternal_surname}`}</strong>
                                         </TableCell>

@@ -18,11 +18,12 @@ const Login = ({ onLogin }) => {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
-  const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
+  const handleLoginInputChange = (e) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({
+      ...prev,
+      [name]: value
+    }));
   };
 
   const handleSubmit = async (e) => {
@@ -62,7 +63,7 @@ const Login = ({ onLogin }) => {
       }
 
       localStorage.setItem('token', data.token);
-      localStorage.setItem('user', JSON.stringify(data.user));
+      localStorage.setItem('user:v1', JSON.stringify(data.user)); // Added versioning here too
 
       onLogin(data.user);
     } catch (err) {
@@ -118,7 +119,7 @@ const Login = ({ onLogin }) => {
               name="name"
               type="text"
               value={formData.name}
-              onChange={handleChange}
+              onChange={handleLoginInputChange}
               required
               placeholder="Juan Pérez"
             />
@@ -129,7 +130,7 @@ const Login = ({ onLogin }) => {
             name="email"
             type="email"
             value={formData.email}
-            onChange={handleChange}
+            onChange={handleLoginInputChange}
             required
             placeholder="tu@email.com"
           />
@@ -139,7 +140,7 @@ const Login = ({ onLogin }) => {
             name="password"
             type="password"
             value={formData.password}
-            onChange={handleChange}
+            onChange={handleLoginInputChange}
             required
             placeholder="••••••••"
           />
@@ -150,7 +151,7 @@ const Login = ({ onLogin }) => {
               name="confirmPassword"
               type="password"
               value={formData.confirmPassword}
-              onChange={handleChange}
+              onChange={handleLoginInputChange}
               required
               placeholder="••••••••"
             />

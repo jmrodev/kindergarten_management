@@ -24,8 +24,8 @@ const MobileMenu = ({ items, title, currentPath, onClose }) => {
 
             <nav className="mobile-menu__nav">
                 <ul className="mobile-menu__list">
-                    {items.map((item, index) => (
-                        <li key={index} className="mobile-menu__item">
+                    {items.map((item) => (
+                        <li key={item.path} className="mobile-menu__item">
                             <Link
                                 to={item.path}
                                 className={`mobile-menu__link ${actualCurrentPath === item.path ? 'mobile-menu__link--active' : ''}`}

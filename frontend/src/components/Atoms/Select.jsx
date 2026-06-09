@@ -19,8 +19,8 @@ const Select = ({ label, id, options = [], value, onChange, error, required = fa
         {...props}
       >
         {placeholder && <option value="" disabled>{placeholder}</option>}
-        {options.map((option, index) => (
-          <option key={index} value={option.value}>
+        {options.map((option) => (
+          <option key={option.value} value={option.value}>
             {option.label}
           </option>
         ))}
